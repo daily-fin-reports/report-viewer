@@ -1,0 +1,605 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>投研晨报 · 2026年11月30日</title>
+    <style>
+        :root {
+            --bg-dark: #0d1117;
+            --bg-card: #161b22;
+            --bg-elevated: #1c2128;
+            --border: #30363d;
+            --gold: #d4a853;
+            --gold-light: #e8c87a;
+            --red: #c0392b;
+            --green: #27ae60;
+            --blue: #58a6ff;
+            --text-primary: #e6edf3;
+            --text-secondary: #8b949e;
+            --text-muted: #6e7681;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+            background: var(--bg-dark);
+            color: var(--text-primary);
+            line-height: 1.7;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 48px 40px;
+        }
+
+        .header {
+            text-align: center;
+            padding-bottom: 32px;
+            border-bottom: 1px solid var(--border);
+            margin-bottom: 32px;
+        }
+
+        .header-badge {
+            display: inline-block;
+            background: linear-gradient(135deg, var(--gold), #b8943a);
+            color: #000;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            padding: 4px 16px;
+            border-radius: 4px;
+            margin-bottom: 16px;
+        }
+
+        .header h1 {
+            font-size: 40px;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+            margin-bottom: 8px;
+            background: linear-gradient(135deg, var(--gold-light), var(--gold));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .header-sub {
+            color: var(--text-secondary);
+            font-size: 16px;
+            letter-spacing: 1px;
+        }
+
+        .header-date {
+            margin-top: 12px;
+            font-size: 14px;
+            color: var(--text-muted);
+            font-family: "SF Mono", Monaco, monospace;
+        }
+
+        .executive-summary {
+            background: linear-gradient(135deg, rgba(212,168,83,0.08), rgba(39,174,96,0.05));
+            border: 1px solid rgba(212,168,83,0.2);
+            border-radius: 12px;
+            padding: 24px;
+            margin-bottom: 32px;
+        }
+
+        .executive-summary h2 {
+            font-size: 16px;
+            color: var(--gold);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .executive-summary h2::before { content: "◆"; font-size: 10px; }
+
+        .summary-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 16px;
+        }
+
+        .summary-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+        }
+
+        .summary-icon {
+            width: 36px;
+            height: 36px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 16px;
+            flex-shrink: 0;
+        }
+
+        .summary-icon.gold { background: rgba(212,168,83,0.15); }
+        .summary-icon.red { background: rgba(192,57,43,0.15); }
+        .summary-icon.green { background: rgba(39,174,96,0.15); }
+        .summary-icon.blue { background: rgba(52,152,219,0.15); }
+
+        .summary-text {
+            font-size: 15px;
+            color: var(--text-secondary);
+            line-height: 1.6;
+        }
+
+        .summary-text strong {
+            color: var(--text-primary);
+            display: block;
+            margin-bottom: 2px;
+        }
+
+        .section {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 28px;
+            margin-bottom: 24px;
+        }
+
+        .section-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 20px;
+            padding-bottom: 16px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .section-number {
+            width: 32px;
+            height: 32px;
+            border-radius: 8px;
+            background: linear-gradient(135deg, var(--gold), #b8943a);
+            color: #000;
+            font-size: 14px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .section-title { font-size: 22px; font-weight: 600; }
+
+        .section-tag {
+            margin-left: auto;
+            font-size: 12px;
+            padding: 2px 10px;
+            border-radius: 4px;
+            background: rgba(212,168,83,0.1);
+            color: var(--gold);
+            border: 1px solid rgba(212,168,83,0.2);
+        }
+
+        .content p {
+            color: var(--text-secondary);
+            font-size: 16px;
+            margin-bottom: 14px;
+        }
+
+        .content strong { color: var(--text-primary); font-weight: 600; }
+
+        .highlight-box {
+            background: var(--bg-elevated);
+            border-left: 3px solid var(--gold);
+            padding: 16px 20px;
+            border-radius: 0 8px 8px 0;
+            margin: 16px 0;
+        }
+
+        .highlight-box.alert { border-left-color: var(--red); }
+        .highlight-box.success { border-left-color: var(--green); }
+        .highlight-box p { margin: 0; font-size: 15px; }
+
+        .impact-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 16px;
+            margin-top: 16px;
+        }
+
+        .impact-card {
+            background: var(--bg-elevated);
+            border-radius: 8px;
+            padding: 16px;
+            border: 1px solid var(--border);
+        }
+
+        .impact-card h4 {
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .impact-card.positive h4 { color: var(--green); }
+        .impact-card.negative h4 { color: var(--red); }
+        .impact-card.neutral h4 { color: var(--gold); }
+
+        .impact-card ul {
+            list-style: none;
+            font-size: 15px;
+            color: var(--text-secondary);
+        }
+
+        .impact-card ul li {
+            padding: 3px 0;
+            padding-left: 14px;
+            position: relative;
+        }
+
+        .impact-card ul li::before {
+            content: "—";
+            position: absolute;
+            left: 0;
+            color: var(--text-muted);
+        }
+
+        .quote-block {
+            background: var(--bg-elevated);
+            border-radius: 8px;
+            padding: 20px 24px;
+            margin: 20px 0;
+            position: relative;
+        }
+
+        .quote-block::before {
+            content: "\201C";
+            font-size: 48px;
+            color: var(--gold);
+            opacity: 0.3;
+            position: absolute;
+            top: 8px;
+            left: 16px;
+            line-height: 1;
+        }
+
+        .quote-block p {
+            margin: 0;
+            font-style: italic;
+            color: var(--text-primary);
+            padding-left: 24px;
+            font-size: 16px;
+        }
+
+        .quote-author {
+            text-align: right;
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-top: 12px;
+            padding-left: 24px;
+        }
+
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 16px 0;
+            font-size: 15px;
+        }
+
+        .data-table th {
+            text-align: left;
+            padding: 12px 14px;
+            background: var(--bg-elevated);
+            color: var(--text-muted);
+            font-weight: 500;
+            text-transform: uppercase;
+            font-size: 12px;
+            letter-spacing: 0.5px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .data-table td {
+            padding: 14px;
+            border-bottom: 1px solid var(--border);
+            color: var(--text-secondary);
+            vertical-align: top;
+            line-height: 1.6;
+        }
+
+        .data-table.wide { font-size: 14px; }
+        .data-table.wide th { padding: 10px 10px; }
+        .data-table.wide td { padding: 11px 10px; }
+
+        .data-table tr:last-child td { border-bottom: none; }
+
+        .data-table .trend-up { color: var(--green); font-weight: 600; }
+        .data-table .trend-down { color: var(--red); font-weight: 600; }
+        .data-table .highlight { color: var(--gold); font-weight: 600; }
+
+        .footer {
+            text-align: center;
+            padding-top: 32px;
+            border-top: 1px solid var(--border);
+            margin-top: 40px;
+        }
+
+        .footer p {
+            font-size: 14px;
+            color: var(--text-muted);
+            margin-bottom: 6px;
+        }
+
+        .footer .disclaimer {
+            font-size: 13px;
+            color: #484f58;
+            max-width: 600px;
+            margin: 16px auto 0;
+            line-height: 1.6;
+        }
+
+        @media (max-width: 768px) {
+            .container { padding: 24px 20px; }
+            .impact-grid { grid-template-columns: 1fr; }
+            .summary-grid { grid-template-columns: 1fr; }
+            .header h1 { font-size: 28px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <div class="header-badge">VIP Research Brief</div>
+            <h1>投研晨报</h1>
+            <p class="header-sub">11月27日国常会首次把「持续深化资本市场投融资综合改革」列为独立议题，与2025年4月放在稳就业稳经济一揽子举措中、11月6日放在防风险表述中的两次附带提法形成对照；通稿把「资本市场事关经济发展大局」置于段首，并首次写入「加强输入性风险防范应对」，证监会同日部署五方面落实举措 · A股当日午后放量长阳，沪指涨3.73%报3606.49点、创业板指涨11.61%、科创50涨15.07%，成交2.02万亿元放量近6900亿元，超5300只上涨、426只涨停 · 10月初以来股票型ETF净申购约8000亿元、上市公司回购增持近600亿元；11月30日融资保证金下限由100%降至80%生效，理论增量近4000亿元，但生效前一周融资余额单周减少871.64亿元 · 11月27日美股半日市道指涨1.18%、纳指涨2.31%，费半涨4.69%</p>
+            <p class="header-date">2026年11月30日 · 周一 · 从附带的提法，到单独的议题 · 音频纪要整理</p>
+        </header>
+
+        <div class="executive-summary">
+            <h2>核心摘要</h2>
+            <div class="summary-grid">
+                <div class="summary-item">
+                    <div class="summary-icon gold">🎯</div>
+                    <div class="summary-text">
+                        <strong>新增的不是内容，是位置</strong>
+                        本次国常会把资本市场改革列为<strong>独立议题</strong>。2025年4月它只是稳就业稳经济一揽子举措中的一句，11月6日它只是防风险表述中的一句。<strong>同一批提法被单独拿出来研究，本身就是最重要的变化</strong>
+                    </div>
+                </div>
+                <div class="summary-item">
+                    <div class="summary-icon blue">🌐</div>
+                    <div class="summary-text">
+                        <strong>「输入性风险」第一次进入国常会通稿</strong>
+                        在国家队真金白银增持约8000亿元之后，市场此前仍低迷，原因之一正是担心海外AI资产波动向国内映射。<strong>这次把它写进部署，等于承认外部冲击是必须单独对冲的对象</strong>
+                    </div>
+                </div>
+                <div class="summary-item">
+                    <div class="summary-icon red">📈</div>
+                    <div class="summary-text">
+                        <strong>盘中发稿，政策从隔夜等待变成当日落地</strong>
+                        上午开会、午间发稿，A股午后直接放量长阳：成交2.02万亿元、放量近6900亿元，创业板指涨11.61%、科创50涨15.07%。<strong>银行逆势下跌，说明这是从防守向成长的切换</strong>
+                    </div>
+                </div>
+                <div class="summary-item">
+                    <div class="summary-icon green">🧭</div>
+                    <div class="summary-text">
+                        <strong>升格的原因在宏观算术里</strong>
+                        出口今年接近20%增长、明年大概率回落到10%以内；投资仍是拖累；消费1%至2%的增速低于4.5%的目标。<strong>三驾马车只剩一项正贡献且在减速，股市的财富效应就成了必须启用的对冲项</strong>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <section class="section">
+            <div class="section-header">
+                <div class="section-number">01</div>
+                <h3 class="section-title">核心结论：这是定位升格，不是政策加码</h3>
+                <span class="section-tag">政策定调</span>
+            </div>
+            <div class="content">
+                <p>11月27日国务院常务会议有两个独立议题：听取推动高质量发展综合督查情况汇报、研究持续深化资本市场投融资综合改革工作。第一个是常规动作——高质量发展本就是「十五五」规划最核心的目标，其内涵是新质生产力，落点是战略性新兴产业与未来产业，国常会定期听取推进情况并不意外。<strong>真正值得停下来的，是第二个议题以「独立议题」的身份出现</strong>。</p>
+
+                <p>回看最近两次国常会涉及资本市场的表述，位置都不一样。2025年4月那一轮，是在外部贸易冲击下、沪指跌到接近3000点时，把「持续稳定股市」写进了稳就业稳经济的一揽子举措；2026年11月6日那一轮，是把「完善资本市场稳市机制、增强股市内在稳定性」放在防控宏观经济与金融领域风险的表述之中。<strong>两次都是附带提法，这一次是单独拿出来研究</strong>。</p>
+
+                <p>通稿的具体措施其实大多在此前的会议里出现过：发挥类「平准基金」作用、加大分红回购、壮大中长期投资力量、发展多层次市场、全链条监管。音频里那句判断很准——<strong>「说的这些事情基本都提过，但把它的重要性提升了，列成一个单独的议题」</strong>。所以本期不给这次会议贴「超预期利好」的标签，而是把它定性为一次<strong>定位升格</strong>：资本市场从宏观经济管理里的一个局部，被摆到了「事关经济发展大局」的位置上。</p>
+
+                <table class="data-table">
+                    <thead>
+                        <tr><th>观察维度</th><th>此前表述</th><th>本次变化</th><th>为什么重要</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>议题位置</td><td>附带在一揽子举措或防风险表述中</td><td><strong>首次列为独立议题</strong></td><td>从「顺带提及」变为「单独研究」</td></tr>
+                        <tr><td>段首定性</td><td>多在措施段落中出现</td><td><strong>「资本市场事关经济发展大局」置于段首</strong></td><td>战略定位提升，官方表述中少见</td></tr>
+                        <tr><td>风险范围</td><td>聚焦内部风险与市场自身稳定</td><td><strong>首次写入「加强输入性风险防范应对」</strong></td><td>承认海外资产波动会向国内映射</td></tr>
+                        <tr><td>稳市工具</td><td>提出发挥类「平准基金」作用</td><td><strong>「优化」功能并提供「充足流动性保障」</strong></td><td>从操作层面推进到机制与资金保障层面</td></tr>
+                        <tr><td>投资端口径</td><td>以融资功能为主线的表述较多</td><td><strong>「投融资综合改革」，投资端也要赚到钱</strong></td><td>把回报端纳入改革目标，不只是扩容</td></tr>
+                    </tbody>
+                </table>
+
+                <p>这五条里，第三条最容易被略过，但它回答了一个此前的困惑：10月中旬以后国家队明显加大真金白银投入，按本期口径这一轮增持回购规模已约8000亿元，可周五之前市场依然低迷。<strong>压制不只来自内部筹码，也来自对海外AI资产波动的映射担忧</strong>。这次把「输入性风险」写进部署，等于承认了这条传导链，并预告会有对冲举措。</p>
+            </div>
+        </section>
+
+        <section class="section">
+            <div class="section-header">
+                <div class="section-number">02</div>
+                <h3 class="section-title">三次会议的纵向对照：同一件事，三次不同的位置</h3>
+                <span class="section-tag">纵向复盘</span>
+            </div>
+            <div class="content">
+                <p>把三次国常会放在一张表里，变化就不只是措辞，而是资本市场在宏观经济管理中的<strong>角色升级</strong>：</p>
+
+                <table class="data-table wide">
+                    <thead>
+                        <tr><th>时点</th><th>所处背景</th><th>在会议中的位置</th><th>关键表述</th><th>性质</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>2025年4月</td><td>外部贸易冲击，沪指接近3000点</td><td>稳就业稳经济一揽子举措中的一项</td><td>持续稳定股市</td><td>被动应对</td></tr>
+                        <tr><td>2026年11月6日</td><td>宏观与金融领域风险排查</td><td>防风险表述中的一句</td><td>完善稳市机制、增强内在稳定性</td><td>风险视角</td></tr>
+                        <tr><td>2026年11月27日</td><td>督查整改与明年工作思路衔接</td><td><strong>独立议题</strong></td><td>事关经济发展大局、投融资综合改革</td><td><strong>主动定位</strong></td></tr>
+                    </tbody>
+                </table>
+
+                <p>从「被动应对」到「风险视角」再到「主动定位」，三步走完用了约一年半。这条线索对判断后续政策密度有用：<strong>当一件事被列为独立议题，它就不会只靠一次会议落地</strong>。同日证监会即召开会议部署落实，提出持续完善稳市机制、壮大中长期投资力量、加强输入性风险防范、深化资本市场改革、强化全链条监管五方面工作——这是典型的「国常会定调、监管部门接单」结构。</p>
+
+                <p>本次通稿的六项部署，可以按「谁来买、买多久、怎么防、怎么管」四层拆开：</p>
+
+                <table class="data-table">
+                    <thead>
+                        <tr><th>层级</th><th>通稿要点</th><th>要盯的下一步</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>谁来买</td><td>加力发挥「国家队」稳市作用，优化中央汇金类「平准基金」功能，提供充足流动性保障</td><td>流动性保障的具体工具与额度</td></tr>
+                        <tr><td>谁来买</td><td>推动上市公司加大分红回购力度</td><td>回购预案的落地执行率，而非公告上限</td></tr>
+                        <tr><td>买多久</td><td>完善保险、企业年金、社保基金等中长期资金入市支持引导政策</td><td>长周期考核制度的细则</td></tr>
+                        <tr><td>怎么防</td><td>加强输入性风险防范应对</td><td>是否出现具体的跨境风险缓冲工具</td></tr>
+                        <tr><td>怎么管</td><td>依法强化全链条监管，查处财务造假、违规减持</td><td>减持新规12月1日施行后的执行案例</td></tr>
+                        <tr><td>怎么发展</td><td>深化改革增强内生动力，发展多层次资本市场</td><td>创业板做市商等制度落地节奏</td></tr>
+                    </tbody>
+                </table>
+
+                <p>其中「充足流动性保障」这五个字值得单独圈出。此前对类「平准基金」的讨论，多集中在它买了什么、买了多少；这次把「流动性保障」写进来，含义是<strong>托底资金的弹药来源被纳入政策安排</strong>。这与央行近期提出的研究建立在特定情景下向非银机构提供流动性的机制性安排，是同一条思路的两端。</p>
+            </div>
+        </section>
+
+        <section class="section">
+            <div class="section-header">
+                <div class="section-number">03</div>
+                <h3 class="section-title">市场已经先给了一次答案：盘中发稿撞上熬干的筹码</h3>
+                <span class="section-tag">市场反应</span>
+            </div>
+            <div class="content">
+                <p>这次通稿的发布时间本身就是一个变量：上午开会、午间发稿，政策信号直接送进交易时段，而不是等到收盘后。A股午后拉出放量长阳，几个指数涨幅都进入历史前列：</p>
+
+                <table class="data-table">
+                    <thead>
+                        <tr><th>指数</th><th>11月27日收盘</th><th>涨跌幅</th><th>当日特征</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>上证指数</td><td>3606.49</td><td><strong>+3.73%</strong></td><td>成交额9297.77亿元，最高3610.72点</td></tr>
+                        <tr><td>深证成指</td><td>10814.02</td><td><strong>+7.24%</strong></td><td>成交额10700.17亿元</td></tr>
+                        <tr><td>创业板指</td><td>2443.96</td><td><strong>+11.61%</strong></td><td>单日涨幅进入历史前三</td></tr>
+                        <tr><td>科创50</td><td>—</td><td><strong>+15.07%</strong></td><td>单日涨幅进入历史前三</td></tr>
+                        <tr><td>科创综指</td><td>—</td><td>+14.21%</td><td>硬科技全面修复</td></tr>
+                        <tr><td>两市合计</td><td>2.02万亿元</td><td>放量近6900亿元</td><td>超5300只上涨、426只涨停、零跌停</td></tr>
+                    </tbody>
+                </table>
+
+                <p><strong>结构比涨幅更说明问题</strong>：带头的是此前跌得最凶的半导体、存储、算力，而前一阵一直扛旗的银行逆势下跌，是全场少数调整方向。这不是「所有资产一起涨」，而是资金从防守端搬回成长端。音频里给的解释是筹码熬干了——科创50从11月中到本周四最大回撤超过四分之一，缩量阴跌把浮动筹码磨掉、杠杆盘出清，政策信号一到，弹性自然最大。</p>
+
+                <p>承接力量的量级也能对上：10月初以来股票型ETF净申购约8000亿元、总规模增至2.9万亿元，其中沪深300、上证50等宽基蓝筹ETF净申购约4000亿元；上市公司回购增持近600亿元。这批钱在市场最难受的一个月里一直在场，<strong>它们没有阻止下跌，但决定了这一轮反弹的斜率</strong>。</p>
+
+                <p>今天还有一项政策正式生效：沪深北交易所把融资保证金比例下限由100%降至80%，杠杆上限从1倍升到1.25倍，同等保证金可融资买入规模提高25%。理论增量近4000亿元，拆开看是两块——新增合约约1000亿元，存量约2.2万亿元融资合约按新比例重算释放约3000亿元。</p>
+
+                <table class="data-table">
+                    <thead>
+                        <tr><th>观察口径</th><th>读数</th><th>含义</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>新增合约理论增量</td><td>约1000亿元</td><td>可用保证金5000亿至1万亿元按80%开仓</td></tr>
+                        <tr><td>存量合约释放</td><td>约3000亿元</td><td>本次不同于1月调整，存量同步适用</td></tr>
+                        <tr><td>合计理论容量</td><td>近4000亿元</td><td><strong>是融资容量上限，不是即将入市的净买入</strong></td></tr>
+                        <tr><td>生效前一周融资余额</td><td>单周减少871.64亿元</td><td>截至11月26日当周，电子行业净流出最多</td></tr>
+                        <tr><td>历史路径</td><td>2023年8月100%→80%；2026年1月80%→100%</td><td>第三次调整，典型的逆周期工具</td></tr>
+                    </tbody>
+                </table>
+
+                <p><strong>这里有一个必须写清的悖论</strong>：在利好生效前的一周，杠杆资金实际在撤。这说明融资盘的行为逻辑是「看到有人接才敢上」，不是「听到利好就冲」。所以4000亿元是一张挂在墙上的额度，还是真实买盘，要看后续回踩时融资买入额是否放大——<strong>额度不等于意愿，维度差一层，结论就反了</strong>。</p>
+
+                <p>海外方面，11月27日美股为感恩节后的半日市，道指涨1.18%报50774.94点、标普500涨1.60%报7297.49点、纳指涨2.31%报24129.50点，费城半导体指数涨4.69%、本周累涨超9%，闪迪涨近16%创7月以来最大单日涨幅。全周道指涨5.46%、标普涨5.60%、纳指涨6.68%。今早8时40分录制音频时，日经225涨约1.5%、韩国综合指数涨约3.36%——<strong>这是盘中快照，不是收盘价</strong>，只用于判断外部情绪延续，不作为定量依据。</p>
+            </div>
+        </section>
+
+        <section class="section">
+            <div class="section-header">
+                <div class="section-number">04</div>
+                <h3 class="section-title">为什么偏偏此时升格：三驾马车的算术</h3>
+                <span class="section-tag">宏观逻辑</span>
+            </div>
+            <div class="content">
+                <p>把资本市场从「局部」提到「大局」，不是临时起意。音频给出的解释链条很完整，核心是明年宏观增长的支撑结构正在变窄。</p>
+
+                <p>过去两年能比较平稳地消化房地产增速大幅回落，靠的是出口强劲——今年出口增速仍接近20%。但在今年的高基数上，<strong>明年出口增速大概率回到10%以内</strong>。另外两架马车暂时都指望不上：房地产投资若能由负20%左右收窄到负10%以上，只能算拖累减轻，谈不上正贡献；固定资产投资过去接近一年增速为负，靠专项债与中央支持项目陆续开工才可能反弹；消费在居民收入没有明显提升的情况下，1%至2%的增速对照4.5%左右的目标，仍是拖累项。</p>
+
+                <table class="data-table">
+                    <thead>
+                        <tr><th>分项</th><th>当前读数</th><th>明年方向</th><th>对增长的贡献</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>出口</td><td>今年接近20%增长</td><td>高基数下大概率回到10%以内</td><td>唯一正贡献，但在减速</td></tr>
+                        <tr><td>房地产投资</td><td>约负20%</td><td>改善到负10%以上即算拖累减轻</td><td>仍为负</td></tr>
+                        <tr><td>固定资产投资</td><td>过去近一年为负</td><td>依赖专项债与重大项目开工</td><td>待转正</td></tr>
+                        <tr><td>消费</td><td>设定1%至2%增速</td><td>受居民收入约束</td><td>低于4.5%目标，仍是拖累</td></tr>
+                    </tbody>
+                </table>
+
+                <p>三架马车里只剩一项正贡献、而且这一项还在减速，就需要别的力量对冲。音频把这一层讲得很直白：<strong>如果股市没有财富效应，希望消费形成拉动的可能性就更低</strong>。这一段对应的是官方通稿里「投融资综合改革」这六个字——不是只让市场融资，投资端也要让参与者赚到钱，财富效应才能接上消费。</p>
+
+                <p>这也解释了为什么「加强输入性风险防范应对」会在这一次进入通稿。国常会把资本市场纳入宏观经济稳定性的管理框架之后，海外波动就不再只是外部新闻：美股AI资产的调整会通过风险偏好、估值锚与资金流向映射到国内。此前一场资本市场年会上，央行前负责人也提过这个问题。<strong>从「认识到了」到「写进部署」，中间隔的就是这次定位升格</strong>。</p>
+
+                <p>不过要用外部数据校验这个担心：美联储12月进入议息会议前的静默期，隔夜指数互换显示到明年3月加息两次的概率为100%、到明年年中第三次加息的概率接近90%，但相较两周前已有所回落——两周前还定价到明年9月加息三次、并给出第四次约35%的概率。<strong>加息路径的尾部在收敛，这是输入压力边际减轻的一个信号</strong>，但绝对水平仍高，还不能把「输入性风险」当成已经过去。</p>
+            </div>
+        </section>
+
+        <section class="section">
+            <div class="section-header">
+                <div class="section-number">05</div>
+                <h3 class="section-title">怎么跟：政策把底部垫厚了，但不负责抬升价格</h3>
+                <span class="section-tag">操作与风险</span>
+            </div>
+            <div class="content">
+                <p>先要把两类结论分开。国常会把资本市场列为独立议题，改变的是<strong>下方的政策厚度</strong>；而指数能不能走出连续行情，取决于量能、融资意愿与结构是否接续。前者已经落地，后者还没有证据。</p>
+
+                <p>把最近三个交易日的量价放在一起看，转换过程很清楚：</p>
+
+                <table class="data-table">
+                    <thead>
+                        <tr><th>交易日</th><th>成交额</th><th>指数表现</th><th>形态</th><th>需要什么</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>11月24日</td><td>1.67万亿元，增1038亿元</td><td>沪指+0.27%、创业板-0.05%</td><td>放量滞涨</td><td>等兑现盘出完，不需新资金</td></tr>
+                        <tr><td>11月25日</td><td>1.38万亿元，缩量</td><td>沪指-2.03%、创业板-4.19%</td><td>缩量下跌</td><td>需要愿意买的人出现</td></tr>
+                        <tr><td>11月27日</td><td>2.02万亿元，增近6900亿元</td><td>沪指+3.73%、创业板+11.61%</td><td>放量长阳</td><td><strong>次日量能能否维持</strong></td></tr>
+                    </tbody>
+                </table>
+
+                <p>周五的长阳解决了「没人买」的问题，但还没解决「买完之后呢」。接下来有三条可验证的跟踪项，比猜指数点位有用：</p>
+
+                <table class="data-table">
+                    <thead>
+                        <tr><th>跟踪项</th><th>达标信号</th><th>不达标时怎么读</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>量能</td><td>成交额维持在接近2万亿元的量级</td><td>缩量则冲高回踩消化的概率上升</td></tr>
+                        <tr><td>融资盘</td><td>回踩时融资买入额反而放大</td><td>继续缩量则4000亿元只是额度，不是意愿</td></tr>
+                        <tr><td>结构</td><td>出现有产业逻辑接续的新主线</td><td>仍是谁跌得多谁反弹得多，本质只是修复</td></tr>
+                    </tbody>
+                </table>
+
+                <p>风险端要写两条。第一，<strong>涨停426只、零跌停、涨停家数创2024年10月以来新高</strong>，这种读数本身意味着短期情绪已经打满；政策把下限垫厚，不等于上方没有兑现压力。第二，输入性风险仍未解除——海外加息路径虽在收敛，但到明年年中第三次加息的概率接近90%，美股AI链的反弹也才刚开始，外部波动仍可能通过风险偏好传导回来。</p>
+
+                <p>操作上延续一贯的三句纪律：<strong>恒时满仓、规律性兑现利润、利润不返场</strong>。本次国常会提升的是市场在宏观管理中的位置，不是每一次波动的方向保证。对已经在场的人，这一轮反弹属于按纪律调节仓位的窗口；对空仓的人，追一根历史前三的阳线，需要回答的不是「政策好不好」，而是「量能能不能接住」。</p>
+
+                <p>最后留三条判据。第一，<strong>看一次会议的分量，看议题的位置而不是措辞的新旧</strong>——同一批提法被单独研究，本身就是变化。第二，<strong>看一项利好的成色，看它改变的是下限还是上限</strong>——流动性保障垫的是下限，量能接续才决定上限。第三，<strong>看一笔额度会不会变成买盘，看回踩时的行为而不是生效日的数字</strong>——融资盘的「看到有人接才敢上」，比4000亿元这个标题诚实得多。</p>
+
+                <div class="quote-block">
+                    <p>政策告诉你哪里不会再塌，不会告诉你下一程走多快。把这两件事分开，才不会在长阳之后把底线当成了目标位。</p>
+                    <div class="quote-author">— 投研核心观点</div>
+                </div>
+            </div>
+        </section>
+
+        <footer class="footer">
+            <p>投研晨报 · 2026年11月30日</p>
+            <p>本报告基于公开信息与音频纪要整理，所有数据均经公开来源交叉核对</p>
+            <p class="disclaimer">本报告仅供内部研究参考，不构成任何投资建议。市场有风险，决策需独立判断。文中观点随市场变化可能调整，不另行通知。</p>
+        </footer>
+    </div>
+</body>
+</html>
+
