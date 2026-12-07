@@ -1,0 +1,564 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>投研晨报 · 2026年12月2日</title>
+    <style>
+        :root {
+            --bg-dark: #0d1117;
+            --bg-card: #161b22;
+            --bg-elevated: #1c2128;
+            --border: #30363d;
+            --gold: #d4a853;
+            --gold-light: #e8c87a;
+            --red: #c0392b;
+            --green: #27ae60;
+            --blue: #58a6ff;
+            --text-primary: #e6edf3;
+            --text-secondary: #8b949e;
+            --text-muted: #6e7681;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+            background: var(--bg-dark);
+            color: var(--text-primary);
+            line-height: 1.7;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 48px 40px;
+        }
+
+        .header {
+            text-align: center;
+            padding-bottom: 32px;
+            border-bottom: 1px solid var(--border);
+            margin-bottom: 32px;
+        }
+
+        .header-badge {
+            display: inline-block;
+            background: linear-gradient(135deg, var(--gold), #b8943a);
+            color: #000;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            padding: 4px 16px;
+            border-radius: 4px;
+            margin-bottom: 16px;
+        }
+
+        .header h1 {
+            font-size: 40px;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+            margin-bottom: 8px;
+            background: linear-gradient(135deg, var(--gold-light), var(--gold));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .header-sub {
+            color: var(--text-secondary);
+            font-size: 16px;
+            letter-spacing: 1px;
+        }
+
+        .header-date {
+            margin-top: 12px;
+            font-size: 14px;
+            color: var(--text-muted);
+            font-family: "SF Mono", Monaco, monospace;
+        }
+
+        .executive-summary {
+            background: linear-gradient(135deg, rgba(212,168,83,0.08), rgba(39,174,96,0.05));
+            border: 1px solid rgba(212,168,83,0.2);
+            border-radius: 12px;
+            padding: 24px;
+            margin-bottom: 32px;
+        }
+
+        .executive-summary h2 {
+            font-size: 16px;
+            color: var(--gold);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .executive-summary h2::before { content: "◆"; font-size: 10px; }
+
+        .summary-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 16px;
+        }
+
+        .summary-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+        }
+
+        .summary-icon {
+            width: 36px;
+            height: 36px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 16px;
+            flex-shrink: 0;
+        }
+
+        .summary-icon.gold { background: rgba(212,168,83,0.15); }
+        .summary-icon.red { background: rgba(192,57,43,0.15); }
+        .summary-icon.green { background: rgba(39,174,96,0.15); }
+        .summary-icon.blue { background: rgba(52,152,219,0.15); }
+
+        .summary-text {
+            font-size: 15px;
+            color: var(--text-secondary);
+            line-height: 1.6;
+        }
+
+        .summary-text strong {
+            color: var(--text-primary);
+            display: block;
+            margin-bottom: 2px;
+        }
+
+        .section {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 28px;
+            margin-bottom: 24px;
+        }
+
+        .section-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 20px;
+            padding-bottom: 16px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .section-number {
+            width: 32px;
+            height: 32px;
+            border-radius: 8px;
+            background: linear-gradient(135deg, var(--gold), #b8943a);
+            color: #000;
+            font-size: 14px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .section-title { font-size: 22px; font-weight: 600; }
+
+        .section-tag {
+            margin-left: auto;
+            font-size: 12px;
+            padding: 2px 10px;
+            border-radius: 4px;
+            background: rgba(212,168,83,0.1);
+            color: var(--gold);
+            border: 1px solid rgba(212,168,83,0.2);
+        }
+
+        .content p {
+            color: var(--text-secondary);
+            font-size: 16px;
+            margin-bottom: 14px;
+        }
+
+        .content strong { color: var(--text-primary); font-weight: 600; }
+
+        .highlight-box {
+            background: var(--bg-elevated);
+            border-left: 3px solid var(--gold);
+            padding: 16px 20px;
+            border-radius: 0 8px 8px 0;
+            margin: 16px 0;
+        }
+
+        .highlight-box.alert { border-left-color: var(--red); }
+        .highlight-box.success { border-left-color: var(--green); }
+        .highlight-box p { margin: 0; font-size: 15px; }
+
+        .impact-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 16px;
+            margin-top: 16px;
+        }
+
+        .impact-card {
+            background: var(--bg-elevated);
+            border-radius: 8px;
+            padding: 16px;
+            border: 1px solid var(--border);
+        }
+
+        .impact-card h4 {
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .impact-card.positive h4 { color: var(--green); }
+        .impact-card.negative h4 { color: var(--red); }
+        .impact-card.neutral h4 { color: var(--gold); }
+
+        .impact-card ul {
+            list-style: none;
+            font-size: 15px;
+            color: var(--text-secondary);
+        }
+
+        .impact-card ul li {
+            padding: 3px 0;
+            padding-left: 14px;
+            position: relative;
+        }
+
+        .impact-card ul li::before {
+            content: "—";
+            position: absolute;
+            left: 0;
+            color: var(--text-muted);
+        }
+
+        .quote-block {
+            background: var(--bg-elevated);
+            border-radius: 8px;
+            padding: 20px 24px;
+            margin: 20px 0;
+            position: relative;
+        }
+
+        .quote-block::before {
+            content: "\201C";
+            font-size: 48px;
+            color: var(--gold);
+            opacity: 0.3;
+            position: absolute;
+            top: 8px;
+            left: 16px;
+            line-height: 1;
+        }
+
+        .quote-block p {
+            margin: 0;
+            font-style: italic;
+            color: var(--text-primary);
+            padding-left: 24px;
+            font-size: 16px;
+        }
+
+        .quote-author {
+            text-align: right;
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-top: 12px;
+            padding-left: 24px;
+        }
+
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 16px 0;
+            font-size: 15px;
+        }
+
+        .data-table th {
+            text-align: left;
+            padding: 12px 14px;
+            background: var(--bg-elevated);
+            color: var(--text-muted);
+            font-weight: 500;
+            text-transform: uppercase;
+            font-size: 12px;
+            letter-spacing: 0.5px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .data-table td {
+            padding: 14px;
+            border-bottom: 1px solid var(--border);
+            color: var(--text-secondary);
+            vertical-align: top;
+            line-height: 1.6;
+        }
+
+        .data-table.wide { font-size: 14px; }
+        .data-table.wide th { padding: 10px 10px; }
+        .data-table.wide td { padding: 11px 10px; }
+
+        .data-table tr:last-child td { border-bottom: none; }
+
+        .data-table .trend-up { color: var(--green); font-weight: 600; }
+        .data-table .trend-down { color: var(--red); font-weight: 600; }
+        .data-table .highlight { color: var(--gold); font-weight: 600; }
+
+        .footer {
+            text-align: center;
+            padding-top: 32px;
+            border-top: 1px solid var(--border);
+            margin-top: 40px;
+        }
+
+        .footer p {
+            font-size: 14px;
+            color: var(--text-muted);
+            margin-bottom: 6px;
+        }
+
+        .footer .disclaimer {
+            font-size: 13px;
+            color: #484f58;
+            max-width: 600px;
+            margin: 16px auto 0;
+            line-height: 1.6;
+        }
+
+        @media (max-width: 768px) {
+            .container { padding: 24px 20px; }
+            .impact-grid { grid-template-columns: 1fr; }
+            .summary-grid { grid-template-columns: 1fr; }
+            .header h1 { font-size: 28px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <div class="header-badge">VIP Research Brief</div>
+            <h1>投研晨报</h1>
+            <p class="header-sub">12月2日一位96岁的价值投资家辞世，1930年生于奥马哈、执掌一家综合性投资集团约60年，年初卸任首席执行官、9月前后辞去董事长 · 1956至1969年合伙公司13年年化约29.5%、无一年亏损，1965至2024年集团每股价值年化约19.9%、同期标普500约10.4%，60年累计回报约5.5万倍对比指数约390倍，60年中40年跑赢指数、标普下跌的13个年份仅2年跌幅超指数 · 投资哲学从"捡烟蒂"式的深度低估演进到"以合理价格买伟大公司"，经典案例横跨可口可乐、苹果与比亚迪 · 2006年起分批捐赠、承诺捐出99%财产，一家慈善基金会累计收到约400亿美元 · 一位投资家的离开是一个时代的句点，却不是一套方法的终点；本期既作深切的缅怀，也把这套穿越周期的方法论拆成普通投资者可迁移的纪律</p>
+            <p class="header-date">2026年12月2日 · 缅怀一位价值投资家：一套方法论的告别与传承 · 音频纪要整理</p>
+        </header>
+
+        <div class="executive-summary">
+            <h2>核心摘要</h2>
+            <div class="summary-grid">
+                <div class="summary-item">
+                    <div class="summary-icon gold">🎯</div>
+                    <div class="summary-text">
+                        <strong>一个时代的落幕，一套方法的留存</strong>
+                        一位96岁投资家的辞世带走了一个时代，但他验证过的复利方法留了下来。<strong>人会离开，纪律不会</strong>
+                    </div>
+                </div>
+                <div class="summary-item">
+                    <div class="summary-icon green">📈</div>
+                    <div class="summary-text">
+                        <strong>60年19.9%的年化，慢就是快</strong>
+                        1956至1969年年化约29.5%、无一年亏损；60年累计约5.5万倍。<strong>复利的力量，胜过单年的惊艳</strong>
+                    </div>
+                </div>
+                <div class="summary-item">
+                    <div class="summary-icon blue">🔵</div>
+                    <div class="summary-text">
+                        <strong>从"捡烟蒂"到"买伟大公司"</strong>
+                        哲学随规模演进而升级：从深度低估、受人冷落，到以合理价格持有伟大企业。<strong>方法是活的，不是教条</strong>
+                    </div>
+                </div>
+                <div class="summary-item">
+                    <div class="summary-icon gold">✨</div>
+                    <div class="summary-text">
+                        <strong>把99%还给了社会</strong>
+                        承诺捐出近乎全部财产、一家基金会累计收到约400亿美元。<strong>不在乎钱，钱反而越来越多</strong>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <section class="section">
+            <div class="section-header">
+                <div class="section-number">01</div>
+                <h3 class="section-title">核心结论：一个时代的落幕，一套方法的留存</h3>
+                <span class="section-tag">核心定性</span>
+            </div>
+            <div class="content">
+                <p>12月2日，一位96岁的价值投资家辞世。1930年8月生于美国奥马哈，早年从卖口香糖、可乐起步，11岁买入人生第一只股票，13岁自己申报个税；后来进入哥伦比亚大学，师从价值投资领域的先行者，1951年硕士毕业后进入其投资公司，开启了最长的投资生涯之一。今年年初卸任集团首席执行官，9月前后又辞去董事长职务——交接早已完成，市场对他的离开其实有准备，但消息传来时，怀念仍然超过了预期。</p>
+
+                <p>为什么要在一期投研晨报里用整篇篇幅缅怀一位投资家？因为他留下的不只是一个名字，而是一套被60年实践反复验证的方法论。这套方法论回答了投资里最难的三个问题：<strong>如何长期不被淘汰、如何在下跌中控制回撤、如何看待财富本身</strong>。这三个问题的答案，对每一个市场参与者都有价值，无关乎资金体量。</p>
+
+                <p>本期不做简单的悼念，而是把这套方法论拆开：先看他的业绩曲线为什么值得研究，再看他的投资哲学如何随规模演进而升级，然后看他对财富的态度，最后落到一条对普通投资者真正有用的结论——<strong>可复制的是纪律，不可复制的是时代；与其期待遇上另一个他，不如把他的方法变成自己的纪律</strong>。</p>
+
+                <table class="data-table">
+                    <thead>
+                        <tr><th>维度</th><th>关键事实</th><th>对投资者的意义</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>生涯长度</td><td>约60年，跨越多轮牛熊</td><td>方法的有效性要经过周期检验</td></tr>
+                        <tr><td>长期回报</td><td>集团每股价值年化约19.9%</td><td>复利比单年暴利更可靠</td></tr>
+                        <tr><td>回撤控制</td><td>标普下跌的13年中仅2年跌幅超指数</td><td>防守是长期胜出的关键</td></tr>
+                        <tr><td>财富态度</td><td>承诺捐出99%财产</td><td>心态决定行为，行为决定结果</td></tr>
+                    </tbody>
+                </table>
+
+                <div class="highlight-box">
+                    <p><strong>投研核心观点：</strong>缅怀一位投资家，最有价值的方式不是复述他的传奇，而是搞清楚他的方法为什么能持续60年。答案不在某一年买了哪只股票，而在一套可以穿越周期的行为纪律——这正是本期要提炼的东西。</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="section">
+            <div class="section-header">
+                <div class="section-number">02</div>
+                <h3 class="section-title">60年复利的样本：慢，就是快</h3>
+                <span class="section-tag">业绩复盘</span>
+            </div>
+            <div class="content">
+                <p>要理解这位投资家的分量，先看几组数字。26岁时他回到奥马哈成立合伙公司，从1956年到1969年，13年间取得约29.5%的年化回报，且没有一年亏损——这是年轻时期最锋利的战绩。1969年，他在市场高位主动解散合伙企业，而几乎同一时期，他早已在1965年开始控股一家濒临倒闭的纺织厂，并逐步把它改造成横跨保险、铁路、能源、消费的综合性集团。</p>
+
+                <p>真正见证复利力量的，是此后60年的长跑。1965至2024年间，这家集团每股价值的年化复合增长约19.9%，同期标普500指数约10.4%——相当于每年跑赢指数约9个百分点。把60年累计起来，回报约为5.5万倍，而同期标普500约为390倍。1965年投入1美元，到2024年左侧变成约5.5万美元，右侧变成约390美元。<strong>这个差距不是靠某一年的惊天操作拉开的，而是靠接近60年的稳定复利</strong>。</p>
+
+                <p>但数字里藏着一个更重要的细节：60年里有40年跑赢指数、20年没有跑赢；在标普500下跌的13个年份里，只有2个年份跌幅超过指数。这说明两件事。第一，长期跑赢不等于每年跑赢——最近十来年因为拥抱科技较少，相对指数是落后的；第二，他真正的护城河在下跌市场里——<strong>回撤控制做得好，长期复利才不会被某一次深跌打断</strong>。做投资60年不可能每年都赚钱，追求"年年正收益"本身就不现实。</p>
+
+                <table class="data-table">
+                    <thead>
+                        <tr><th>阶段</th><th>时间</th><th>回报</th><th>特点</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>合伙公司</td><td>1956—1969（13年）</td><td class="highlight">年化约29.5%</td><td>无一年亏损</td></tr>
+                        <tr><td>集团每股价值</td><td>1965—2024（60年）</td><td class="highlight">年化约19.9%</td><td>同期标普500约10.4%</td></tr>
+                        <tr><td>累计回报</td><td>60年</td><td>约5.5万倍</td><td>标普500约390倍</td></tr>
+                        <tr><td>下跌年份</td><td>标普下跌13年</td><td>仅2年跌幅超指数</td><td>防守能力突出</td></tr>
+                    </tbody>
+                </table>
+
+                <p>把这张表横着读，会得到一条朴素但极难执行的结论：<strong>投资的核心不是抓住每一次上涨，而是避免被某一次下跌彻底击穿</strong>。年化19.9%听起来不惊艳，但持续60年就是5.5万倍。这与投研一直主张的"规律性兑现利润、利润不返场"其实是同一件事——把利润落袋、让本金持续复利，而不是让浮盈在下一轮回撤里归零。</p>
+            </div>
+        </section>
+
+        <section class="section">
+            <div class="section-header">
+                <div class="section-number">03</div>
+                <h3 class="section-title">投资哲学的演进：从"捡烟蒂"到"以合理价格买伟大公司"</h3>
+                <span class="section-tag">方法论</span>
+            </div>
+            <div class="content">
+                <p>这位投资家的哲学不是一成不变的，而是随着资金规模和时代环境持续升级——这一点最容易被模仿者忽略。早年他秉承导师的经典价值投资：既要便宜、又要处于被冷落的状态，典型是跌破净资产、跌破账面现金的"捡烟蒂"式机会——用极低的价格捡起市场扔掉的便宜货，即使公司本身并不出众。这种逆向投资在资金量小时极其有效，因为机会多、船小好调头。</p>
+
+                <p>但随着规模变大，这套方法遇到了瓶颈：深度低估的公司往往容量有限，大资金进不去；而真正能承载巨额资金的，是那些伟大但价格未必极端便宜的企业。于是哲学发生了关键升级——<strong>从"以便宜的价格买普通的公司"，转向"以合理的价格买伟大的公司"</strong>。这不是放弃便宜，而是重新定义了"贵"：一家真正伟大的公司，即便看上去估值不低，长期看可能比一家便宜的普通公司更划算。苹果就是典型：买入时它并不便宜、也没有跌，但它是一家伟大的公司，且当时的价格并不贵。</p>
+
+                <p>他的长期搭档对这次转向影响至深。经典案例里，投资一家饮料公司、一家消费巨头是老方法延续；而2008年投资一家中国新能源汽车企业，则体现了新哲学——此前他在著作里一直回避"带轮子的公司"，因为这类公司受外部影响大，但搭档的推动和对"伟大公司"的判断，让他做成了这笔后来被证明正确的投资。<strong>连一位以纪律著称的投资家，都会随环境和认知调整方法——这正是"方法是活的，不是教条"的最好注脚</strong>。</p>
+
+                <table class="data-table">
+                    <thead>
+                        <tr><th>阶段</th><th>选股标准</th><th>典型案例</th><th>适用条件</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>早期：捡烟蒂</td><td>跌破净资产/账面现金、受人冷落、深度低估</td><td>困境反转类机会</td><td>资金量小、机会多</td></tr>
+                        <tr><td>后期：买伟大公司</td><td>伟大企业 + 价格合理（非极端便宜）</td><td>可口可乐、苹果</td><td>大资金、长期持有</td></tr>
+                        <tr><td>逆向的例外</td><td>伟大公司 + 搭档推动 + 认知突破</td><td>2008年投资比亚迪</td><td>突破既有偏好</td></tr>
+                        <tr><td class="highlight">共同内核</td><td>安全边际 + 能力圈 + 长期视角</td><td>—</td><td>始终不变</td></tr>
+                    </tbody>
+                </table>
+
+                <p>把这层演进讲清楚，是为了避免一种最常见的误读：把某位投资家的某笔操作当成永恒教条照搬。<strong>真正值得学的不是"他买了什么"，而是"他为什么在那个阶段改变买法"</strong>。他的方法从低估走向质量，是因为规模变了、时代变了；对普通投资者而言，更该学的是这种"让方法适配自身条件"的清醒，而不是简单复制某一份持仓清单。</p>
+
+                <div class="highlight-box alert">
+                    <p><strong>风险提示：</strong>任何方法论都有它的适用条件。"以合理价格买伟大公司"在大资金长周期里成立，不等于任何价格买入伟大公司都成立；"捡烟蒂"在资金小时有效，也不等于深度低估就一定是机会。脱离条件照搬方法，是用别人的地图走自己的路。</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="section">
+            <div class="section-header">
+                <div class="section-number">04</div>
+                <h3 class="section-title">财富观：把99%还给社会</h3>
+                <span class="section-tag">价值观</span>
+            </div>
+            <div class="content">
+                <p>如果说投资业绩让人敬佩，那么他对财富的态度更值得记下。从2006年起，他开始分批捐出绝大部分财产，并承诺把自己99%的资产捐赠出来。他曾用一个幽默的比喻解释这件事：把钱交给别人不放心，但交给一位比自己更富有的友人放心——因为对方同样不在乎钱，让不在乎钱的人去管钱，反而更安全。这位友人发起的慈善基金会，迄今累计收到约400亿美元的捐赠。</p>
+
+                <p>更难得的是，他与这位友人共同发起的捐赠倡议，带动了全球数百位富豪承诺捐出过半财富。这不是一次性的善举，而是把"财富终须回归社会"变成了一场有影响力的行动。<strong>一个人如何看待钱，最终会决定他能积累多少、又能留下什么</strong>——因为他不在乎钱，反而能更冷静地做决策、更长期地持有，钱也就越多。这种心态与投资上的纪律其实是同源的：不被短期得失牵着走，才能拿到长期的结果。</p>
+
+                <table class="data-table">
+                    <thead>
+                        <tr><th>维度</th><th>关键事实</th><th>背后心态</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>捐赠起点</td><td>2006年起分批捐出绝大部分财产</td><td>财富取之于社会</td></tr>
+                        <tr><td>捐赠承诺</td><td>承诺捐出约99%的资产</td><td>不留巨额财富给后代</td></tr>
+                        <tr><td>累计规模</td><td>一家慈善基金会收到约400亿美元</td><td>影响力放大</td></tr>
+                        <tr><td class="highlight">外溢效应</td><td>带动全球数百位富豪承诺捐出过半财富</td><td>从个人善举到群体行动</td></tr>
+                    </tbody>
+                </table>
+
+                <p>这一层对普通投资者的启示，不在于捐多少，而在于<strong>把钱当成工具而非目的</strong>。投研一直讲的三句偈——恒时满仓、规律性兑现利润、利润不返场——其实也暗含类似的心态：既不害怕持有，也不贪恋浮盈；该兑现时兑现，兑现后不急着把利润重新投回风险里。能做到这一点的人，往往不是最聪明的，而是最不被情绪左右的。</p>
+
+                <div class="quote-block">
+                    <p>把几乎全部财富还给社会，需要的不只是慷慨，更是一种对钱的清醒：钱是工具，不是目的。不在乎钱的人，反而更可能把钱管好——投资如此，人生亦然。</p>
+                    <div class="quote-author">— 投研核心观点</div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section">
+            <div class="section-header">
+                <div class="section-number">05</div>
+                <h3 class="section-title">缅怀与传承：可复制的是纪律，不可复制的是时代</h3>
+                <span class="section-tag">操作与展望</span>
+            </div>
+            <div class="content">
+                <p>把这位投资家的一生收拢成一句评价：他把一家衰落的纺织厂变成了万亿美元的帝国，用60年近19.9%的年化证明了"慢慢变富并不慢"，又把几乎所有财富承诺回馈给社会。他的成功生长在一个漫长和平与繁荣的国家，秉承着穿越周期、行之有效的投资哲学，兼具卓然的远见、淡然的心态与坚持己见的勇气。这些条件缺一不可，也正因如此，难以复制。</p>
+
+                <p>对普通投资者而言，与其期待出现另一位同样的投资家，不如把这套方法里真正可迁移的部分变成自己的纪律。下面这张表，把本期提炼的几条落到可操作的口径上。</p>
+
+                <table class="data-table">
+                    <thead>
+                        <tr><th>方法论要点</th><th>口述案例</th><th>可迁移的纪律</th><th>跟踪/检验</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>长期复利</td><td>60年年化约19.9%、累计约5.5万倍</td><td>追求稳定复利，不赌单年暴利</td><td>看多年年化，不看单年排名</td></tr>
+                        <tr><td>回撤控制</td><td>标普下跌13年仅2年跌幅超指数</td><td>防守优先，避免深跌击穿本金</td><td>下跌年份的相对表现</td></tr>
+                        <tr><td>方法随条件演进</td><td>从捡烟蒂到买伟大公司</td><td>让方法适配资金规模与时代</td><td>定期检视方法是否仍有效</td></tr>
+                        <tr><td class="highlight">心态与纪律</td><td>承诺捐出99%财产、不在乎钱</td><td>恒时满仓、规律兑现、利润不返场</td><td>是否被短期情绪左右</td></tr>
+                    </tbody>
+                </table>
+
+                <p>最后留三条判据。第一，<strong>衡量一套方法，看它穿越了多少轮周期，不看它某一年的排名</strong>——60年19.9%的意义，远大于任何一年的冠军。第二，<strong>衡量一个投资者，看他在下跌年份的表现，不看他在上涨年份的锋芒</strong>——防守能力才是长期胜出的分水岭。第三，<strong>衡量一次传承，看方法能否被迁移，不看传奇能否被复制</strong>——时代不可复制，纪律可以。</p>
+
+                <p>一位投资家的离开，是一个时代的句点，却不是一套方法的终点。期待未来会有更多市场参与者，把穿越周期的方法、淡然的心态与长期主义，变成自己的日常纪律。这或许是对一位96岁投资家最好的缅怀——<strong>不是记住他买了什么，而是照着他的纪律去做</strong>。</p>
+
+                <div class="quote-block">
+                    <p>慢慢变富并不慢。慢慢变富的前提，是不被任何一次下跌击穿、不被任何一次上涨冲昏。恒时满仓、规律性兑现利润、利润不返场——把方法变成纪律，才是对一个时代最好的传承。</p>
+                    <div class="quote-author">— 投研核心观点</div>
+                </div>
+            </div>
+        </section>
+
+        <footer class="footer">
+            <p>投研晨报 · 2026年12月2日</p>
+            <p>本报告基于公开信息与音频纪要整理，所有数据均经公开来源交叉核对</p>
+            <p class="disclaimer">本报告仅供内部研究参考，不构成任何投资建议。市场有风险，决策需独立判断。文中观点随市场变化可能调整，不另行通知。</p>
+        </footer>
+    </div>
+</body>
+</html>
