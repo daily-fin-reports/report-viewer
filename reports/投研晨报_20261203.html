@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>投研晨报 · 2026年12月3日</title>
+    <style>
+        :root {
+            --bg-dark: #0d1117;
+            --bg-card: #161b22;
+            --bg-elevated: #1c2128;
+            --border: #30363d;
+            --gold: #d4a853;
+            --gold-light: #e8c87a;
+            --red: #c0392b;
+            --green: #27ae60;
+            --blue: #58a6ff;
+            --text-primary: #e6edf3;
+            --text-secondary: #8b949e;
+            --text-muted: #6e7681;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+            background: var(--bg-dark);
+            color: var(--text-primary);
+            line-height: 1.7;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 48px 40px;
+        }
+
+        .header {
+            text-align: center;
+            padding-bottom: 32px;
+            border-bottom: 1px solid var(--border);
+            margin-bottom: 32px;
+        }
+
+        .header-badge {
+            display: inline-block;
+            background: linear-gradient(135deg, var(--gold), #b8943a);
+            color: #000;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            padding: 4px 16px;
+            border-radius: 4px;
+            margin-bottom: 16px;
+        }
+
+        .header h1 {
+            font-size: 40px;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+            margin-bottom: 8px;
+            background: linear-gradient(135deg, var(--gold-light), var(--gold));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .header-sub {
+            color: var(--text-secondary);
+            font-size: 16px;
+            letter-spacing: 1px;
+        }
+
+        .header-date {
+            margin-top: 12px;
+            font-size: 14px;
+            color: var(--text-muted);
+            font-family: "SF Mono", Monaco, monospace;
+        }
+
+        .executive-summary {
+            background: linear-gradient(135deg, rgba(212,168,83,0.08), rgba(39,174,96,0.05));
+            border: 1px solid rgba(212,168,83,0.2);
+            border-radius: 12px;
+            padding: 24px;
+            margin-bottom: 32px;
+        }
+
+        .executive-summary h2 {
+            font-size: 16px;
+            color: var(--gold);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .executive-summary h2::before { content: "◆"; font-size: 10px; }
+
+        .summary-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 16px;
+        }
+
+        .summary-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+        }
+
+        .summary-icon {
+            width: 36px;
+            height: 36px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 16px;
+            flex-shrink: 0;
+        }
+
+        .summary-icon.gold { background: rgba(212,168,83,0.15); }
+        .summary-icon.red { background: rgba(192,57,43,0.15); }
+        .summary-icon.green { background: rgba(39,174,96,0.15); }
+        .summary-icon.blue { background: rgba(52,152,219,0.15); }
+
+        .summary-text {
+            font-size: 15px;
+            color: var(--text-secondary);
+            line-height: 1.6;
+        }
+
+        .summary-text strong {
+            color: var(--text-primary);
+            display: block;
+            margin-bottom: 2px;
+        }
+
+        .section {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 28px;
+            margin-bottom: 24px;
+        }
+
+        .section-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 20px;
+            padding-bottom: 16px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .section-number {
+            width: 32px;
+            height: 32px;
+            border-radius: 8px;
+            background: linear-gradient(135deg, var(--gold), #b8943a);
+            color: #000;
+            font-size: 14px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .section-title { font-size: 22px; font-weight: 600; }
+
+        .section-tag {
+            margin-left: auto;
+            font-size: 12px;
+            padding: 2px 10px;
+            border-radius: 4px;
+            background: rgba(212,168,83,0.1);
+            color: var(--gold);
+            border: 1px solid rgba(212,168,83,0.2);
+        }
+
+        .content p {
+            color: var(--text-secondary);
+            font-size: 16px;
+            margin-bottom: 14px;
+        }
+
+        .content strong { color: var(--text-primary); font-weight: 600; }
+
+        .highlight-box {
+            background: var(--bg-elevated);
+            border-left: 3px solid var(--gold);
+            padding: 16px 20px;
+            border-radius: 0 8px 8px 0;
+            margin: 16px 0;
+        }
+
+        .highlight-box.alert { border-left-color: var(--red); }
+        .highlight-box.success { border-left-color: var(--green); }
+        .highlight-box p { margin: 0; font-size: 15px; }
+
+        .impact-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 16px;
+            margin-top: 16px;
+        }
+
+        .impact-card {
+            background: var(--bg-elevated);
+            border-radius: 8px;
+            padding: 16px;
+            border: 1px solid var(--border);
+        }
+
+        .impact-card h4 {
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .impact-card.positive h4 { color: var(--green); }
+        .impact-card.negative h4 { color: var(--red); }
+        .impact-card.neutral h4 { color: var(--gold); }
+
+        .impact-card ul {
+            list-style: none;
+            font-size: 15px;
+            color: var(--text-secondary);
+        }
+
+        .impact-card ul li {
+            padding: 3px 0;
+            padding-left: 14px;
+            position: relative;
+        }
+
+        .impact-card ul li::before {
+            content: "—";
+            position: absolute;
+            left: 0;
+            color: var(--text-muted);
+        }
+
+        .quote-block {
+            background: var(--bg-elevated);
+            border-radius: 8px;
+            padding: 20px 24px;
+            margin: 20px 0;
+            position: relative;
+        }
+
+        .quote-block::before {
+            content: "\201C";
+            font-size: 48px;
+            color: var(--gold);
+            opacity: 0.3;
+            position: absolute;
+            top: 8px;
+            left: 16px;
+            line-height: 1;
+        }
+
+        .quote-block p {
+            margin: 0;
+            font-style: italic;
+            color: var(--text-primary);
+            padding-left: 24px;
+            font-size: 16px;
+        }
+
+        .quote-author {
+            text-align: right;
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-top: 12px;
+            padding-left: 24px;
+        }
+
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 16px 0;
+            font-size: 15px;
+        }
+
+        .data-table th {
+            text-align: left;
+            padding: 12px 14px;
+            background: var(--bg-elevated);
+            color: var(--text-muted);
+            font-weight: 500;
+            text-transform: uppercase;
+            font-size: 12px;
+            letter-spacing: 0.5px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .data-table td {
+            padding: 14px;
+            border-bottom: 1px solid var(--border);
+            color: var(--text-secondary);
+            vertical-align: top;
+            line-height: 1.6;
+        }
+
+        .data-table.wide { font-size: 14px; }
+        .data-table.wide th { padding: 10px 10px; }
+        .data-table.wide td { padding: 11px 10px; }
+
+        .data-table tr:last-child td { border-bottom: none; }
+
+        .data-table .trend-up { color: var(--green); font-weight: 600; }
+        .data-table .trend-down { color: var(--red); font-weight: 600; }
+        .data-table .highlight { color: var(--gold); font-weight: 600; }
+
+        .footer {
+            text-align: center;
+            padding-top: 32px;
+            border-top: 1px solid var(--border);
+            margin-top: 40px;
+        }
+
+        .footer p {
+            font-size: 14px;
+            color: var(--text-muted);
+            margin-bottom: 6px;
+        }
+
+        .footer .disclaimer {
+            font-size: 13px;
+            color: #484f58;
+            max-width: 600px;
+            margin: 16px auto 0;
+            line-height: 1.6;
+        }
+
+        @media (max-width: 768px) {
+            .container { padding: 24px 20px; }
+            .impact-grid { grid-template-columns: 1fr; }
+            .summary-grid { grid-template-columns: 1fr; }
+            .header h1 { font-size: 28px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <div class="header-badge">VIP Research Brief</div>
+            <h1>投研晨报</h1>
+            <p class="header-sub">12月3日一家芯片公司创始人完成国会众议院相关委员会首次闭门质询、历时8个多小时，坚定否认对美国国家安全构成威胁、并称已遵守全部适用出口管制，对违法指控逐条回绝 · 争议焦点在新加坡销售披露：该市场销售曾占18%，口径从按账单地区改按客户所在地后不再单列，两位民主党议员要求12月14日前说明、情报委员会另约12月9日保密庭讯 · 创始人多次呼吁"不要再封锁"，阿里与腾讯已出现海外芯片砍单、预算转向国产GPU；实测华为芯片加超算集群效率约为B200的三分之一到四分之一、价格亦在同一量级，主力芯片已迭代至B300 · 政策松紧是双向博弈，管制收紧倒逼替代、替代成熟又可能带来松动，不要把宝押在单边；下一个观察点在12月8日美联储对明年上半年利率路径的展望，确定性落地后再规划明年的国内与海外资产配置</p>
+            <p class="header-date">2026年12月3日 · 国会闭门质询与国产替代的回声 · 音频纪要整理</p>
+        </header>
+
+        <div class="executive-summary">
+            <h2>核心摘要</h2>
+            <div class="summary-grid">
+                <div class="summary-item">
+                    <div class="summary-icon gold">🎯</div>
+                    <div class="summary-text">
+                        <strong>一场质询，两场博弈</strong>
+                        表面是法律层面回绝违法指控，深层是出口管制与国产替代的产业攻防。<strong>争的是芯片流向，变的是全球算力格局</strong>
+                    </div>
+                </div>
+                <div class="summary-item">
+                    <div class="summary-icon red">🔴</div>
+                    <div class="summary-text">
+                        <strong>披露口径变了，追问不会停</strong>
+                        新加坡销售曾占18%、如今不再单列，两位议员追到12月14日；情报委员会另约12月9日保密庭讯。<strong>这才刚开始</strong>
+                    </div>
+                </div>
+                <div class="summary-item">
+                    <div class="summary-icon blue">🔵</div>
+                    <div class="summary-text">
+                        <strong>封锁的回声已经出现</strong>
+                        海外芯片砍单、预算转向国产GPU，华为芯片加超算集群效率达B200的三分之一到四分之一。<strong>能用，且经济性可算</strong>
+                    </div>
+                </div>
+                <div class="summary-item">
+                    <div class="summary-icon green">✨</div>
+                    <div class="summary-text">
+                        <strong>政策会摇摆，宝不能全押</strong>
+                        管制松紧是双向博弈；下一观察点在12月8日美联储。<strong>自主可控才是自己的战略</strong>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <section class="section">
+            <div class="section-header">
+                <div class="section-number">01</div>
+                <h3 class="section-title">核心结论：一场质询，两场博弈</h3>
+                <span class="section-tag">核心定性</span>
+            </div>
+            <div class="content">
+                <p>12月3日，一家芯片公司创始人完成了国会众议院相关委员会的首次闭门质询，过程持续8个多小时。市场很容易把这场质询读成一场"法律答辩"——违法与否、有没有转移芯片、有没有泄露机密。但把质询前后的动作连起来看，会得到一层更重要的判断：<strong>法律层面的攻防只是表层，真正的变量是出口管制正在把全球算力格局推向一次重新分工</strong>。</p>
+
+                <p>表层这场，结论其实清楚。当事方对违法指控给出了坚定回绝：否认对美国国家安全构成威胁，称已遵守所有适用的出口管制与国家安全法律，没有向被认定会转移芯片的客户出售受限制芯片，也否认曾泄露敏感或机密信息。质询中被反复追问芯片走私、许可申报等问题时，多以"记不清"作答——追问的一方并不满意，但始终没有拿出实锤证据。</p>
+
+                <p>深层那场，才是本期真正的重点。在这场质询之前，当事方多次向政府传递过一个口径：不要再封锁，继续封锁只会促使中国企业全面转向国产算力。而这个判断正在被数据验证——海外芯片的砍单已经出现，国产算力的可用性也在被实测。<strong>与上一期（12月4日）"外部规则改变、真正的变量在自己"的判断一脉相承：外部约束能改变节奏，但改变不了方向</strong>。</p>
+
+                <table class="data-table">
+                    <thead>
+                        <tr><th>维度</th><th>表层：法律攻防</th><th>深层：产业博弈</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>争的是什么</td><td>是否违法、是否泄密</td><td>芯片流向与算力格局</td></tr>
+                        <tr><td>当前状态</td><td>指控被坚定回绝、无实锤</td><td>追问持续、庭讯未完</td></tr>
+                        <tr><td>对市场的意义</td><td>影响情绪，不决定趋势</td><td>决定国产替代的节奏</td></tr>
+                        <tr><td>可操作的结论</td><td>不因表态追涨杀跌</td><td>跟订单与产能落地</td></tr>
+                    </tbody>
+                </table>
+
+                <div class="highlight-box">
+                    <p><strong>投研核心观点：</strong>把一次质询当成"利空"或"利好"来交易，是把它看小了。它真正的价值在于确认了一个方向——出口管制的边界越收紧，国产算力被倒逼成熟的速度就越快。跟踪这条线，要跟的是砍单是否延续、国产芯片能否放量，而不是庭讯上的措辞交锋。</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="section">
+            <div class="section-header">
+                <div class="section-number">02</div>
+                <h3 class="section-title">质询现场：8小时闭门，坚定否认与"记不清"</h3>
+                <span class="section-tag">事件还原</span>
+            </div>
+            <div class="content">
+                <p>这是相关委员会的首次闭门质询，持续8个多小时。闭门意味着外界看不到完整记录，能看到的是当事方事后给出的口径与追问方的公开表态。从这些信息里，可以把交锋拆成两类问题：一类是"有没有违法"，另一类是"为什么改了披露方式"。</p>
+
+                <p>第一类问题上，回应的口径非常明确：在法律上"没有瑕疵"，不是明知国家安全法与出口管制要求、还刻意通过第三方国家或第三方公司把芯片销往不允许的地区；同时否认曾泄露敏感或机密信息。对违法方面的指控，态度是坚定回绝；至于私德与公德层面，给出的口径是并无不当之处。这类回答属于典型的"划清法律边界"——把争议限定在可举证的范围里，而追问方恰好缺少实锤。</p>
+
+                <p>第二类问题涉及具体细节。围绕芯片走私报告、许可申报、相关企业调查等，多位追问者得到的回答是"记不住、记不清"。这种答法在情绪上很难让人满意，但在没有实锤证据的前提下，也很难转化为法律结论。<strong>这解释了为什么质询会延续而不是当场收场——追问方需要的是文件与数据，而不是态度</strong>。</p>
+
+                <table class="data-table">
+                    <thead>
+                        <tr><th>追问方向</th><th>回应口径</th><th>当前性质</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>是否威胁国家安全</td><td>否认，称已遵守全部适用法规</td><td>无实锤，指控被回绝</td></tr>
+                        <tr><td>是否向受限客户出售芯片</td><td>否认通过第三方规避出口管制</td><td>需文件核实</td></tr>
+                        <tr><td>是否泄露敏感或机密信息</td><td>否认</td><td>无实锤</td></tr>
+                        <tr><td>芯片走私、许可申报等细节</td><td>多位细节以"记不清"作答</td><td class="highlight">追问延续，庭讯未完</td></tr>
+                    </tbody>
+                </table>
+
+                <p>值得单独记一笔的是质询之后的公开亮相。原定于同一时段举行的GTC华盛顿开发者大会，一度被普遍视作当事方无法出席；但闭门质询结束后，当事方仍现身大会，并未做主旨演讲，而是由公司同事完成，自己登台讲了约20分钟。作为行业意见领袖，在这个场合的"在场"本身就有信号意义——缺席会被解读，在场则把影响压回到可控范围。这一层不涉及观点对错，属于危机沟通的标准动作。</p>
+            </div>
+        </section>
+
+        <section class="section">
+            <div class="section-header">
+                <div class="section-number">03</div>
+                <h3 class="section-title">披露口径之争：新加坡18%为何不再单列</h3>
+                <span class="section-tag">会计口径</span>
+            </div>
+            <div class="content">
+                <p>整场质询里，最具市场价值的一条线索不在"有没有违法"，而在"为什么不再披露新加坡销售"。此前公司会把向新加坡的销售单独列示，某一时期这一市场占公司收入的比重约为18%；后来这项单独披露消失了。两位民主党议员据此追问，要求当事方在12月14日之前给出说明；众议院情报委员会也同步要求出席12月9日的保密庭讯会。</p>
+
+                <p>当事方给出的口径是：调整了地区收入的披露方式——原来按客户账单收入的所在地区披露，现在改按客户本身所在地，因此不再单独披露新加坡。这个解释在会计上并非不成立：账单地址与实际客户所在地确实可能出现偏离。但在监管视角里，<strong>口径变更本身就足以构成追问的理由</strong>——尤其是在一个高度敏感的出口管制议题上，披露透明度下降天然会被解读为"有东西不想让人看到"。</p>
+
+                <div class="highlight-box alert">
+                    <p><strong>风险提示：</strong>披露口径变更不等于违规，但它会成为一个持续的追问抓手。12月9日的保密庭讯和12月14日的说明期限是两个明确的时间点，在此之前，任何关于"芯片经第三方流转"的传闻都可能被放大。不要把"没有实锤"等同于"事情结束"。</p>
+                </div>
+
+                <p>这件事对投资判断的意义，在于提醒我们区分两类信息：一类是<strong>可以被证伪的事实</strong>（是否违法、是否有实锤），另一类是<strong>会持续发酵的预期</strong>（透明度下降、追问升级）。前者决定事件的最终定性，后者决定短期的情绪波动。对前者保持耐心、对后者保持警惕，是这一类事件最稳妥的处理方式。</p>
+
+                <table class="data-table">
+                    <thead>
+                        <tr><th>时间</th><th>事项</th><th>性质</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>此前</td><td>新加坡销售单独列示，占比曾约18%</td><td>历史披露口径</td></tr>
+                        <tr><td>调整后</td><td>改按客户所在地披露，不再单列新加坡</td><td class="highlight">透明度下降</td></tr>
+                        <tr><td>12月9日</td><td>众议院情报委员会保密庭讯</td><td>追问升级</td></tr>
+                        <tr><td>12月14日</td><td>要求就披露问题作出说明的期限</td><td>明确时间点</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <section class="section">
+            <div class="section-header">
+                <div class="section-number">04</div>
+                <h3 class="section-title">封锁的回声：砍单已现，国产算力走到哪一步</h3>
+                <span class="section-tag">产业主线</span>
+            </div>
+            <div class="content">
+                <p>质询之外，真正对产业和市场有意义的，是当事方反复向政府传递的那句话：不要再封锁。逻辑并不复杂——继续封锁，只会促使中国企业全面转向华为与国产算力。这不是危言耸听，砍单已经在发生：阿里、腾讯等企业把从海外购买芯片的预算停掉，部分资金转向国内GPU厂商。这几天A股国产替代成为重要主线，背后正是这个现实支撑，而不是纯粹的概念炒作。</p>
+
+                <p>更值得写下来的是一组可用性实测。某模型与国产昇腾生态深度融合后跑出的数据显示：用华为芯片与超算集群得出的效率，约为B200能力的三分之一到四分之一——差距依然显著，且B200还不是英伟达最高端产品，当前主力已是B300。单看绝对性能，这个数字会让人泄气；但把它和价格放在一起看，结论就完全不同：<strong>我们的价格也大致是对方的三分之一到四分之一，能力是其三分之一到四分之一，从经济性上是算得过来的</strong>。三个臭皮匠顶一个诸葛亮，在不考虑占地与能耗的前提下，这是一套可以用、且不太拉胯的替代方案。</p>
+
+                <p>这里最需要守住的判断有两层。第一层，<strong>先解决"有没有"，再解决"好不好"</strong>。国产算力达到海外上一代产品的水平，已经难能可贵——它意味着我们有了一个折中的、不至于被卡死的选项，而不是从零开始。第二层，<strong>政策是双向博弈，不要把宝全押在管制松紧上</strong>。如果看到国产算力赶上来，管制反而可能放松；如果把它当成单向趋势，就会在高低切换中被反复打脸。</p>
+
+                <table class="data-table">
+                    <thead>
+                        <tr><th>维度</th><th>海外高端（B200/B300）</th><th>国产算力（华为芯片+超算集群）</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>相对效率</td><td>基准（B200，非最高端）</td><td>约为其1/3至1/4</td></tr>
+                        <tr><td>相对价格</td><td>基准</td><td>约为其1/3至1/4</td></tr>
+                        <tr><td>经济性</td><td>性能领先</td><td class="highlight">性价比可算，能用</td></tr>
+                        <tr><td>产业状态</td><td>主力已迭代至B300</td><td>达上一代水平，放量可期</td></tr>
+                    </tbody>
+                </table>
+
+                <p>从中国自身的战略选择看，方向其实没有悬念：自己能做的就自己做，不能依赖国外。高端光刻机被卡，就去想怎么绕开它、用别的工艺路径做出高端芯片——这条逻辑和国产算力的推进是同一个故事。<strong>展望明年，国产GPU与算力服务器公司的放量是值得期待的，但节奏要看订单与产能是否能真正落地</strong>，而不是看一次质询的措辞。</p>
+
+                <div class="highlight-box success">
+                    <p><strong>操作提示：</strong>国产替代可以跟，但跟的是产能、订单与实测效率，不是"被封锁"这个情绪标题。能力达到三分之一到四分之一、价格也在这个量级，说明它已经从概念进入可用阶段——这比任何口号都更有说服力。</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="section">
+            <div class="section-header">
+                <div class="section-number">05</div>
+                <h3 class="section-title">操作与观察点：不押注单一变量，等12月8日美联储</h3>
+                <span class="section-tag">行为纪律</span>
+            </div>
+            <div class="content">
+                <p>把三条线索收拢到操作层面。第一条，质询本身属于情绪层，它影响短期风险偏好，但不改变产业方向；第二条，披露口径的追问有明确时间点（12月9日、12月14日），在这之前要防的是传闻放大；第三条，国产替代是有实测与订单支撑的产业主线，但要防的是把政策摇摆当成单向趋势。</p>
+
+                <table class="data-table">
+                    <thead>
+                        <tr><th>线索</th><th>当前定性</th><th>操作口径</th><th>跟踪指标</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>国会闭门质询</td><td>情绪层，非趋势变量</td><td>不因表态追涨杀跌</td><td>12月9日庭讯、12月14日说明</td></tr>
+                        <tr><td>披露口径变化</td><td>透明度下降，追问延续</td><td>防传闻放大，等事实</td><td>监管后续披露要求</td></tr>
+                        <tr><td>国产算力替代</td><td>从概念进入可用阶段</td><td>跟订单与产能，不跟情绪标题</td><td>砍单是否延续、GPU放量进度</td></tr>
+                        <tr><td>宏观流动性</td><td>等待方向确认</td><td>12月8日前保持纪律</td><td>美联储对明年上半年利率路径的展望</td></tr>
+                    </tbody>
+                </table>
+
+                <p>下一个明确的观察点是12月8日的美联储。在当前宏观环境下，其对未来、尤其是明年上半年利率路径的展望一旦落定，市场的不确定性会进一步下降——到那时再规划明年国内与海外资产配置，会比现在凭预期下注更从容。<strong>年底是筹谋明年的时候，而筹谋的前提是把变量看清楚，不是把仓位先押上去</strong>。</p>
+
+                <p>最后留三条判据。第一，<strong>看一次质询，分清法律定性与产业方向</strong>——前者影响情绪，后者决定趋势，混在一起就会追涨杀跌。第二，<strong>看一条产业主线，看它有没有跨过"可用"这道门槛</strong>——效率达三分之一到四分之一、价格也在同一量级，说明它已经能用了，这和纯概念是两回事。第三，<strong>看一个政策变量，看它的双向性</strong>——管制收紧会倒逼替代，替代成熟又会带来松动，押注单边都会出错。</p>
+
+                <div class="quote-block">
+                    <p>恒时满仓、规律性兑现利润、利润不返场。封锁改变的是节奏，改变不了方向；政策会摇摆，自主可控才是自己的战略。年底筹谋明年，先看清变量，再谈配置。</p>
+                    <div class="quote-author">— 投研核心观点</div>
+                </div>
+            </div>
+        </section>
+
+        <footer class="footer">
+            <p>投研晨报 · 2026年12月3日</p>
+            <p>本报告基于公开信息与音频纪要整理，所有数据均经公开来源交叉核对</p>
+            <p class="disclaimer">本报告仅供内部研究参考，不构成任何投资建议。市场有风险，决策需独立判断。文中观点随市场变化可能调整，不另行通知。</p>
+        </footer>
+    </div>
+</body>
+</html>
