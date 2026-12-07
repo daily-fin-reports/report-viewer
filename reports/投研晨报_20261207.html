@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>投研晨报 · 2026年12月7日</title>
+    <style>
+        :root {
+            --bg-dark: #0d1117;
+            --bg-card: #161b22;
+            --bg-elevated: #1c2128;
+            --border: #30363d;
+            --gold: #d4a853;
+            --gold-light: #e8c87a;
+            --red: #c0392b;
+            --green: #27ae60;
+            --blue: #58a6ff;
+            --text-primary: #e6edf3;
+            --text-secondary: #8b949e;
+            --text-muted: #6e7681;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+            background: var(--bg-dark);
+            color: var(--text-primary);
+            line-height: 1.7;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 48px 40px;
+        }
+
+        .header {
+            text-align: center;
+            padding-bottom: 32px;
+            border-bottom: 1px solid var(--border);
+            margin-bottom: 32px;
+        }
+
+        .header-badge {
+            display: inline-block;
+            background: linear-gradient(135deg, var(--gold), #b8943a);
+            color: #000;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            padding: 4px 16px;
+            border-radius: 4px;
+            margin-bottom: 16px;
+        }
+
+        .header h1 {
+            font-size: 40px;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+            margin-bottom: 8px;
+            background: linear-gradient(135deg, var(--gold-light), var(--gold));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .header-sub {
+            color: var(--text-secondary);
+            font-size: 16px;
+            letter-spacing: 1px;
+        }
+
+        .header-date {
+            margin-top: 12px;
+            font-size: 14px;
+            color: var(--text-muted);
+            font-family: "SF Mono", Monaco, monospace;
+        }
+
+        .executive-summary {
+            background: linear-gradient(135deg, rgba(212,168,83,0.08), rgba(39,174,96,0.05));
+            border: 1px solid rgba(212,168,83,0.2);
+            border-radius: 12px;
+            padding: 24px;
+            margin-bottom: 32px;
+        }
+
+        .executive-summary h2 {
+            font-size: 16px;
+            color: var(--gold);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .executive-summary h2::before { content: "◆"; font-size: 10px; }
+
+        .summary-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 16px;
+        }
+
+        .summary-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+        }
+
+        .summary-icon {
+            width: 36px;
+            height: 36px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 16px;
+            flex-shrink: 0;
+        }
+
+        .summary-icon.gold { background: rgba(212,168,83,0.15); }
+        .summary-icon.red { background: rgba(192,57,43,0.15); }
+        .summary-icon.green { background: rgba(39,174,96,0.15); }
+        .summary-icon.blue { background: rgba(52,152,219,0.15); }
+
+        .summary-text {
+            font-size: 15px;
+            color: var(--text-secondary);
+            line-height: 1.6;
+        }
+
+        .summary-text strong {
+            color: var(--text-primary);
+            display: block;
+            margin-bottom: 2px;
+        }
+
+        .section {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 28px;
+            margin-bottom: 24px;
+        }
+
+        .section-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 20px;
+            padding-bottom: 16px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .section-number {
+            width: 32px;
+            height: 32px;
+            border-radius: 8px;
+            background: linear-gradient(135deg, var(--gold), #b8943a);
+            color: #000;
+            font-size: 14px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .section-title { font-size: 22px; font-weight: 600; }
+
+        .section-tag {
+            margin-left: auto;
+            font-size: 12px;
+            padding: 2px 10px;
+            border-radius: 4px;
+            background: rgba(212,168,83,0.1);
+            color: var(--gold);
+            border: 1px solid rgba(212,168,83,0.2);
+        }
+
+        .content p {
+            color: var(--text-secondary);
+            font-size: 16px;
+            margin-bottom: 14px;
+        }
+
+        .content strong { color: var(--text-primary); font-weight: 600; }
+
+        .highlight-box {
+            background: var(--bg-elevated);
+            border-left: 3px solid var(--gold);
+            padding: 16px 20px;
+            border-radius: 0 8px 8px 0;
+            margin: 16px 0;
+        }
+
+        .highlight-box.alert { border-left-color: var(--red); }
+        .highlight-box.success { border-left-color: var(--green); }
+        .highlight-box p { margin: 0; font-size: 15px; }
+
+        .impact-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 16px;
+            margin-top: 16px;
+        }
+
+        .impact-card {
+            background: var(--bg-elevated);
+            border-radius: 8px;
+            padding: 16px;
+            border: 1px solid var(--border);
+        }
+
+        .impact-card h4 {
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .impact-card.positive h4 { color: var(--green); }
+        .impact-card.negative h4 { color: var(--red); }
+        .impact-card.neutral h4 { color: var(--gold); }
+
+        .impact-card ul {
+            list-style: none;
+            font-size: 15px;
+            color: var(--text-secondary);
+        }
+
+        .impact-card ul li {
+            padding: 3px 0;
+            padding-left: 14px;
+            position: relative;
+        }
+
+        .impact-card ul li::before {
+            content: "—";
+            position: absolute;
+            left: 0;
+            color: var(--text-muted);
+        }
+
+        .quote-block {
+            background: var(--bg-elevated);
+            border-radius: 8px;
+            padding: 20px 24px;
+            margin: 20px 0;
+            position: relative;
+        }
+
+        .quote-block::before {
+            content: "\201C";
+            font-size: 48px;
+            color: var(--gold);
+            opacity: 0.3;
+            position: absolute;
+            top: 8px;
+            left: 16px;
+            line-height: 1;
+        }
+
+        .quote-block p {
+            margin: 0;
+            font-style: italic;
+            color: var(--text-primary);
+            padding-left: 24px;
+            font-size: 16px;
+        }
+
+        .quote-author {
+            text-align: right;
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-top: 12px;
+            padding-left: 24px;
+        }
+
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 16px 0;
+            font-size: 15px;
+        }
+
+        .data-table th {
+            text-align: left;
+            padding: 12px 14px;
+            background: var(--bg-elevated);
+            color: var(--text-muted);
+            font-weight: 500;
+            text-transform: uppercase;
+            font-size: 12px;
+            letter-spacing: 0.5px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .data-table td {
+            padding: 14px;
+            border-bottom: 1px solid var(--border);
+            color: var(--text-secondary);
+            vertical-align: top;
+            line-height: 1.6;
+        }
+
+        .data-table.wide { font-size: 14px; }
+        .data-table.wide th { padding: 10px 10px; }
+        .data-table.wide td { padding: 11px 10px; }
+
+        .data-table tr:last-child td { border-bottom: none; }
+
+        .data-table .trend-up { color: var(--green); font-weight: 600; }
+        .data-table .trend-down { color: var(--red); font-weight: 600; }
+        .data-table .highlight { color: var(--gold); font-weight: 600; }
+
+        .footer {
+            text-align: center;
+            padding-top: 32px;
+            border-top: 1px solid var(--border);
+            margin-top: 40px;
+        }
+
+        .footer p {
+            font-size: 14px;
+            color: var(--text-muted);
+            margin-bottom: 6px;
+        }
+
+        .footer .disclaimer {
+            font-size: 13px;
+            color: #484f58;
+            max-width: 600px;
+            margin: 16px auto 0;
+            line-height: 1.6;
+        }
+
+        @media (max-width: 768px) {
+            .container { padding: 24px 20px; }
+            .impact-grid { grid-template-columns: 1fr; }
+            .summary-grid { grid-template-columns: 1fr; }
+            .header h1 { font-size: 28px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <div class="header-badge">VIP Research Brief</div>
+            <h1>投研晨报</h1>
+            <p class="header-sub">美股12月6日美东晚9点启动「23×5」交易：每周5天、每天23小时、每日仅休市1小时，北京时间12月7日上午10点开盘，与A股重叠3.5小时；8月隔夜成交仅占0.8%、日均74亿美元，若2028年升至10%则外国账户年化增量约5.19万亿美元 · 比特币12月1日至5日从61292.9美元跌至41311.9美元、四天跌去约2万美元，12月4日全网爆仓36.72亿美元列历史第五，24小时爆仓超13.8万人、多头占比逾85% · 黄金12月4日现货涨1.35%报3784.01美元、COMEX涨0.98%报3807.8美元，此前自3400美元附近反弹 · 美股12月4日纳指跌2.37%、费半跌6.4%、英伟达跌7.81%，A股沪指跌1.24%、创业板指跌4.48%，今日三大指数低开、贵金属与酒类逆势上涨</p>
+            <p class="header-date">2026年12月7日 · 周一 · 交易时段争夺与共识型资产的裂缝 · 音频纪要整理</p>
+        </header>
+
+        <div class="executive-summary">
+            <h2>核心摘要</h2>
+            <div class="summary-grid">
+                <div class="summary-item">
+                    <div class="summary-icon gold">🎯</div>
+                    <div class="summary-text">
+                        <strong>延长交易是阳谋，不是阴谋</strong>
+                        美股把交易时间拉到每天23小时，争的是全球订单和定价入口，不是针对某一个市场。首日A股低开0.35%，但真正的变量不在外部，在自己。<strong>打铁还需自身硬</strong>
+                    </div>
+                </div>
+                <div class="summary-item">
+                    <div class="summary-icon blue">🔑</div>
+                    <div class="summary-text">
+                        <strong>比特币与黄金是同一类资产的两面</strong>
+                        两者都靠共识定价、都不产生现金流。密码学恐慌打的是比特币的共识，却强化了黄金——<strong>数字黄金崩了，黄金反而少了一个竞争者</strong>
+                    </div>
+                </div>
+                <div class="summary-item">
+                    <div class="summary-icon red">📉</div>
+                    <div class="summary-text">
+                        <strong>共识型资产的价格不看基本面，看共识的斜率</strong>
+                        比特币四天跌2万美元，导火索是一份"加快迁移"的警告被读成"要被破解"。<strong>短期不要接飞刀</strong>
+                    </div>
+                </div>
+                <div class="summary-item">
+                    <div class="summary-icon gold">✨</div>
+                    <div class="summary-text">
+                        <strong>黄金观点已转向，但预期要降下来</strong>
+                        从5000美元上方的谨慎，转为3700至3800美元的中性偏乐观。方向可以看，但仍要兑现利润、保留本金。<strong>不要涨两天就觉得又行了</strong>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <section class="section">
+            <div class="section-header">
+                <div class="section-number">01</div>
+                <h3 class="section-title">核心结论：一条是交易时段之争，一条是共识资产之变</h3>
+                <span class="section-tag">交易定性</span>
+            </div>
+            <div class="content">
+                <p>本周末两件事被反复问到，恰好分属两个完全不同的层面：美股把交易时间拉长到每天23小时，改的是<strong>市场的运行规则</strong>；比特币四天跌去约2万美元、黄金同步反弹，改的是<strong>一类资产的定价共识</strong>。把两者放在一起看，会得到一条共同的判断——<strong>真正决定价格的，越来越不是资产本身，而是资金在哪里、共识在哪里</strong>。</p>
+
+                <p>先把最容易被带偏的一件事说清楚。关于美股延长交易，市场上流传着"针对中国""割全球韭菜"这类说法。只要稍作推敲就不成立：全球主要资本市场都希望吸引更多海外资金，这是<strong>阳谋，不是阴谋</strong>；争夺的对象是全世界的资金，不是某一个国家。如果我们自己的市场足够健康、回报足够好，同样会希望全球资金来投资——这是每个市场都会做的选择。</p>
+
+                <p>第二件事是比特币与黄金。表面看一个崩、一个涨，方向相反；实际上它们是<strong>同一类资产的两面</strong>。两者都天生带有货币属性，都不产生现金流，价值都建立在"大家认可它有价值"之上。当密码学恐慌动摇比特币的共识时，另一个不需要密码加密的货币属性实体，反而因为少了一个替代竞争者而共识加强。</p>
+
+                <table class="data-table">
+                    <thead>
+                        <tr><th>维度</th><th>美股23×5交易</th><th>比特币与黄金的分化</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>改变了什么</td><td>交易时段与订单归属</td><td>资产定价的共识基础</td></tr>
+                        <tr><td>性质</td><td>制度层的阳谋</td><td>共识层的裂缝</td></tr>
+                        <tr><td>对A股的直接冲击</td><td>有限，资本账户仍有管制</td><td>间接，通过风险偏好传导</td></tr>
+                        <tr><td>真正的变量</td><td>自身市场质量与回报</td><td>共识能否维持、替代者是否出现</td></tr>
+                        <tr><td>可操作的结论</td><td>不因外部规则改变清仓</td><td>降低预期、兑现利润、不接飞刀</td></tr>
+                    </tbody>
+                </table>
+
+                <p>由此得到本期三条主线：第一，交易时段延长是量变而非质变，A股要问的是自己够不够强；第二，共识型资产的价格取决于共识的变化率，不取决于基本面本身；第三，在这种环境里，纪律比预测更重要——<strong>保留本金、兑现利润、利润不返场</strong>。</p>
+            </div>
+        </section>
+
+        <section class="section">
+            <div class="section-header">
+                <div class="section-number">02</div>
+                <h3 class="section-title">美股进入23小时时代：抢的是订单，不是针对谁</h3>
+                <span class="section-tag">制度变化</span>
+            </div>
+            <div class="content">
+                <p>按美国东部时间12月6日晚9点起，纳斯达克与纽约证券交易所等把股票和ETF的交易时间拉长到每周5天、每天23小时，每天只在晚8点休市1小时。这是全球最大的股票市场第一次把交易时段延伸到深夜，也是迈向"7×24小时"的关键一步。按北京时间换算，新时段从12月7日上午10点开始，持续到周六上午9点，每天上午9点至10点休市1小时。</p>
+
+                <p>A股的交易时间是上午9点半到11点半、下午1点到3点。两者重叠3.5小时——在这段时间里，美国可以影响中国，中国也可以影响美国。过去A股开盘时要集中消化前一晚的美股行情，新增时段开启后，隔夜缓冲缩短，两地盘中联动可能增强。</p>
+
+                <p>但把这解读成"针对中国"是典型的过度反应。两个基本事实足以否定它：其一，这是全球主要交易所的普遍动作，港交所12月3日已发布讨论文件研究增设早市与晚市，日本交易所集团也在研究延长，韩国交易所9月14日已推出盘后实时交易；其二，争夺的对象是全世界资金——公开数据显示，截至2026年8月，亚洲投资者持有美国权益证券约5.82万亿美元，占境外投资者持仓的23.1%，这块蛋糕任何交易所都想要。</p>
+
+                <table class="data-table">
+                    <thead>
+                        <tr><th>市场</th><th>动作</th><th>时段</th><th>状态</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>纳斯达克、纽交所等五家</td><td>启动23×5交易</td><td>每天23小时、休市1小时</td><td>12月6日美东晚9点起</td></tr>
+                        <tr><td>港交所</td><td>研究增设早市与晚市</td><td>早6至9点、晚6点至次日1点</td><td>12月3日发布讨论文件</td></tr>
+                        <tr><td>日本交易所集团</td><td>研究进一步延长</td><td>未定</td><td>研究中</td></tr>
+                        <tr><td>韩国交易所</td><td>盘后实时交易</td><td>当地16至20点</td><td>9月14日已推出</td></tr>
+                    </tbody>
+                </table>
+
+                <p>从量级看，变化是渐进的而非突发的。在23小时交易之前，把盘前盘后加在一起，美股一天已经能交易16小时，延长到23小时更多是量上的延续。美国证券交易委员会的数据显示，今年8月隔夜交易只占美股总成交额的0.8%，日均成交额约74亿美元；机构研究预计2028年隔夜占比最高可能到10%，对应的外国账户隔夜年化成交额增量约5.19万亿美元——这个数字相当于港交所当前年化成交额的1.25倍，看起来很大，但<strong>是一个跨越两年的上限推演，不是首日就会发生的资金迁移</strong>。</p>
+
+                <p>值得注意的是受益并不均匀。隔夜交易高度集中于少数热门股票：成交最活跃的10只股票贡献了隔夜市场43.4%的成交股数和50.7%的成交额，而在正常交易时段这两个比例分别只有10.3%和21.1%。这意味着延长交易对苹果、英伟达这类高流动性、容易受隔夜消息影响的资产更有利，对流动性差的小盘股反而可能造成流动性过度分散。同时，超过四分之三的美国买方交易员对改革持保留态度，主要担心夜盘流动性不足、人员配置受限与波动加大。</p>
+
+                <p>对A股的实际影响要分两层看。资金层面，中国资本账户存在管制，通过合格境内机构投资者渠道买海外股票有额度限制，不存在大规模资金被"虹吸"的条件。情绪层面，传导节奏确实会加快——AI、半导体、创新药这些与全球产业链联系紧密的板块，盘中波动可能加大。但<strong>A股的中长期走势仍由国内宏观政策、企业盈利和内部流动性决定</strong>，美股只是外部扰动因子。</p>
+
+                <div class="quote-block">
+                    <p>延长交易是阳谋，不是阴谋。别人延长时段，对我们真正的影响取决于自己够不够强——打铁还需自身硬。</p>
+                    <div class="quote-author">— 投研核心观点</div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section">
+            <div class="section-header">
+                <div class="section-number">03</div>
+                <h3 class="section-title">比特币与黄金：一个共识崩塌，一个共识加强</h3>
+                <span class="section-tag">共识定价</span>
+            </div>
+            <div class="content">
+                <p>要理解这两天的分化，先要分清楚两类资产。有一类资产有<strong>绝对价值</strong>——买玉米能吃，买股票能分股息、分红，它产生的现金流不依赖于别人怎么想。另一类资产没有这种现金流，价值完全建立在<strong>普遍共识</strong>之上——黄金、比特币、钻石都属于这一类。共识型资产的价格波动，不在于基本面发生了什么，而在于<strong>大家对基本面的共识预期是否变化</strong>。</p>
+
+                <p>比特币的共识正在被敲打。12月2日，美国国家安全局与网络安全和基础设施安全局联合发布警告，呼吁加快向后量子密码学标准迁移，以应对人工智能和量子计算可能带来的加密威胁，多家科技巨头签署了这份呼吁。原文措辞其实克制，明确说明目前不存在迫在眉睫的广泛威胁；两家人工智能公司随后联合澄清，把后量子迁移时间表定在2027年上半年；一位知名企业家也公开回应"你的比特币暂时安全"。<strong>但一份"加快迁移"的建议，被市场读成了"比特币要被破解了"</strong>。</p>
+
+                <p>价格与清算的数据都很极端。比特币12月1日还在61292.9美元，到12月5日最低触及41311.9美元，四天跌去约2万美元；12月4日率先跌破5万美元，为2024年8月以来首次，12月5日接连击穿5万、4.5万、4.3万美元三道关口，日内最大跌幅逼近20%。全网爆仓随之集中释放：</p>
+
+                <table class="data-table">
+                    <thead>
+                        <tr><th>指标</th><th>读数</th><th>说明</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>四日跌幅</td><td>61292.9 → 41311.9美元</td><td>约2万美元，跌去约33%</td></tr>
+                        <tr><td>12月4日全网爆仓</td><td>36.72亿美元</td><td>加密市场历史第五</td></tr>
+                        <tr><td>24小时爆仓人数</td><td>超13.8万人</td><td>多头占比逾85%</td></tr>
+                        <tr><td>12月5日盘中一小时</td><td>超20亿美元强平</td><td>绝大部分是看涨押注</td></tr>
+                        <tr><td>较历史高点回撤</td><td>接近65%</td><td>以2025年10月12.62万美元计</td></tr>
+                    </tbody>
+                </table>
+
+                <p>这里有一条关键判据：<strong>导火索是真的，但它点燃的东西早就在那里等着被点燃</strong>。量子计算的威胁是长期议题，短期并不会真正攻破加密体系；真正让价格崩塌的是高杠杆结构下的"下跌—强平—加速下跌"负反馈。同期宏观流动性收紧、相关ETF资金流出也在起作用——把暴跌全部归因于一条技术警告，会错过真正需要跟踪的东西。</p>
+
+                <p>黄金这边是另一幅图景。12月4日现货黄金涨1.35%报3784.01美元，COMEX黄金涨0.98%报3807.8美元，此前已自3400美元附近反弹至3800美元一线。原因不复杂：黄金不需要密码加密，当"数字黄金"的共识出现裂缝，作为货币替代品的黄金反而少了一个竞争者，共识得到加强。</p>
+
+                <p>但这里必须给一个清醒的限定。黄金此前在5000美元上方时观点是谨慎的，在3700至3800美元一线转为中性偏乐观——<strong>这是位置的改变，不是叙事的改变</strong>。美国10年期通胀保值国债收益率本周仍在2.9%附近的高位，实际利率对无息资产的压制并未解除。对明年的合理预期是双位数回报，而不是重回5000美元；涨两天就觉得"又行了"，是这类资产上最常见的错误。</p>
+
+                <div class="quote-block">
+                    <p>共识型资产的价格不看基本面，看共识的斜率。数字黄金崩了，黄金反而少了一个竞争者——但少一个竞争者，不等于多一轮暴涨。</p>
+                    <div class="quote-author">— 投研核心观点</div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section">
+            <div class="section-header">
+                <div class="section-number">04</div>
+                <h3 class="section-title">上周五到今日：外部扰动如何落进A股</h3>
+                <span class="section-tag">市场复盘</span>
+            </div>
+            <div class="content">
+                <p>要把本期判断落到仓位上，先补齐上周五（12月4日）到今日（12月7日）的市场链条。上周五美股遭遇集中获利了结，三大指数全线收跌，科技板块杀跌最重：</p>
+
+                <table class="data-table">
+                    <thead>
+                        <tr><th>指数/标的</th><th>12月4日收盘</th><th>涨跌</th><th>特征</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>道琼斯</td><td>50760.79点</td><td>-0.77%</td><td>相对抗跌</td></tr>
+                        <tr><td>标普500</td><td>7297.07点</td><td>-1.47%</td><td>科技板块-3.84%领跌</td></tr>
+                        <tr><td>纳斯达克</td><td>24186.78点</td><td>-2.37%</td><td>全周仍微涨0.24%</td></tr>
+                        <tr><td>费城半导体</td><td>9362.48点</td><td>-6.40%</td><td>英伟达跌7.81%拖累</td></tr>
+                        <tr><td>11月非农</td><td>减少0.6万人</td><td>远低于预期9万人</td><td>7月以来首次负增长</td></tr>
+                    </tbody>
+                </table>
+
+                <p>这里有一个容易被忽略的结构特征：<strong>美股是全周微涨、周五单日大跌</strong>。纳指全周还涨0.24%，但周五一天跌2.37%，费半单日跌6.4%。这说明调整集中在最后一个交易日，前四天是涨的——按此前确立的判据，这属于调整刚开始的形态，而不是接近尾声。同时11月非农意外转负、前两月合计下修7.8万人，市场对12月加息25个基点的定价仍在九成以上，但削减了更远期的加息押注。</p>
+
+                <p>A股上周五同步放量调整。沪指跌1.24%报3618.69点，深成指跌3.03%，创业板指跌4.48%报2354.09点，北证50跌5.73%；沪深京三市成交约2.02万亿元，较前日放量近3950亿元，近5100只个股下跌，涨停39只、跌停62只。申万一级行业中仅银行收红，涨0.40%；基础化工跌5.37%、有色金属跌5.10%、电子跌4.80%领跌。白酒逆势走强，贵州茅台收复1500元创近10个月新高——<strong>又是资金从成长端搬向稳健端的形态</strong>。</p>
+
+                <p>今日（12月7日）三大指数集体低开：沪指低开0.35%，深证成指低开0.90%，创业板指低开1.28%，超4400只个股下跌；贵金属、酒类、电信板块逆势上涨，通信设备、半导体、电子元器件跌幅居前。截至上午10时59分，沪指报3613.31点、跌幅收窄至0.15%，创业板指报2330.68点、跌0.99%——<strong>低开之后并未继续扩大跌幅</strong>，这一点比开盘价本身更有信息量。</p>
+
+                <p>同期港股恒生科技指数涨1.00%报3503.77点，与A股形成反差。该指数成份股自今日起由30只扩容至50只，纳入了包括光模块龙头在内的新增标的，被动资金的配置需求提供了一段独立于外围的支撑。这再次印证本期判断：<strong>外部规则与情绪是扰动，决定方向的仍是各自的资金与结构</strong>。</p>
+            </div>
+        </section>
+
+        <section class="section">
+            <div class="section-header">
+                <div class="section-number">05</div>
+                <h3 class="section-title">操作：降预期、兑现利润、不接飞刀</h3>
+                <span class="section-tag">行为纪律</span>
+            </div>
+            <div class="content">
+                <p>把两条主线收拢到操作层面，得到三条可执行的判断，按资产类别分开写。</p>
+
+                <table class="data-table">
+                    <thead>
+                        <tr><th>资产</th><th>当前定性</th><th>操作口径</th><th>跟踪指标</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>美股延长交易</td><td>制度量变，非冲击事件</td><td>不因外部规则改变清仓A股</td><td>夜盘占比能否从0.8%持续抬升</td></tr>
+                        <tr><td>黄金</td><td>中性偏乐观（位置改变）</td><td>保留本金、兑现利润、降预期</td><td>实际利率能否从2.9%高位回落</td></tr>
+                        <tr><td>比特币</td><td>共识裂缝未修复</td><td>短期不接飞刀，中期看恐慌后机会</td><td>后量子迁移落地与杠杆出清进度</td></tr>
+                        <tr><td>A股</td><td>外部扰动、内部决定</td><td>不追高位拥挤赛道，关注低位防御</td><td>成交能否维持2万亿、是否放量企稳</td></tr>
+                    </tbody>
+                </table>
+
+                <p>关于黄金，最需要守住的是一句话：<strong>降低预期不等于不配置</strong>。配置的理由是它在组合里承担了别的资产承担不了的功能——对冲美元信用与尾部风险，而不是因为它还能涨到5000美元。理由搞错，在高位买入和在低位买入会犯同一个错误。在3700至3800美元一线转为中性偏乐观，是承认这个位置的风险收益比改善了；<strong>而兑现利润、保留本金的纪律，与看多方向并不矛盾</strong>。</p>
+
+                <p>关于比特币，短期最重要的是不接飞刀。量子计算的担忧确实过分了——技术发展本身是"魔高一尺、道高一丈"的过程，区块链的加密技术也有进一步提升的空间。但当市场仍处于"安全性崩塌"的共识预期中时，价格不会因为一句"暂时安全"就稳住。要等的是<strong>恐慌过去之后的结构重建</strong>，而不是在下跌途中猜底。一位老用户四天亏掉过去四年的盈利，用的是2倍杠杆——"不算高"的杠杆在足够陡峭的下跌曲线面前，和满仓没有区别。</p>
+
+                <p>关于A股，外部交易时段的改变提醒我们反思一个更本质的问题：为什么海外市场能持续吸引全球资金、长期向上，而我们的市场在经济增长与高端制造实力明显提升的背景下，长期在一个区间里徘徊。<strong>与其担心别人抢走资金，不如把注意力放在自己的市场质量与回报上</strong>。今日低开后跌幅收窄，说明承接仍在；但要确认企稳，还需要看到成交维持在2万亿元附近、指数不再创新低，而不是靠单日的情绪修复。</p>
+
+                <p>最后留三条判据。第一，<strong>看一项制度变化，看它改变了什么约束，不看它听起来有多大</strong>——23小时是量变，3.5小时重叠才是新的变量。第二，<strong>看一类资产，先问它靠什么定价</strong>——有现金流的看现金流，靠共识的看共识斜率。第三，<strong>看一次暴跌，先看是谁在被动卖</strong>——强平盘不看价格、只看规则，所以下跌会自我强化；它停下来的条件不是"跌够了"，而是"必须卖的理由消失了"。</p>
+
+                <div class="quote-block">
+                    <p>保留本金、兑现利润、利润不返场。降预期不等于不配置，看多方向也不等于不兑现——理由搞错，低位买入和高位买入会犯同一个错误。</p>
+                    <div class="quote-author">— 投研核心观点</div>
+                </div>
+            </div>
+        </section>
+
+        <footer class="footer">
+            <p>投研晨报 · 2026年12月7日</p>
+            <p>本报告基于公开信息与音频纪要整理，所有数据均经公开来源交叉核对</p>
+            <p class="disclaimer">本报告仅供内部研究参考，不构成任何投资建议。市场有风险，决策需独立判断。文中观点随市场变化可能调整，不另行通知。</p>
+        </footer>
+    </div>
+</body>
+</html>
