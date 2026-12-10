@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>投研晨报 · 2026年12月9日</title>
+    <style>
+        :root {
+            --bg-dark: #0d1117;
+            --bg-card: #161b22;
+            --bg-elevated: #1c2128;
+            --border: #30363d;
+            --gold: #d4a853;
+            --gold-light: #e8c87a;
+            --red: #c0392b;
+            --green: #27ae60;
+            --blue: #58a6ff;
+            --text-primary: #e6edf3;
+            --text-secondary: #8b949e;
+            --text-muted: #6e7681;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+            background: var(--bg-dark);
+            color: var(--text-primary);
+            line-height: 1.7;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 48px 40px;
+        }
+
+        .header {
+            text-align: center;
+            padding-bottom: 32px;
+            border-bottom: 1px solid var(--border);
+            margin-bottom: 32px;
+        }
+
+        .header-badge {
+            display: inline-block;
+            background: linear-gradient(135deg, var(--gold), #b8943a);
+            color: #000;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            padding: 4px 16px;
+            border-radius: 4px;
+            margin-bottom: 16px;
+        }
+
+        .header h1 {
+            font-size: 40px;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+            margin-bottom: 8px;
+            background: linear-gradient(135deg, var(--gold-light), var(--gold));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .header-sub {
+            color: var(--text-secondary);
+            font-size: 16px;
+            letter-spacing: 1px;
+        }
+
+        .header-date {
+            margin-top: 12px;
+            font-size: 14px;
+            color: var(--text-muted);
+            font-family: "SF Mono", Monaco, monospace;
+        }
+
+        .executive-summary {
+            background: linear-gradient(135deg, rgba(212,168,83,0.08), rgba(39,174,96,0.05));
+            border: 1px solid rgba(212,168,83,0.2);
+            border-radius: 12px;
+            padding: 24px;
+            margin-bottom: 32px;
+        }
+
+        .executive-summary h2 {
+            font-size: 16px;
+            color: var(--gold);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .executive-summary h2::before { content: "◆"; font-size: 10px; }
+
+        .summary-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 16px;
+        }
+
+        .summary-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+        }
+
+        .summary-icon {
+            width: 36px;
+            height: 36px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 16px;
+            flex-shrink: 0;
+        }
+
+        .summary-icon.gold { background: rgba(212,168,83,0.15); }
+        .summary-icon.red { background: rgba(192,57,43,0.15); }
+        .summary-icon.green { background: rgba(39,174,96,0.15); }
+        .summary-icon.blue { background: rgba(52,152,219,0.15); }
+
+        .summary-text {
+            font-size: 15px;
+            color: var(--text-secondary);
+            line-height: 1.6;
+        }
+
+        .summary-text strong {
+            color: var(--text-primary);
+            display: block;
+            margin-bottom: 2px;
+        }
+
+        .section {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 28px;
+            margin-bottom: 24px;
+        }
+
+        .section-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 20px;
+            padding-bottom: 16px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .section-number {
+            width: 32px;
+            height: 32px;
+            border-radius: 8px;
+            background: linear-gradient(135deg, var(--gold), #b8943a);
+            color: #000;
+            font-size: 14px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .section-title { font-size: 22px; font-weight: 600; }
+
+        .section-tag {
+            margin-left: auto;
+            font-size: 12px;
+            padding: 2px 10px;
+            border-radius: 4px;
+            background: rgba(212,168,83,0.1);
+            color: var(--gold);
+            border: 1px solid rgba(212,168,83,0.2);
+        }
+
+        .content p {
+            color: var(--text-secondary);
+            font-size: 16px;
+            margin-bottom: 14px;
+        }
+
+        .content strong { color: var(--text-primary); font-weight: 600; }
+
+        .highlight-box {
+            background: var(--bg-elevated);
+            border-left: 3px solid var(--gold);
+            padding: 16px 20px;
+            border-radius: 0 8px 8px 0;
+            margin: 16px 0;
+        }
+
+        .highlight-box.alert { border-left-color: var(--red); }
+        .highlight-box.success { border-left-color: var(--green); }
+        .highlight-box p { margin: 0; font-size: 15px; }
+
+        .impact-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 16px;
+            margin-top: 16px;
+        }
+
+        .impact-card {
+            background: var(--bg-elevated);
+            border-radius: 8px;
+            padding: 16px;
+            border: 1px solid var(--border);
+        }
+
+        .impact-card h4 {
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .impact-card.positive h4 { color: var(--green); }
+        .impact-card.negative h4 { color: var(--red); }
+        .impact-card.neutral h4 { color: var(--gold); }
+
+        .impact-card ul {
+            list-style: none;
+            font-size: 15px;
+            color: var(--text-secondary);
+        }
+
+        .impact-card ul li {
+            padding: 3px 0;
+            padding-left: 14px;
+            position: relative;
+        }
+
+        .impact-card ul li::before {
+            content: "—";
+            position: absolute;
+            left: 0;
+            color: var(--text-muted);
+        }
+
+        .quote-block {
+            background: var(--bg-elevated);
+            border-radius: 8px;
+            padding: 20px 24px;
+            margin: 20px 0;
+            position: relative;
+        }
+
+        .quote-block::before {
+            content: "\201C";
+            font-size: 48px;
+            color: var(--gold);
+            opacity: 0.3;
+            position: absolute;
+            top: 8px;
+            left: 16px;
+            line-height: 1;
+        }
+
+        .quote-block p {
+            margin: 0;
+            font-style: italic;
+            color: var(--text-primary);
+            padding-left: 24px;
+            font-size: 16px;
+        }
+
+        .quote-author {
+            text-align: right;
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-top: 12px;
+            padding-left: 24px;
+        }
+
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 16px 0;
+            font-size: 15px;
+        }
+
+        .data-table th {
+            text-align: left;
+            padding: 12px 14px;
+            background: var(--bg-elevated);
+            color: var(--text-muted);
+            font-weight: 500;
+            text-transform: uppercase;
+            font-size: 12px;
+            letter-spacing: 0.5px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .data-table td {
+            padding: 14px;
+            border-bottom: 1px solid var(--border);
+            color: var(--text-secondary);
+            vertical-align: top;
+            line-height: 1.6;
+        }
+
+        .data-table.wide { font-size: 14px; }
+        .data-table.wide th { padding: 10px 10px; }
+        .data-table.wide td { padding: 11px 10px; }
+
+        .data-table tr:last-child td { border-bottom: none; }
+
+        .data-table .trend-up { color: var(--green); font-weight: 600; }
+        .data-table .trend-down { color: var(--red); font-weight: 600; }
+        .data-table .highlight { color: var(--gold); font-weight: 600; }
+
+        .footer {
+            text-align: center;
+            padding-top: 32px;
+            border-top: 1px solid var(--border);
+            margin-top: 40px;
+        }
+
+        .footer p {
+            font-size: 14px;
+            color: var(--text-muted);
+            margin-bottom: 6px;
+        }
+
+        .footer .disclaimer {
+            font-size: 13px;
+            color: #484f58;
+            max-width: 600px;
+            margin: 16px auto 0;
+            line-height: 1.6;
+        }
+
+        @media (max-width: 768px) {
+            .container { padding: 24px 20px; }
+            .impact-grid { grid-template-columns: 1fr; }
+            .summary-grid { grid-template-columns: 1fr; }
+            .header h1 { font-size: 28px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <div class="header-badge">VIP Research Brief</div>
+            <h1>投研晨报</h1>
+            <p class="header-sub">前11个月货物贸易进出口49.8万亿元、同比增长20.8%，已超去年全年，连续8个月双位数增长；11月当月4.99万亿元、增27.8%，进口增34.3%持续快于出口，高技术产品出口增超四成 · 但社零仅约0.4%、11月乘用车零售171.7万辆同比降22.9%、燃油车零售降48%，外需强、内需弱的分化进一步拉大 · 新能源乘用车渗透率首破七成达72.6%，靠的是燃油车跌得更快；出口55万辆、增93.5%，增量越来越靠海外市场填补 · 央行连续25个月增持黄金、存量达2455吨，跌破4000后每月买约20吨、越跌越买 · 本期用"三强三弱"框架串起三组数据，落点是建立自己的观察指标体系、看全套而非挑好的说——就像看孩子成绩要十科和总分一起看，看经济也要把强的一侧和弱的一侧同时摊开，才不会被单一标题带偏</p>
+            <p class="header-date">2026年12月9日 · 周三 · 三组宏观数据里的三强三弱 · 音频纪要整理</p>
+        </header>
+
+        <div class="executive-summary">
+            <h2>核心摘要</h2>
+            <div class="summary-grid">
+                <div class="summary-item">
+                    <div class="summary-icon gold">🎯</div>
+                    <div class="summary-text">
+                        <strong>看经济数据要有一套自己的指标体系</strong>
+                        媒体只挑好看的说，就像孩子只报告考得好的几科。<strong>要看全套、看总分，才知进步还是退步</strong>
+                    </div>
+                </div>
+                <div class="summary-item">
+                    <div class="summary-icon blue">📈</div>
+                    <div class="summary-text">
+                        <strong>外贸很强，但强在结构不在总量体感</strong>
+                        前11月进出口增20.8%、连续8个月双位数，高技术产品出口增超四成。<strong>外需强、内需弱是同一枚硬币的两面</strong>
+                    </div>
+                </div>
+                <div class="summary-item">
+                    <div class="summary-icon red">🚗</div>
+                    <div class="summary-text">
+                        <strong>车市内销降22.9%，出口增93.5%</strong>
+                        渗透率站上七成靠燃油车跌得更快，增量越来越靠海外。<strong>国内存量博弈、海外增量突围</strong>
+                    </div>
+                </div>
+                <div class="summary-item">
+                    <div class="summary-icon gold">🥇</div>
+                    <div class="summary-text">
+                        <strong>央行越跌越买，是把黄金当长期底仓</strong>
+                        连续25个月增持、存量2455吨，跌破4000后加大力度。<strong>压制因素在利率，加息周期结束即利好</strong>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <section class="section">
+            <div class="section-header">
+                <div class="section-number">01</div>
+                <h3 class="section-title">核心结论：三组数据，一个框架——三强三弱</h3>
+                <span class="section-tag">方法论</span>
+            </div>
+            <div class="content">
+                <p>本期讲的是三个宏观经济数据，但真正想传递的，是<strong>观察宏观和市场要有自己的指标体系</strong>。此前有过一种从发电量、物流等实物量入手观察经济的思路，其核心不是某一个指标，而是<strong>不依赖别人推送、自己建立一套完整的观察框架</strong>。否则就容易被媒体牵着走——媒体习惯挑好看的数字说，就像孩子考试回来只报告考得好的那几科，语文考了120分很得意，却不说十科总分是上升还是下降。</p>
+
+                <p>正确的做法，是<strong>把十科成绩和总分都要过一遍</strong>：哪些科目进步、哪些退步、总分在班里是上升还是下降。看宏观数据同理——只看被推送的亮点，会让人觉得经济一直很好；把所有数据摊开，才能看清结构。本期用<strong>"三强三弱"</strong>这个框架，把三组看似无关的数据串起来：</p>
+
+                <table class="data-table wide">
+                    <thead>
+                        <tr><th>维度</th><th>"强"的一面</th><th>"弱"的一面</th><th>本期对应数据</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>外需与内需</td><td>外需强：出口、进出口高增</td><td>内需弱：社零、国内零售低迷</td><td>进出口增20.8% vs 社零约0.4%</td></tr>
+                        <tr><td>生产与需求</td><td>工强：制造与生产端完备</td><td>虚弱：国内需求疲弱</td><td>全球最完善产业链 vs 国内零售降22.9%</td></tr>
+                        <tr><td>新经济与旧经济</td><td>新强：高技术产品出口领跑</td><td>旧弱：家居、百货、燃油车收缩</td><td>高技术出口增超四成 vs 燃油车零售降48%</td></tr>
+                    </tbody>
+                </table>
+
+                <p>三张表里，"强"的都在外需、生产、新经济这一侧，"弱"的都在内需、消费、传统产业这一侧。<strong>这不是三个独立的现象，而是同一个结构性分化的三张面孔</strong>。理解这一点，就不会被"外贸创新高"的单一标题带偏，也不会因为"车市大跌"而忽略出口与新能源的真实韧性。</p>
+            </div>
+        </section>
+
+        <section class="section">
+            <div class="section-header">
+                <div class="section-number">02</div>
+                <h3 class="section-title">外贸：49.8万亿已超去年全年，强在结构、也强在新动能</h3>
+                <span class="section-tag">数据一</span>
+            </div>
+            <div class="content">
+                <p>第一组是外贸数据，也是过去几年支撑中国经济、对冲房地产下滑最核心的指标。前11个月货物贸易进出口总值 <strong>49.8万亿元</strong>，已经超过去年全年，同比增长 <strong>20.8%</strong>，连续第八个月保持双位数增长。经历了两轮贸易战之后，中国在全球进出口市场中的份额反而创出新高——这是"外需强"最硬的一个证据。</p>
+
+                <p>11月当月的读数更强：进出口总值4.99万亿元、同比增长27.8%；其中出口2.89万亿元、增23.4%，进口2.1万亿元、增34.3%。以美元计价，11月出口同比增长30.2%、进口增长41.8%，由于人民币近期对美元有一定升值，美元计价的增速显得更高。11月贸易顺差约1115亿美元，整体是相当亮眼的数据。</p>
+
+                <table class="data-table wide">
+                    <thead>
+                        <tr><th>口径</th><th>前11个月</th><th>11月当月</th><th>说明</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>进出口总值</td><td>49.8万亿元、+20.8%</td><td>4.99万亿元、+27.8%</td><td>已超去年全年、连续8个月双位数</td></tr>
+                        <tr><td>出口</td><td>28.87万亿元、+18.1%</td><td>2.89万亿元、+23.4%</td><td>美元计价当月+30.2%</td></tr>
+                        <tr><td>进口</td><td>20.93万亿元、+24.6%</td><td>2.1万亿元、+34.3%</td><td>美元计价当月+41.8%、增速快于出口</td></tr>
+                        <tr><td>贸易顺差</td><td>—</td><td>约1115亿美元</td><td>11月单月</td></tr>
+                        <tr><td>高技术产品出口</td><td>增长超四成</td><td>—</td><td>集成电路、3D打印机出口倍增</td></tr>
+                    </tbody>
+                </table>
+
+                <p>但把"总分"摊开看，外贸的强有两个层次。<strong>第一层是市场多元</strong>：对全球近130个国家和地区进出口均增长，对东盟、欧盟、美国分别增长24.8%、8.9%、8.6%，对共建"一带一路"国家增长19.4%。<strong>第二层是结构升级</strong>：高技术产品出口增长超四成，集成电路、3D打印机出口倍增，锂电池、工业机器人分别增长39.4%、17.5%；而家电、手机、电脑等"老三样"虽连续8个月增长，增速却明显低于新动能。这正是"新强旧弱"在外贸里的体现。</p>
+
+                <p>还要看到一个容易被忽略的反向信号：进口增速持续快于出口，从一季度起累计进口增速就高于出口。这本身是贸易结构更趋平衡的正面变化，也说明中国正从"世界工厂"向"世界市场"拓展。<strong>但从内需角度看，进口的高增长更多来自生产原材料与机电产品的生产需求，而非居民消费——这也和"内需偏弱"的判断并不矛盾</strong>。</p>
+            </div>
+        </section>
+        <section class="section">
+            <div class="section-header">
+                <div class="section-number">03</div>
+                <h3 class="section-title">乘用车：内销降22.9%，出口增93.5%——增量在海外</h3>
+                <span class="section-tag">数据二</span>
+            </div>
+            <div class="content">
+                <p>第二组是乘用车数据，它把"外强内弱、新强旧弱"验证得更彻底。11月全国乘用车市场零售 <strong>171.7万辆</strong>，同比下降 <strong>22.9%</strong>、环比增长4.2%；1—11月累计零售1670万辆、同比下降22.4%。这是很大的降幅，而且从去年以来一直延续——国内乘用车市场基本趋于饱和，这是"内需弱"最直观的一个切面。</p>
+
+                <p>但把结构摊开，故事完全变了。11月新能源乘用车零售124.6万辆，同比仅下降5.8%、环比增长11.8%，零售渗透率首次站上七成、达 <strong>72.6%</strong>，较去年同期提升13.2个百分点。渗透率之所以创新高，很大程度是因为燃油车跌得更快——当月燃油车零售同比下降48%，其中纯燃油车下降55%。<strong>新能源守住的是相对位置，并没有躲开总量下行的大盘，这正是"新强旧弱"</strong>。</p>
+
+                <table class="data-table wide">
+                    <thead>
+                        <tr><th>指标</th><th>11月读数</th><th>同比</th><th>含义</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>乘用车零售</td><td>171.7万辆</td><td>-22.9%</td><td>国内存量市场饱和</td></tr>
+                        <tr><td>新能源乘用车零售</td><td>124.6万辆</td><td>-5.8%</td><td>韧性领跑、跌幅远小于大盘</td></tr>
+                        <tr><td>新能源零售渗透率</td><td>72.6%</td><td>+13.2pct</td><td>首破七成，因燃油车跌得更快</td></tr>
+                        <tr><td>燃油车零售</td><td>—</td><td>-48%</td><td>纯燃油车-55%，深度收缩</td></tr>
+                        <tr><td>新能源乘用车出口</td><td>55万辆</td><td><strong>+93.5%</strong></td><td>增量核心在海外市场</td></tr>
+                        <tr><td>乘用车出口（整体）</td><td>88.2万辆</td><td>+46.8%</td><td>占厂商销量33%、去年同期20%</td></tr>
+                    </tbody>
+                </table>
+
+                <p>最值得记住的是出口这个数字：11月新能源乘用车出口55万辆、同比大增 <strong>93.5%</strong>，占乘用车出口的62.3%；乘用车整体出口88.2万辆、增46.8%，占厂商销量的比例从去年同期的20%升到33%。<strong>在国内保有量趋于饱和的背景下，车企只要有增量，除了替代燃油车，越来越多的部分来自海外市场</strong>。这个格局已经持续一年多，被概括成"国内存量博弈、海外增量突围"。</p>
+
+                <p>由此可以推出一条可执行的观察线索：<strong>看车企、看工程机械，不能只看国内销量，必须把海外市场的拓展情况单独拎出来看</strong>。因为增量市场在海外——那些出口占比高、海外增速快的公司，才是在存量淘汰赛里真正有韧性的一方。这与外贸数据里"市场多元、结构升级"的判断是同一条逻辑的不同注脚。</p>
+            </div>
+        </section>
+
+        <section class="section">
+            <div class="section-header">
+                <div class="section-number">04</div>
+                <h3 class="section-title">黄金：央行越跌越买，压制因素在利率而非需求</h3>
+                <span class="section-tag">数据三</span>
+            </div>
+            <div class="content">
+                <p>第三组是中国央行增持黄金。11月央行增持接近20吨，黄金储备总量达到 <strong>2455吨</strong>，这已经是<strong>连续第25个月增持</strong>。单看一个月的数字意义有限，把它摊成月度节奏看，才能读出央行的行为模式。</p>
+
+                <p>今年4月之前，央行增持的速度偏慢，每月大约只有一两吨——那正值黄金冲破5000美元、随后从5000回落往4500的过程，央行买得比较谨慎。<strong>换句话说，央行是在定投黄金，而且定投是有节奏的：贵的时候少买一点</strong>。回落到4500之后增持逐渐加大，尤其是跌破4000以后，7月到11月的增持力度明显加强，基本恢复到每月20吨左右。这个力度，相当于2022年11月央行刚开始增持黄金时的水平——那时也是每月15到20吨，保持了十几个月，直到金价涨到3000美元附近。</p>
+
+                <table class="data-table wide">
+                    <thead>
+                        <tr><th>阶段</th><th>金价位置</th><th>月度增持力度</th><th>行为特征</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>今年1—4月</td><td>冲破5000后回落</td><td>每月约1—2吨</td><td>谨慎、贵时少买</td></tr>
+                        <tr><td>回落至4500</td><td>4500附近</td><td>逐渐增加</td><td>开始加大力度</td></tr>
+                        <tr><td>7—11月</td><td>跌破4000</td><td>每月约20吨</td><td><strong>越跌越买、明显加码</strong></td></tr>
+                        <tr><td>当前存量</td><td>—</td><td>2455吨、连续25个月</td><td>长期底仓配置</td></tr>
+                    </tbody>
+                </table>
+
+                <p>这个行为模式给出一条清晰的判断：<strong>央行是在黄金下跌时加大定投力度，把它当作长期底仓来配置，而不是追涨</strong>。对普通投资者的启示不在于照抄央行买多少，而在于理解这种"价格越跌、买得越多"的节奏——它是有耐心的长钱，与追涨杀跌的短线资金完全不同。</p>
+
+                <p>再看压制因素。对黄金来说，最大的压制来自降息大周期中出现的这一次扰动性小加息周期。<strong>一旦这个加息扰动结束，对黄金的主要压制基本就解除了</strong>。当期恰逢美联储议息会议前夕，市场对加25个基点的定价已在96%到100%之间、几乎没有悬念，真正被关注的是对明年加息路径的展望——如果明年上半年就结束加息，那么对大宗商品、对黄金、对全球股市都是偏正面的信号。这一点，与本系列上一期对美联储决议的拆解可以互相印证。</p>
+            </div>
+        </section>
+
+        <section class="section">
+            <div class="section-header">
+                <div class="section-number">05</div>
+                <h3 class="section-title">操作落点：建立自己的指标体系，看全套而非挑好的说</h3>
+                <span class="section-tag">操作纪律</span>
+            </div>
+            <div class="content">
+                <p>三组数据讲完，落点回到方法论。<strong>为什么要有自己的指标体系</strong>？因为市场每天推送的信息都是碎片化、且经过挑选的。只看"外贸创新高"，会忽略内需的疲弱；只看"车市大跌"，会错过出口与新能源的韧性；只看"金价波动"，会看不懂央行的长期定投。<strong>把三强三弱同时放在一张表里，才是对经济真实状态的完整描述</strong>。</p>
+
+                <table class="data-table">
+                    <thead>
+                        <tr><th>观察对象</th><th>该盯的指标</th><th>不要只看</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>宏观景气</td><td>进出口、社零、实物量的全套</td><td>单一的"亮点"标题</td></tr>
+                        <tr><td>汽车与制造</td><td>海外销量、出口占比、渗透率</td><td>国内零售同比一项</td></tr>
+                        <tr><td>黄金</td><td>利率路径、央行增持节奏</td><td>单日价格涨跌</td></tr>
+                        <tr><td>自身持仓</td><td>三强三弱的位置与兑现纪律</td><td>媒体推送的情绪</td></tr>
+                    </tbody>
+                </table>
+
+                <p>落到操作上，三条判断：<strong>其一</strong>，结构性分化意味着没有"整体牛"或"整体熊"，要按强的一侧配置、对弱的一侧保持谨慎；<strong>其二</strong>，出口与海外增量是当前最确定的主线，但也要注意海外圣诞备货释放后的季节性淡季；<strong>其三</strong>，黄金的长期逻辑仍在，压制因素一旦解除，逢低配置的性价比会重新显现。</p>
+
+                <p>最后仍是投研一贯的纪律——<strong>恒时满仓、规律兑现利润、利润不返场</strong>。市场从来不缺好听的故事，缺的是把十科成绩和总分都看一遍的耐心。<strong>看懂结构，才谈得上操作；看全套，才谈得上不被人云亦云牵着走</strong>。</p>
+            </div>
+        </section>
+
+        <footer class="footer">
+            <p>投研晨报 · 2026年12月9日</p>
+            <p>本报告基于公开信息与音频纪要整理，所有数据均经公开来源交叉核对</p>
+            <p class="disclaimer">本报告仅供内部研究参考，不构成任何投资建议。市场有风险，决策需独立判断。文中观点随市场变化可能调整，不另行通知。</p>
+        </footer>
+    </div>
+</body>
+</html>
