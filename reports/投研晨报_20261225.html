@@ -1,0 +1,562 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>投研晨报 · 2026年12月25日</title>
+    <style>
+        :root {
+            --bg-dark: #0d1117;
+            --bg-card: #161b22;
+            --bg-elevated: #1c2128;
+            --border: #30363d;
+            --gold: #d4a853;
+            --gold-light: #e8c87a;
+            --red: #c0392b;
+            --green: #27ae60;
+            --blue: #58a6ff;
+            --text-primary: #e6edf3;
+            --text-secondary: #8b949e;
+            --text-muted: #6e7681;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+            background: var(--bg-dark);
+            color: var(--text-primary);
+            line-height: 1.7;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 48px 40px;
+        }
+
+        .header {
+            text-align: center;
+            padding-bottom: 32px;
+            border-bottom: 1px solid var(--border);
+            margin-bottom: 32px;
+        }
+
+        .header-badge {
+            display: inline-block;
+            background: linear-gradient(135deg, var(--gold), #b8943a);
+            color: #000;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            padding: 4px 16px;
+            border-radius: 4px;
+            margin-bottom: 16px;
+        }
+
+        .header h1 {
+            font-size: 40px;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+            margin-bottom: 8px;
+            background: linear-gradient(135deg, var(--gold-light), var(--gold));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .header-sub {
+            color: var(--text-secondary);
+            font-size: 16px;
+            letter-spacing: 1px;
+        }
+
+        .header-date {
+            margin-top: 12px;
+            font-size: 14px;
+            color: var(--text-muted);
+            font-family: "SF Mono", Monaco, monospace;
+        }
+
+        .executive-summary {
+            background: linear-gradient(135deg, rgba(212,168,83,0.08), rgba(39,174,96,0.05));
+            border: 1px solid rgba(212,168,83,0.2);
+            border-radius: 12px;
+            padding: 24px;
+            margin-bottom: 32px;
+        }
+
+        .executive-summary h2 {
+            font-size: 16px;
+            color: var(--gold);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .executive-summary h2::before { content: "◆"; font-size: 10px; }
+
+        .summary-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 16px;
+        }
+
+        .summary-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+        }
+
+        .summary-icon {
+            width: 36px;
+            height: 36px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 16px;
+            flex-shrink: 0;
+        }
+
+        .summary-icon.gold { background: rgba(212,168,83,0.15); }
+        .summary-icon.red { background: rgba(192,57,43,0.15); }
+        .summary-icon.green { background: rgba(39,174,96,0.15); }
+        .summary-icon.blue { background: rgba(52,152,219,0.15); }
+
+        .summary-text {
+            font-size: 15px;
+            color: var(--text-secondary);
+            line-height: 1.6;
+        }
+
+        .summary-text strong {
+            color: var(--text-primary);
+            display: block;
+            margin-bottom: 2px;
+        }
+
+        .section {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 28px;
+            margin-bottom: 24px;
+        }
+
+        .section-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 20px;
+            padding-bottom: 16px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .section-number {
+            width: 32px;
+            height: 32px;
+            border-radius: 8px;
+            background: linear-gradient(135deg, var(--gold), #b8943a);
+            color: #000;
+            font-size: 14px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .section-title { font-size: 22px; font-weight: 600; }
+
+        .section-tag {
+            margin-left: auto;
+            font-size: 12px;
+            padding: 2px 10px;
+            border-radius: 4px;
+            background: rgba(212,168,83,0.1);
+            color: var(--gold);
+            border: 1px solid rgba(212,168,83,0.2);
+        }
+
+        .content p {
+            color: var(--text-secondary);
+            font-size: 16px;
+            margin-bottom: 14px;
+        }
+
+        .content strong { color: var(--text-primary); font-weight: 600; }
+
+        .highlight-box {
+            background: var(--bg-elevated);
+            border-left: 3px solid var(--gold);
+            padding: 16px 20px;
+            border-radius: 0 8px 8px 0;
+            margin: 16px 0;
+        }
+
+        .highlight-box.alert { border-left-color: var(--red); }
+        .highlight-box.success { border-left-color: var(--green); }
+        .highlight-box p { margin: 0; font-size: 15px; }
+
+        .impact-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 16px;
+            margin-top: 16px;
+        }
+
+        .impact-card {
+            background: var(--bg-elevated);
+            border-radius: 8px;
+            padding: 16px;
+            border: 1px solid var(--border);
+        }
+
+        .impact-card h4 {
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .impact-card.positive h4 { color: var(--green); }
+        .impact-card.negative h4 { color: var(--red); }
+        .impact-card.neutral h4 { color: var(--gold); }
+
+        .impact-card ul {
+            list-style: none;
+            font-size: 15px;
+            color: var(--text-secondary);
+        }
+
+        .impact-card ul li {
+            padding: 3px 0;
+            padding-left: 14px;
+            position: relative;
+        }
+
+        .impact-card ul li::before {
+            content: "—";
+            position: absolute;
+            left: 0;
+            color: var(--text-muted);
+        }
+
+        .quote-block {
+            background: var(--bg-elevated);
+            border-radius: 8px;
+            padding: 20px 24px;
+            margin: 20px 0;
+            position: relative;
+        }
+
+        .quote-block::before {
+            content: "\201C";
+            font-size: 48px;
+            color: var(--gold);
+            opacity: 0.3;
+            position: absolute;
+            top: 8px;
+            left: 16px;
+            line-height: 1;
+        }
+
+        .quote-block p {
+            margin: 0;
+            font-style: italic;
+            color: var(--text-primary);
+            padding-left: 24px;
+            font-size: 16px;
+        }
+
+        .quote-author {
+            text-align: right;
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-top: 12px;
+            padding-left: 24px;
+        }
+
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 16px 0;
+            font-size: 15px;
+        }
+
+        .data-table th {
+            text-align: left;
+            padding: 12px 14px;
+            background: var(--bg-elevated);
+            color: var(--text-muted);
+            font-weight: 500;
+            text-transform: uppercase;
+            font-size: 12px;
+            letter-spacing: 0.5px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .data-table td {
+            padding: 14px;
+            border-bottom: 1px solid var(--border);
+            color: var(--text-secondary);
+            vertical-align: top;
+            line-height: 1.6;
+        }
+
+        .data-table.wide { font-size: 14px; }
+        .data-table.wide th { padding: 10px 10px; }
+        .data-table.wide td { padding: 11px 10px; }
+
+        .data-table tr:last-child td { border-bottom: none; }
+
+        .data-table .trend-up { color: var(--green); font-weight: 600; }
+        .data-table .trend-down { color: var(--red); font-weight: 600; }
+        .data-table .highlight { color: var(--gold); font-weight: 600; }
+
+        .footer {
+            text-align: center;
+            padding-top: 32px;
+            border-top: 1px solid var(--border);
+            margin-top: 40px;
+        }
+
+        .footer p {
+            font-size: 14px;
+            color: var(--text-muted);
+            margin-bottom: 6px;
+        }
+
+        .footer .disclaimer {
+            font-size: 13px;
+            color: #484f58;
+            max-width: 600px;
+            margin: 16px auto 0;
+            line-height: 1.6;
+        }
+
+        @media (max-width: 768px) {
+            .container { padding: 24px 20px; }
+            .impact-grid { grid-template-columns: 1fr; }
+            .summary-grid { grid-template-columns: 1fr; }
+            .header h1 { font-size: 28px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <div class="header-badge">VIP Research Brief</div>
+            <h1>投研晨报</h1>
+            <p class="header-sub">12月23—24日中央企业负责人会议披露：2026年1—11月央企实现增加值9.9万亿元、利润总额2.4万亿元，资产总额首次突破百万亿元；2025年全年利润总额2.5万亿元、上交税费2.5万亿元、资产超95万亿元 · 放到全球对比：三星电子2026年营业利润预计约380万亿韩元（约1.9万亿元人民币）、SK海力士预计超230万亿韩元（约1.2万亿元），两家合计约3.1万亿元，超过央企全部利润总额 · 规模上去了、效率还没跟上：营业收入利润率6.7%、研发投入8935.5亿元、战略性新兴产业投资1.9万亿元，但大模型等前沿领域央企存在感弱 · 12月24日央行与证监会会谈：优化中央汇金类"平准基金"功能、提供充足流动性保障；同日国资委部署战略性专业化重组整合 · 美联储1月加息25个基点概率约88%，明年上半年或再加两次后进入观察期</p>
+            <p class="header-date">2026年12月25日 · 周五 · 央企家底与盈利质量 · 音频纪要整理</p>
+        </header>
+
+        <div class="executive-summary">
+            <h2>核心摘要</h2>
+            <div class="summary-grid">
+                <div class="summary-item">
+                    <div class="summary-icon gold">💰</div>
+                    <div class="summary-text">
+                        <strong>央企一年赚2.4万亿</strong>
+                        1—11月利润总额2.4万亿，2025全年2.5万亿、上交税费2.5万亿。<strong>资产首破百万亿</strong>
+                    </div>
+                </div>
+                <div class="summary-item">
+                    <div class="summary-icon blue">🌏</div>
+                    <div class="summary-text">
+                        <strong>两家韩国芯片公司≈全部央企</strong>
+                        三星约1.9万亿＋海力士约1.2万亿＝3.1万亿。<strong>盈利效率待提升</strong>
+                    </div>
+                </div>
+                <div class="summary-item">
+                    <div class="summary-icon red">🔧</div>
+                    <div class="summary-text">
+                        <strong>重组整合成抓手</strong>
+                        清理不赚钱的非主业、反内卷。<strong>战新投资1.9万亿、布局未来产业</strong>
+                    </div>
+                </div>
+                <div class="summary-item">
+                    <div class="summary-icon green">🛡️</div>
+                    <div class="summary-text">
+                        <strong>稳市再加码，加息在即</strong>
+                        汇金类平准基金＋充足流动性。<strong>1月加息概率约88%</strong>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <section class="section">
+            <div class="section-header">
+                <div class="section-number">01</div>
+                <h3 class="section-title">核心结论：央企一年赚2.4万亿——体量很大，盈利质量偏弱</h3>
+                <span class="section-tag">定性判断</span>
+            </div>
+            <div class="content">
+                <p>年底重要宏观事件变少，正好借央企负责人会议的数据算一笔账：中央企业一年到底赚多少钱？12月23日至24日，国务院国资委在北京召开中央企业负责人会议，披露2026年1—11月中央企业实现<strong>增加值9.9万亿元、利润总额2.4万亿元，资产总额首次突破百万亿元</strong>；年化全员劳动生产率85.5万元/人、同比增长4.8%，营业收现率119.8%、同比提高4.6个百分点；研发经费投入8935.5亿元、同比增长0.6%，其中基础研究投入823.2亿元、同比增长6.5%；完成新兴产业投资1.9万亿元。2025年全年，央企利润总额2.5万亿元、固定资产投资5.1万亿元、上交税费2.5万亿元，截至2025年底资产总额突破95万亿元。</p>
+
+                <p>把这组数字放在中国经济里看，分量不轻：2025年全国国有企业利润总额超过4万亿元，央企占了大头；2026年1—8月央企上缴税费与利润总额基本相当，也就是说央企一年赚的钱，差不多又以税费形式交回财政。但放到全球对比，问题也很直观：<strong>央企全部加在一起的利润总额2.4万亿元，大约只相当于三星电子与SK海力士两家韩国芯片公司2026年营业利润之和</strong>——三星电子2026年营业利润被韩国证券业界预计约380万亿韩元（约1.9万亿元人民币），SK海力士预计突破230万亿韩元（约1.2万亿元人民币），两家合计约3.1万亿元，比央企整体还高。</p>
+
+                <table class="data-table">
+                    <thead>
+                        <tr><th>指标</th><th>2025年全年</th><th>2026年1—11月</th><th>含义</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>利润总额</td><td>2.5万亿元</td><td class="highlight">2.4万亿元</td><td>全年有望与2025年基本持平</td></tr>
+                        <tr><td>上交税费</td><td>2.5万亿元</td><td>1—8月上缴税费与利润总额基本相当</td><td>利润与税费大致1:1，财政贡献大</td></tr>
+                        <tr><td>资产总额</td><td>突破95万亿元</td><td class="highlight">首次突破100万亿元</td><td>“十四五”连续跨上70/80/90/100万亿台阶</td></tr>
+                        <tr><td>增加值</td><td>—（“十四五”累计51.3万亿元）</td><td>9.9万亿元</td><td>占GDP比重高，国民经济压舱石</td></tr>
+                        <tr><td>研发经费</td><td>1.1万亿元</td><td>8935.5亿元（+0.6%）</td><td>基础研究823.2亿元（+6.5%）</td></tr>
+                        <tr><td>新兴产业投资</td><td>2.5万亿元（占总投资41.8%）</td><td>1.9万亿元</td><td>战新产业营收超12万亿元</td></tr>
+                    </tbody>
+                </table>
+
+                <p>结论可以分成两句话：<strong>规模上，央企是名副其实的“巨无霸”；盈利上，盈利能力确实偏弱</strong>。这也是A股很难走出长期持续牛市的重要原因之一——缺乏持续、可预期的盈利驱动，更多时候是估值波动和周期性行情，今年赚300亿、明年可能就没了。提升国有企业的盈利能力和效率，是资本市场的一个长期课题。</p>
+
+                <div class="quote-block">
+                    <p>央企的体量是压舱石，但压舱石不自动等于发动机。2.4万亿的利润放在百万亿资产上，效率才是真问题。</p>
+                    <div class="quote-author">— 投研核心观点</div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section">
+            <div class="section-header">
+                <div class="section-number">02</div>
+                <h3 class="section-title">2.4万亿是什么概念：两家韩国芯片公司≈全部央企</h3>
+                <span class="section-tag">全球对比</span>
+            </div>
+            <div class="content">
+                <p>把2.4万亿元拆开看，最刺眼的对比来自存储芯片。2026年是AI算力带动的存储超级周期：SK海力士三季度单季营业收入104.6万亿韩元、首次突破100万亿韩元，营业利润83.3万亿韩元、净利润39.8万亿韩元，单季营业利润率高达80%；前三季度累计营业利润约181.5万亿韩元，全年预计突破230万亿韩元。三星电子三季度营收195.3万亿韩元、营业利润107.4万亿韩元，均创历史新高；韩国证券业界预计其2026年全年营业利润约380万亿韩元，公司内部对2027年的预期甚至达到580万亿韩元（约2.9万亿元人民币）。</p>
+
+                <p>按公开汇率折算，<strong>三星约1.9万亿元、海力士约1.2万亿元，两家合计约3.1万亿元，超过央企全部利润总额2.4万亿元</strong>。口述里的说法是“两家各1.2万亿至1.5万亿、合在一起约等于央企整体”——按公开数据，实际差距比口述更大。再把参照系拉宽：美股科技七巨头中，头部几家的年净利润在千亿美元量级，折合人民币接近或超过1万亿元，随便拿出一家就相当于央企整体的近一半。这就是为什么“央企加在一起赚的钱不如两家存储公司”会成为市场热议的话题。</p>
+
+                <table class="data-table">
+                    <thead>
+                        <tr><th>主体</th><th>2026年利润（营业利润口径）</th><th>折合人民币</th><th>备注</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>中国中央企业（全部）</td><td class="highlight">2.4万亿元（1—11月，利润总额）</td><td>2.4万亿元</td><td>2025年全年2.5万亿元</td></tr>
+                        <tr><td>三星电子</td><td>约380万亿韩元（证券业界预计）</td><td class="highlight">约1.9万亿元</td><td>内部预计2027年约580万亿韩元</td></tr>
+                        <tr><td>SK海力士</td><td>超230万亿韩元（预计）</td><td class="highlight">约1.2万亿元</td><td>Q3单季营业利润83.3万亿韩元、利润率80%</td></tr>
+                        <tr><td>两家合计</td><td>约610万亿韩元</td><td class="trend-down">约3.1万亿元</td><td>超过央企全部利润总额约0.7万亿元</td></tr>
+                        <tr><td>全国国有企业</td><td>超4万亿元（2025年，利润总额）</td><td>4万亿元+</td><td>含央企与地方国企</td></tr>
+                    </tbody>
+                </table>
+
+                <p>但对比要讲公道：两类企业的业务结构完全不同。央企承担着能源保供、电网、通信、交通、建筑等基础性、公益性任务，利润不是唯一目标；而存储双雄正处在AI超级周期的最景气位置，单季80%的营业利润率本身就是周期顶部的读数，不可持续。真正值得追问的不是“为什么央企不如三星”，而是<strong>在同样的资源与体量下，央企的资产回报率、利润率、创新产出为什么长期偏低</strong>。</p>
+            </div>
+        </section>
+
+        <section class="section">
+            <div class="section-header">
+                <div class="section-number">03</div>
+                <h3 class="section-title">结构问题：资产上了百万亿，效率与创新还没跟上</h3>
+                <span class="section-tag">效率拆解</span>
+            </div>
+            <div class="content">
+                <p>先看效率指标。“十四五”时期，中央企业全员劳动生产率从每年每人59.4万元增长到83.6万元、年均增速7.1%；营业收入利润率从6.2%提升到6.7%；2026年1—8月营业收入利润率7.5%、同比提高0.2个百分点，营业收现率提高3个百分点，经营性现金流净额同比增长22.1%。这些指标在改善，但绝对水平放在全球比较里并不高：<strong>百万亿资产对应2.4万亿元利润，资产回报率大约只有2%出头</strong>；营业收入利润率6.7%，意味着每100元收入只赚6.7元。</p>
+
+                <p>再看创新投入与产出。2025年央企研发投入1.1万亿元，“十四五”累计超5万亿元、研发投入强度提高0.27个百分点，科技人才数量增加近50%；2026年1—11月研发经费8935.5亿元、同比增长0.6%，基础研究投入823.2亿元、同比增长6.5%。产业布局上，2025年战略性新兴产业营收规模超12万亿元、连续三年每年增长1万亿元，战新投资2.5万亿元、占总投资41.8%；2026年1—11月完成新兴产业投资1.9万亿元，“启航行动”前瞻布局6大未来产业24个领域、遴选培育第三批93家启航企业。<strong>投入不可谓不大，但前沿领域的标志性成果仍然偏少</strong>——口述的判断很直接：大模型企业前20名里基本没有央企的身影，央企有大量优质资源，但在新质生产力发展上还没有起到与资源相匹配的作用。</p>
+
+                <table class="data-table">
+                    <thead>
+                        <tr><th>维度</th><th>数据</th><th>判读</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>资产总额</td><td>2025年底超95万亿 → 2026年首破100万亿</td><td class="highlight">“十四五”连续跨上70/80/90/100万亿台阶，年均增速6.9%</td></tr>
+                        <tr><td>利润总额</td><td>2025年2.5万亿 → 2026年1—11月2.4万亿</td><td class="trend-down">资产增速快于利润增速，资产回报率被摊薄</td></tr>
+                        <tr><td>营业收入利润率</td><td>6.2%（十四五初）→ 6.7%；2026年1—8月7.5%</td><td>有改善，但绝对水平偏低</td></tr>
+                        <tr><td>全员劳动生产率</td><td>59.4万 → 83.6万元/人；2026年1—11月85.5万元（+4.8%）</td><td class="trend-up">年均增速7.1%，效率在提升</td></tr>
+                        <tr><td>研发投入</td><td>2025年1.1万亿；“十四五”累计超5万亿；2026年1—11月8935.5亿（+0.6%）</td><td>总量大、增速放缓，基础研究823.2亿（+6.5%）</td></tr>
+                        <tr><td>战略性新兴产业</td><td>2025年营收超12万亿（连续三年+1万亿）、投资2.5万亿（占41.8%）</td><td class="trend-up">布局在加速，但标志性创新成果仍偏少</td></tr>
+                    </tbody>
+                </table>
+
+                <p>“十四五”整体成绩单其实不差：中央企业资产总额年均增速6.9%，实现增加值51.3万亿元、比“十三五”增长44.6%，实现利润总额12.7万亿元、增长56.2%。问题在于边际变化：<strong>资产还在扩张、利润却停在2.4万亿至2.5万亿的平台</strong>，说明增长更多来自规模而非效率。这个结构性问题，正是下一阶段国资国企改革要解的题。</p>
+
+                <div class="quote-block">
+                    <p>规模能靠投资堆出来，利润只能靠效率挣出来。百万亿资产之后，央企要回答的是“更上一层楼”的问题。</p>
+                    <div class="quote-author">— 投研核心观点</div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section">
+            <div class="section-header">
+                <div class="section-number">04</div>
+                <h3 class="section-title">抓手：战略性专业化重组整合——清理非主业、反内卷、布局未来产业</h3>
+                <span class="section-tag">改革部署</span>
+            </div>
+            <div class="content">
+                <p>12月23—24日的中央企业负责人会议，核心部署就是“深化战略性专业化重组整合”：以创新能力强的企业为主体，稳妥实施重组整合，着力抓好新重组、新组建企业起步运营；国有资本投资、运营公司更好发挥平台作用；进一步加强董事会建设；加快建设智能化穿透式监管系统。会议同时明确了2027年“两增一控三提升”的总体目标——增加值、经营效益平稳增长，严控各类经营风险，发展质量、改革效能、党建质效提升；考核继续盯住营业收现率、净资产收益率、研发投入强度、全员劳动生产率、资产负债率等指标。</p>
+
+                <p>为什么重组整合是抓手？口述的逻辑很清晰：过去几年供给侧产能过剩、需求侧内需不足，国内大循环存在卡点堵点；需求侧有消费刺激、消费税改革等政策不断落地，供给侧却一直缺“抓手”——统一大市场、反内卷喊了很久，缺少可操作的工具。<strong>国企重组整合正好是一个抓手</strong>：把不赚钱的主业关掉、把不赚钱的非主业清理掉，就是淘汰落后产能。现实中的例子是，不少国企都设有一点房地产、新能源业务，做得不好却一直不倒——因为背后有集团主业的利润持续输血，“只要有输血，它就不会倒”。重组整合就是要把这类低效资产清理出去，同时依托创新能力强的企业，进一步优化新兴产业和未来产业的布局。</p>
+
+                <table class="data-table wide">
+                    <thead>
+                        <tr><th>改革动作</th><th>具体内容</th><th>意图</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>战略性专业化重组整合</td><td>以创新能力强的企业为主体，稳妥实施重组整合；抓好新重组、新组建企业起步运营</td><td>优化供给、去产能、反内卷</td></tr>
+                        <tr><td>清理非主业</td><td>关掉不赚钱的主业、清理不赚钱的非主业（如部分央企地产、新能源业务）</td><td>切断“主业利润输血非主业”的循环</td></tr>
+                        <tr><td>新央企组建与整合</td><td>国家数据集团、中国特化集团成立；中国石化重组中国航油；中国雅江集团组建（2025年）；2025年组织8组17家单位集中签约</td><td>专业化整合，提高国有资本配置效率</td></tr>
+                        <tr><td>未来产业布局</td><td>“启航行动”前瞻布局6大未来产业24个领域，第三批93家启航企业；推进第二阶段未来产业企业行动</td><td>培育未来产业主力军，央企在火箭等领域有优势</td></tr>
+                        <tr><td>监管与考核</td><td>智能化穿透式监管；2027年“两增一控三提升”；营业收现率119.8%（+4.6pct）</td><td>从规模导向转向质量与现金流导向</td></tr>
+                    </tbody>
+                </table>
+
+                <p>对资本市场的含义有两层：<strong>一是供给端</strong>，重组整合会带来央企旗下上市平台的资产注入、专业化整合与低效资产剥离机会；<strong>二是估值端</strong>，考核从“规模”转向“收现率、净资产收益率、研发投入强度”，意味着分红与现金流的重要性上升，红利型央企资产的配置价值继续强化。</p>
+            </div>
+        </section>
+
+        <section class="section">
+            <div class="section-header">
+                <div class="section-number">05</div>
+                <h3 class="section-title">另一条线：稳市机制再加码，美联储加息在即</h3>
+                <span class="section-tag">政策与外部</span>
+            </div>
+            <div class="content">
+                <p>12月24日，央行与证监会主要负责人举行会谈，议题包括：共同推动用好支持资本市场的两项工具（互换便利、股票回购增持再贷款），进一步优化中央汇金公司的类“平准基金”功能，提供充足流动性保障，完善资本市场稳市机制，深化资本市场改革，推动债券市场互联互通和协同监管。口述的解读是：<strong>924以来A股稳市机制已经定型</strong>——以中央汇金为牵头，国新、诚通等国有资本运营公司辅助，加上国央企回购与国央企股东增持，共同构成“类平准基金”模式；央行提供充足流动性保障，相当于开启了“无限子弹”；既然这套机制已被定义为平准基金，<strong>就不会再专门设立一个叫“平准基金”的机构</strong>。目前每天仍在正常买入宽基ETF，稳市工作不仅没有放松，反而在进一步加强。</p>
+
+                <p>外部方面，美联储1月加息25个基点的概率已升至约88%（CME数据12月18日为87.3%），到3月累计加息50个基点的概率为62.8%，几乎板上钉钉。口述判断：<strong>2027年上半年美国可能快速经历两次加息，之后进入利率维持期或平静期</strong>，年内11—12月是否出现降息是需要观察的点。这意味着外部利率在明年上半年仍是压制高估值成长股的变量，而国内稳市机制提供的是“托底”而非“拉升”。</p>
+
+                <table class="data-table">
+                    <thead>
+                        <tr><th>变量</th><th>最新状态</th><th>对市场含义</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>稳市机制</td><td>央行与证监会12月24日会谈：两项工具、汇金类平准基金、充足流动性、债券市场互联互通</td><td class="trend-up">托底机制制度化，极端下跌概率被压低</td></tr>
+                        <tr><td>平准基金模式</td><td>中央汇金牵头＋国新/诚通等国资运营公司辅助＋国央企回购＋股东增持；不另设“平准基金”机构</td><td>机制已定型，预期明确</td></tr>
+                        <tr><td>美联储1月</td><td>加息25bp概率约88%（CME 12/18为87.3%）</td><td class="trend-down">高估值成长股承压</td></tr>
+                        <tr><td>美联储3月</td><td>累计加息50bp概率62.8%</td><td>上半年或快速完成两次加息</td></tr>
+                        <tr><td>后续路径</td><td>口述判断：上半年两次加息后进入维持期，观察年内11—12月是否降息</td><td>下半年利率见顶预期是重要变量</td></tr>
+                    </tbody>
+                </table>
+
+                <p>把两条线放在一起，结论是“上有压制、下有托底”：<strong>稳市机制解决的是尾部风险，解决不了盈利问题</strong>。央企2.4万亿利润的背后是盈利能力偏弱，A股要走出长期牛市，最终还得靠企业盈利的持续增长；而稳市资金能守住关键点位，却推不动没有盈利支撑的趋势性行情。对配置而言，一端是受益于稳市与分红考核的红利型央企资产，另一端是被加息压制的成长股——两端的相对强弱，取决于明年上半年美联储加息节奏与国内盈利修复的赛跑。</p>
+
+                <div class="quote-block">
+                    <p>稳市机制给的是底，不是顶。底部有人托，顶部要靠盈利自己走上去——央企一年赚2.4万亿的质量，比这个数字本身更重要。</p>
+                    <div class="quote-author">— 投研核心观点</div>
+                </div>
+            </div>
+        </section>
+
+        <footer class="footer">
+            <p>投研晨报 · 2026年12月25日</p>
+            <p>本报告基于公开信息与音频纪要整理，所有数据均经公开来源交叉核对</p>
+            <p class="disclaimer">本报告仅供内部研究参考，不构成任何投资建议。市场有风险，决策需独立判断。文中观点随市场变化可能调整，不另行通知。</p>
+        </footer>
+    </div>
+</body>
+</html>
