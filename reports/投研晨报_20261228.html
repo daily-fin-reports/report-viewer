@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>投研晨报 · 2026年12月28日</title>
+    <style>
+        :root {
+            --bg-dark: #0d1117;
+            --bg-card: #161b22;
+            --bg-elevated: #1c2128;
+            --border: #30363d;
+            --gold: #d4a853;
+            --gold-light: #e8c87a;
+            --red: #c0392b;
+            --green: #27ae60;
+            --blue: #58a6ff;
+            --text-primary: #e6edf3;
+            --text-secondary: #8b949e;
+            --text-muted: #6e7681;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+            background: var(--bg-dark);
+            color: var(--text-primary);
+            line-height: 1.7;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 48px 40px;
+        }
+
+        .header {
+            text-align: center;
+            padding-bottom: 32px;
+            border-bottom: 1px solid var(--border);
+            margin-bottom: 32px;
+        }
+
+        .header-badge {
+            display: inline-block;
+            background: linear-gradient(135deg, var(--gold), #b8943a);
+            color: #000;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            padding: 4px 16px;
+            border-radius: 4px;
+            margin-bottom: 16px;
+        }
+
+        .header h1 {
+            font-size: 40px;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+            margin-bottom: 8px;
+            background: linear-gradient(135deg, var(--gold-light), var(--gold));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .header-sub {
+            color: var(--text-secondary);
+            font-size: 16px;
+            letter-spacing: 1px;
+        }
+
+        .header-date {
+            margin-top: 12px;
+            font-size: 14px;
+            color: var(--text-muted);
+            font-family: "SF Mono", Monaco, monospace;
+        }
+
+        .executive-summary {
+            background: linear-gradient(135deg, rgba(212,168,83,0.08), rgba(39,174,96,0.05));
+            border: 1px solid rgba(212,168,83,0.2);
+            border-radius: 12px;
+            padding: 24px;
+            margin-bottom: 32px;
+        }
+
+        .executive-summary h2 {
+            font-size: 16px;
+            color: var(--gold);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .executive-summary h2::before { content: "◆"; font-size: 10px; }
+
+        .summary-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 16px;
+        }
+
+        .summary-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+        }
+
+        .summary-icon {
+            width: 36px;
+            height: 36px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 16px;
+            flex-shrink: 0;
+        }
+
+        .summary-icon.gold { background: rgba(212,168,83,0.15); }
+        .summary-icon.red { background: rgba(192,57,43,0.15); }
+        .summary-icon.green { background: rgba(39,174,96,0.15); }
+        .summary-icon.blue { background: rgba(52,152,219,0.15); }
+
+        .summary-text {
+            font-size: 15px;
+            color: var(--text-secondary);
+            line-height: 1.6;
+        }
+
+        .summary-text strong {
+            color: var(--text-primary);
+            display: block;
+            margin-bottom: 2px;
+        }
+
+        .section {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 28px;
+            margin-bottom: 24px;
+        }
+
+        .section-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 20px;
+            padding-bottom: 16px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .section-number {
+            width: 32px;
+            height: 32px;
+            border-radius: 8px;
+            background: linear-gradient(135deg, var(--gold), #b8943a);
+            color: #000;
+            font-size: 14px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .section-title { font-size: 22px; font-weight: 600; }
+
+        .section-tag {
+            margin-left: auto;
+            font-size: 12px;
+            padding: 2px 10px;
+            border-radius: 4px;
+            background: rgba(212,168,83,0.1);
+            color: var(--gold);
+            border: 1px solid rgba(212,168,83,0.2);
+        }
+
+        .content p {
+            color: var(--text-secondary);
+            font-size: 16px;
+            margin-bottom: 14px;
+        }
+
+        .content strong { color: var(--text-primary); font-weight: 600; }
+
+        .highlight-box {
+            background: var(--bg-elevated);
+            border-left: 3px solid var(--gold);
+            padding: 16px 20px;
+            border-radius: 0 8px 8px 0;
+            margin: 16px 0;
+        }
+
+        .highlight-box.alert { border-left-color: var(--red); }
+        .highlight-box.success { border-left-color: var(--green); }
+        .highlight-box p { margin: 0; font-size: 15px; }
+
+        .impact-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 16px;
+            margin-top: 16px;
+        }
+
+        .impact-card {
+            background: var(--bg-elevated);
+            border-radius: 8px;
+            padding: 16px;
+            border: 1px solid var(--border);
+        }
+
+        .impact-card h4 {
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .impact-card.positive h4 { color: var(--green); }
+        .impact-card.negative h4 { color: var(--red); }
+        .impact-card.neutral h4 { color: var(--gold); }
+
+        .impact-card ul {
+            list-style: none;
+            font-size: 15px;
+            color: var(--text-secondary);
+        }
+
+        .impact-card ul li {
+            padding: 3px 0;
+            padding-left: 14px;
+            position: relative;
+        }
+
+        .impact-card ul li::before {
+            content: "—";
+            position: absolute;
+            left: 0;
+            color: var(--text-muted);
+        }
+
+        .quote-block {
+            background: var(--bg-elevated);
+            border-radius: 8px;
+            padding: 20px 24px;
+            margin: 20px 0;
+            position: relative;
+        }
+
+        .quote-block::before {
+            content: "\201C";
+            font-size: 48px;
+            color: var(--gold);
+            opacity: 0.3;
+            position: absolute;
+            top: 8px;
+            left: 16px;
+            line-height: 1;
+        }
+
+        .quote-block p {
+            margin: 0;
+            font-style: italic;
+            color: var(--text-primary);
+            padding-left: 24px;
+            font-size: 16px;
+        }
+
+        .quote-author {
+            text-align: right;
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-top: 12px;
+            padding-left: 24px;
+        }
+
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 16px 0;
+            font-size: 15px;
+        }
+
+        .data-table th {
+            text-align: left;
+            padding: 12px 14px;
+            background: var(--bg-elevated);
+            color: var(--text-muted);
+            font-weight: 500;
+            text-transform: uppercase;
+            font-size: 12px;
+            letter-spacing: 0.5px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .data-table td {
+            padding: 14px;
+            border-bottom: 1px solid var(--border);
+            color: var(--text-secondary);
+            vertical-align: top;
+            line-height: 1.6;
+        }
+
+        .data-table.wide { font-size: 14px; }
+        .data-table.wide th { padding: 10px 10px; }
+        .data-table.wide td { padding: 11px 10px; }
+
+        .data-table tr:last-child td { border-bottom: none; }
+
+        .data-table .trend-up { color: var(--green); font-weight: 600; }
+        .data-table .trend-down { color: var(--red); font-weight: 600; }
+        .data-table .highlight { color: var(--gold); font-weight: 600; }
+
+        .footer {
+            text-align: center;
+            padding-top: 32px;
+            border-top: 1px solid var(--border);
+            margin-top: 40px;
+        }
+
+        .footer p {
+            font-size: 14px;
+            color: var(--text-muted);
+            margin-bottom: 6px;
+        }
+
+        .footer .disclaimer {
+            font-size: 13px;
+            color: #484f58;
+            max-width: 600px;
+            margin: 16px auto 0;
+            line-height: 1.6;
+        }
+
+        @media (max-width: 768px) {
+            .container { padding: 24px 20px; }
+            .impact-grid { grid-template-columns: 1fr; }
+            .summary-grid { grid-template-columns: 1fr; }
+            .header h1 { font-size: 28px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <div class="header-badge">VIP Research Brief</div>
+            <h1>投研晨报</h1>
+            <p class="header-sub">上周A股走弱：科创50周跌7.2%、ETF收1.309接近11月低点，创业板指周跌7.4%、沪指跌1.8% · 12月25日证监会主要负责人一天带队走访央行、国务院国资委、金融监管总局，明确各方加强协同、实施好存量政策并谋划增量政策，优化中央汇金类平准基金功能、提供充足流动性保障、完善保险资金年金入市与长周期考核、督促国有上市公司市值管理与分红回购；同日央行四季度例会重提适度宽松 · 12月24日夜间50多家第三方支付机构银企直连结算账户遭黑客借AI入侵，个别企业被盗划数百万元，为9月末全球AI攻击金融潮以来中国大陆首例 · 12月27日晚重庆钢铁拟回购5亿至10亿元、永泰能源拟回购5000万至1亿元，两家均在1元退市边缘 · 稳市方向明确但不宜预期过高，网络安全偏主题，1元股看基本面；本周为2026年最后一周，方向别踏错、节奏别满仓</p>
+            <p class="header-date">2026年12月28日 · 周一 · 周末的几件事 · 音频纪要整理</p>
+        </header>
+
+        <div class="executive-summary">
+            <h2>核心摘要</h2>
+            <div class="summary-grid">
+                <div class="summary-item">
+                    <div class="summary-icon red">🛡️</div>
+                    <div class="summary-text">
+                        <strong>稳市协同升级：一天走访三部门</strong>
+                        央行供水、金监总局引长钱、国资委推回购。<strong>方向明确，但不宜预期过高</strong>
+                    </div>
+                </div>
+                <div class="summary-item">
+                    <div class="summary-icon gold">🤖</div>
+                    <div class="summary-text">
+                        <strong>AI攻破银企直连</strong>
+                        50多家支付机构、12月24日夜间。<strong>利好网安与量子加密，但业绩弹性有限</strong>
+                    </div>
+                </div>
+                <div class="summary-item">
+                    <div class="summary-icon blue">📉</div>
+                    <div class="summary-text">
+                        <strong>1元股打响保壳战</strong>
+                        重庆钢铁5-10亿、永泰能源0.5-1亿。<strong>PB 0.64/0.52，亏损但破净</strong>
+                    </div>
+                </div>
+                <div class="summary-item">
+                    <div class="summary-icon green">🧭</div>
+                    <div class="summary-text">
+                        <strong>2026最后一周：方向别踏错</strong>
+                        稳市托底、加息在即。<strong>主题不追高，低价股看基本面</strong>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <section class="section">
+            <div class="section-header">
+                <div class="section-number">01</div>
+                <h3 class="section-title">核心结论：三件事指向同一个方向——稳市在加码，但别把"稳市"当"牛市"</h3>
+                <span class="section-tag">定性判断</span>
+            </div>
+            <div class="content">
+                <p>先看上周的市场：A股表现比较差，又接近了前期低点的位置。科创50指数一周跌7.2%（1329.98→1234.62），科创50ETF收1.309、周跌7.0%；创业板指周跌7.4%，沪指周跌1.8%收3557.74。股民很急，但说回来，<strong>领导更急</strong>——这个周末的三件事，正好对应市场的三个焦虑：稳市力度够不够、金融系统安不安全、低价股会不会连环退市。</p>
+
+                <p>第一件，<strong>稳市协同升级</strong>。12月25日，证监会主要负责人带队分别赴中国人民银行、国务院国资委、金融监管总局交流，明确各方加强工作协同、实施好存量政策、同时谋划出台更多增量政策，持续完善资本市场稳市机制，加力发挥"国家队"稳市作用，进一步优化中央汇金公司的类"平准基金"功能，提供充足流动性保障，推动用好用足支持资本市场发展的结构性货币政策工具，完善保险资金、年金入市政策，落实长周期考核，壮大中长期投资力量；同时督促引导国有上市公司在市值管理、分红回购上带好头、做好示范。同一天，央行2026年第四季度例会通稿落地，"适度宽松"与"提供充足流动性保障"白纸黑字写了出来。</p>
+
+                <p>第二件，<strong>AI攻击金融账户</strong>。12月24日夜间，50多家第三方支付机构的银企直连业务端口结算账户遭黑客借助AI工具入侵，个别企业账户资金被盗划数百万元——这是2026年9月末全球金融系统AI攻击潮以来中国大陆首个案例。第三件，<strong>1元股保壳回购</strong>。12月27日晚，重庆钢铁公告拟回购5亿至10亿元，永泰能源拟回购5000万至1亿元——两家都不是小市值公司，但股价都已跌到1元退市规则的边缘。</p>
+
+                <table class="data-table wide">
+                    <thead>
+                        <tr><th>事件</th><th>核心内容</th><th>市场含义</th><th>持续性</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>稳市协同（12/25）</td><td>证监会一天走访央行、国资委、金融监管总局；汇金类平准基金、保险长周期考核、国企市值管理与回购</td><td class="trend-up">托底机制从"证监会一家"升级为"多部门协同"</td><td>制度性、长期</td></tr>
+                        <tr><td>AI攻击银企直连（12/24夜间）</td><td>50多家第三方支付机构结算账户被入侵，个别企业被盗划数百万元，大陆首例</td><td class="highlight">利好网络安全、量子加密，但业绩弹性有限，偏主题</td><td>事件驱动、脉冲</td></tr>
+                        <tr><td>1元股回购（12/27晚）</td><td>重庆钢铁拟回购5-10亿元、永泰能源拟回购0.5-1亿元，均在1元退市边缘</td><td>保壳意图明确，但能否托住要看基本面与执行</td><td>取决于公司质地</td></tr>
+                    </tbody>
+                </table>
+
+                <p>但要把话说全：稳市表态里并没有太多新内容，仍侧重两方面——<strong>抓好已经说过的事的落实，同时谋划一些新政策</strong>。后期会不断看到关于资本市场或长期资金入市的好消息，但也不宜预期过高，因为这些事或多或少前期都提过，即便是增量政策，目前也还没有清单。这篇报道更大的意义在于态度：<strong>监管层要坚定不移推动资本市场企稳回升，大的方向不要踏错。</strong></p>
+
+                <div class="quote-block">
+                    <p>稳市的方向是确定的，节奏是不确定的。别在方向上看空，也别在节奏上满仓。</p>
+                    <div class="quote-author">— 投研核心观点</div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section">
+            <div class="section-header">
+                <div class="section-number">02</div>
+                <h3 class="section-title">稳市协同：一天走访三部门，把"流动性、长钱、回购"拉进同一个框架</h3>
+                <span class="section-tag">政策解读</span>
+            </div>
+            <div class="content">
+                <p>这次走访的特别之处在节奏：一天之内，央行、国务院国资委、金融监管总局，一家不落。三家单位正好对应A股最短缺的三样东西——<strong>流动性、长钱、肯回报股东的上市公司</strong>。央行管印钞机的水龙头，金融监管总局管保险资金和年金的大钱袋，国资委管央国企的筹码与考核。把这三家拉进同一个稳市框架，意味着维护市场稳定不再是证监会一家的苦差，而是整套宏观政策组合要共同交卷的任务。</p>
+
+                <p><strong>对央行：</strong>12月24日双方刚谈过一场不多见的会面，隔天四季度例会给出定调——适度宽松的货币政策继续执行，利率、存款准备金率、公开市场操作等工具随时待命，并专门点名要为资本市场"提供充足流动性保障"。落到实处是两件事：把支持资本市场的两项结构性货币政策工具用好、用足；把中央汇金公司的类"平准基金"功能继续做实、做强。<strong>对金融监管总局：</strong>症结在考核——保险和年金过去按季度、按年度算成绩，股市跌半年浮亏摆上账面，奖金就飞了，谁敢在低位重仓？这次动的正是这块老病根：完善保险资金、年金基金入市政策，把长周期考核全面落实，尺子从一年拉到三年甚至更久。<strong>对国资委：</strong>督促引导国有上市公司在市值管理、分红回购上带好头、做好示范——把市值管理这个"软指标"摆上台面，给它加点硬度。</p>
+
+                <table class="data-table">
+                    <thead>
+                        <tr><th>部门</th><th>对应资源</th><th>核心表述</th><th>作用</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>中国人民银行</td><td>流动性</td><td>用好用足两项结构性货币政策工具；优化中央汇金类"平准基金"功能；提供充足流动性保障</td><td class="trend-up">极端下跌时"弹药给足、汇金上场"</td></tr>
+                        <tr><td>金融监管总局</td><td>长钱</td><td>完善保险资金、年金入市政策，落实长周期考核，壮大中长期投资力量</td><td class="trend-up">考核周期拉长，险资年金才敢在低位加仓</td></tr>
+                        <tr><td>国务院国资委</td><td>回购与分红</td><td>督促引导国有上市公司在市值管理、分红回购上带好头、做好示范</td><td class="trend-up">让优质国企从"沉默的巨象"变成稳定买盘</td></tr>
+                        <tr><td>证监会</td><td>规则与协同</td><td>完善资本市场稳市机制，深化投融资综合改革；各方加强工作协同，实施好存量政策、谋划增量政策</td><td class="highlight">牵头协调，增量政策待落地</td></tr>
+                    </tbody>
+                </table>
+
+                <p>把日历往前翻11天，脉络更清楚：12月14日中央财办有关负责人在回应媒体提问时已经透出顶层设计——明确"国家队"的启动情形，货币政策、财政税收、国资、金融监管都要纳入稳市协同联动；12月24日央行与证监会会谈；12月25日一天走完三家，配合央行四季度例会定音。<strong>14日划框架、24日深谈、25日落地，一套环环相扣的闭环成形。</strong>但增量政策具体有哪些，眼下还没有清单——把四条线摆到一张桌子上，信号本身已经够清楚，稳市要按协同联动来办，而且是几家一起办。</p>
+
+                <div class="quote-block">
+                    <p>过去是交警给全城车辆加油，现在是把油站、车管所和车主都拉进同一个群。稳市的组织方式变了，但别把协同稳市当成满仓垃圾股的理由。</p>
+                    <div class="quote-author">— 投研核心观点</div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section">
+            <div class="section-header">
+                <div class="section-number">03</div>
+                <h3 class="section-title">AI攻破银企直连：首个中国大陆案例，网络安全是主题不是业绩</h3>
+                <span class="section-tag">事件拆解</span>
+            </div>
+            <div class="content">
+                <p>据财新12月26日报道，50多家第三方支付机构的银企直连业务端口结算账户遭到黑客借助AI工具发起的入侵，个别企业账户资金被盗划数百万元，最近一波攻击发生在12月24日夜间——这是自2026年9月末全球金融系统遭遇AI辅助攻击潮以来，中国大陆首个相关案例。此前很多黑客攻击的是链上资产、区块链钱包和海外银行账户，这一次直接打到了国内企业的结算账户上，<strong>是"近在眼前"的事</strong>。</p>
+
+                <p>攻击路径值得所有企业警惕：黑客并没有直接攻破银行系统，而是通过金蝶、用友等ERP、OA系统的漏洞进入企业内网，篡改代码后借银企直连接口向银行发送划款指令；其中一家企业的银企直连接口由上海某第三方支付机构的代理商（第四方机构）提供服务，被盗划"大几百万元"。<strong>突破口在企业侧，不在银行侧</strong>——这意味着只升级银行系统不够，企业自己的ERP、OA、网银接口同样要设防。</p>
+
+                <table class="data-table">
+                    <thead>
+                        <tr><th>维度</th><th>细节</th><th>说明</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>时间</td><td>最近一波 12月24日夜间</td><td>2026年9月末全球AI攻击金融系统潮以来中国大陆首例</td></tr>
+                        <tr><td>规模</td><td>50多家第三方支付机构相关银企直连结算账户</td><td>支付链条涉及部分第三方支付机构及其代理商</td></tr>
+                        <tr><td>损失</td><td>个别企业账户被盗划数百万元</td><td>有企业被盗划"大几百万元"</td></tr>
+                        <tr><td>攻击路径</td><td>ERP/OA系统漏洞 → 进入企业内网 → 篡改代码 → 借银企直连接口发起转账</td><td>未直接攻破银行系统，突破口在企业侧</td></tr>
+                        <tr><td>技术背景</td><td>AI让黑客攻击更容易、更快、成本更低</td><td>低安全系数密码体系面临系统性升级需求</td></tr>
+                    </tbody>
+                </table>
+
+                <p>从投资角度，这件事指向两条线：<strong>量子加密与网络安全</strong>。逻辑很直白——如果连区块链钱包都能被攻破，传统银行体系的密码能不能被攻破，只是"人家愿不愿意干"的问题；银行体系动了手脚一定会被追查到底，而链上追责没那么严格，所以以前黑客更愿意去链上。如今AI把攻击门槛打下来，密码体系整体需要一次大的升级，美国今年已经开始政府采购升级这方面的安全需求，国内也会有相应动作。</p>
+
+                <p>但要泼一盆冷水：<strong>这些安全需求对网络安全公司的实际业绩提升非常有限</strong>。更多的还是网络安全板块的炒作，很多公司的上涨以主题和概念性为主。对企业的建议则很实在：相应的网络安全软件要配备上，不要因小失大；对投资者而言，事件驱动可以观察，但不要把"主题"当"订单"。</p>
+            </div>
+        </section>
+
+        <section class="section">
+            <div class="section-header">
+                <div class="section-number">04</div>
+                <h3 class="section-title">1元股保壳回购：重庆钢铁5-10亿、永泰能源0.5-1亿，破净不是护身符</h3>
+                <span class="section-tag">公司事件</span>
+            </div>
+            <div class="content">
+                <p>12月27日晚，两家公司几乎同时公告回购。<strong>重庆钢铁</strong>拟以集中竞价方式回购A股，金额不低于5亿元、不超过10亿元，回购价格不高于1.55元/股，用途分为维护公司价值及股东权益、减少公司注册资本两部分；<strong>永泰能源</strong>拟回购不低于5000万元、不超过1亿元，最高价不超过1.9元/股，用于注销。两家公司的共同点是：<strong>股价刚跌到1元退市规则的边缘，而且都是亏损企业，但估值（市净率）并不高</strong>——重庆钢铁市净率约0.64倍（每股净资产1.52元），永泰能源市净率约0.52倍。</p>
+
+                <p>为什么这两笔回购值得单独说？因为以往A股回购多是两种情况：经营不错、现金流充裕，或者响应号召做回购。这两家不同：重庆钢铁12月23日收0.97元，<strong>上市以来首次跌破1元面值</strong>，随即披露面值退市风险提示；12月24日盘中最低0.87元跌停，午后直线拉起至1.07元涨停，走出一根"地天板"（全天振幅20.62%），总市值重回约103亿元，董事长提议把回购额度从7500万至1.5亿元上调至5亿至10亿元；12月25日又跌9.35%收0.97元，12月28日早盘回升至1.01元附近。永泰能源12月24日跌6.50%、12月25日跌3.48%收1.11元，12月28日早盘跌至1.06元附近，核心管理人员此前已连续七次增持，12月26日又推出注销式回购与11名董监高"锁仓"12个月。</p>
+
+                <table class="data-table">
+                    <thead>
+                        <tr><th>公司</th><th>股价与状态</th><th>回购方案</th><th>估值与市值</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>重庆钢铁（601005）</td><td>12/23 收0.97元首次破1；12/24 地天板收1.07元（+10.31%）；12/25 收0.97元（-9.35%）；12/28 早盘约1.01元</td><td class="highlight">5亿—10亿元，价格不高于1.55元/股；用于维护价值及减少注册资本</td><td>PB约0.64倍（每股净资产1.52元）；市值约100亿元；前三季度仍亏损</td></tr>
+                        <tr><td>永泰能源（600157）</td><td>12/24 收1.15元（-6.50%）；12/25 收1.11元（-3.48%）；12/28 早盘约1.06元</td><td class="highlight">5000万—1亿元，价格不高于1.9元/股；用于注销；董监高锁仓12个月</td><td>PB约0.52倍；市值200多亿元；前三季度营收154亿元、归母净利1551万元</td></tr>
+                    </tbody>
+                </table>
+
+                <p>背后的市场现象是：最近一段时间A股低价股跌得很厉害，中间有一个很重要的因素——大家担心市场下跌之后，很多公司经营上没有问题，但掉到1元以下，在保壳方面可能要做很多尝试和努力。重庆钢铁和永泰能源不是传统意义上的小市值公司（一个近100亿、一个200多亿），经营上也有各自的资产与现金流，但到了1元退市规则的边缘，<strong>如果现在不出手把自己托住，很可能陷入万劫不复之地</strong>。</p>
+
+                <p>但判断要分两类：<strong>对于一些基本面确实比较健壮的公司，掉到1元之后可能是机会；但对于大部分经营业绩差、市值小、利润已经没有了、营收也快没了的公司，仍然是风险</strong>。破净（PB低于1）本身不是护身符——钢铁、能源这类重资产行业破净很常见，关键是资产质量、现金流和持续经营能力。回购能托住股价一时，托不住基本面。</p>
+
+                <div class="quote-block">
+                    <p>1元钱的回购，买的是时间，不是未来。破净只是估值表象，能不能活下去要看现金流和主业。</p>
+                    <div class="quote-author">— 投研核心观点</div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section">
+            <div class="section-header">
+                <div class="section-number">05</div>
+                <h3 class="section-title">本周展望：2026年最后一周，方向、节奏与纪律</h3>
+                <span class="section-tag">操作纪律</span>
+            </div>
+            <div class="content">
+                <p>本周是2026年的最后一周。上周大跌之后，指数已经接近前期低点：科创50收1234.62，科创50ETF收1.309，距11月3日的极端低点（ETF 1.215）约7.7%；创业板指收2189.33。在这个位置，稳市协同升级给出的是"底"，但增量政策尚未落地、美联储1月加息概率仍在88%左右、上周大跌后情绪脆弱，短期仍是"上有压制、下有托底"的格局。</p>
+
+                <p>把周末的三件事落到操作上，有三条纪律。<strong>第一，方向不要踏错，但别把稳市当牛市。</strong>监管层要坚定不移推动资本市场企稳回升，这是大方向；但稳市资金的口味很挑——汇金挑核心宽基和蓝筹权重，险资和年金偏好高股息、现金流稳、熬得过周期的硬资产，国资委推的是愿意分红、愿意回购、主业过硬的优质国企。那些常年亏损、主业空心化、只会蹭概念讲故事、大股东一心减持的壳公司，流动性再充裕，这批带着严格风控进场的大钱也不会多看一眼。<strong>第二，网络安全、量子加密是主题，不是业绩。</strong>事件驱动可以观察，但不要追高，更不要把主题当订单。<strong>第三，1元股回购看基本面。</strong>基本面健壮、破净、真金白银回购的公司才可能是机会；绩差、小市值、营收快没了的公司，回购只是拖延时间。</p>
+
+                <table class="data-table">
+                    <thead>
+                        <tr><th>跟踪项</th><th>观察点</th><th>对市场的影响</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>稳市增量政策</td><td>中央汇金类平准基金功能优化、两项结构性工具加码、保险资金长周期考核细则</td><td class="trend-up">决定"底"的厚度，托底不等于拉升</td></tr>
+                        <tr><td>央行与流动性</td><td>四季度例会"适度宽松"落地、降准降息节奏</td><td>流动性宽松支撑估值</td></tr>
+                        <tr><td>美联储</td><td>1月加息25bp概率约88%，3月累计加息50bp概率62.8%</td><td class="trend-down">压制高估值成长股，尤其科创、创业板</td></tr>
+                        <tr><td>1元股回购进展</td><td>重庆钢铁、永泰能源回购执行力度与股价能否站稳1元</td><td>低价股情绪的风向标</td></tr>
+                        <tr><td>AI攻击后续</td><td>监管排查、企业侧安全改造、网安订单能否落地</td><td>主题脉冲，业绩兑现有限</td></tr>
+                    </tbody>
+                </table>
+
+                <p>最后提醒一句：上周科创50单周跌7.2%、创业板跌7.4%，市场情绪已经很脆弱；越是在这种时候，越要区分"稳市托底"和"基本面反转"。稳市协同解决的是尾部风险，解决不了盈利问题；网络安全事件解决的是安全意识，解决不了订单问题；1元股回购解决的是退市倒计时，解决不了主业亏损。三件事都是"防守性"的利好，不是"进攻性"的信号。</p>
+
+                <div class="quote-block">
+                    <p>2026年最后一周，守住方向、管住手。稳市给的是底，盈利给的才是顶；主题给的是波动，业绩给的才是趋势。</p>
+                    <div class="quote-author">— 投研核心观点</div>
+                </div>
+            </div>
+        </section>
+
+        <footer class="footer">
+            <p>投研晨报 · 2026年12月28日</p>
+            <p>本报告基于公开信息与音频纪要整理，所有数据均经公开来源交叉核对</p>
+            <p class="disclaimer">本报告仅供内部研究参考，不构成任何投资建议。市场有风险，决策需独立判断。文中观点随市场变化可能调整，不另行通知。</p>
+        </footer>
+    </div>
+</body>
+</html>
