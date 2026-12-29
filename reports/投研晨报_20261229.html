@@ -1,0 +1,577 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>投研晨报 · 2026年12月29日</title>
+    <style>
+        :root {
+            --bg-dark: #0d1117;
+            --bg-card: #161b22;
+            --bg-elevated: #1c2128;
+            --border: #30363d;
+            --gold: #d4a853;
+            --gold-light: #e8c87a;
+            --red: #c0392b;
+            --green: #27ae60;
+            --blue: #58a6ff;
+            --text-primary: #e6edf3;
+            --text-secondary: #8b949e;
+            --text-muted: #6e7681;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+            background: var(--bg-dark);
+            color: var(--text-primary);
+            line-height: 1.7;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 48px 40px;
+        }
+
+        .header {
+            text-align: center;
+            padding-bottom: 32px;
+            border-bottom: 1px solid var(--border);
+            margin-bottom: 32px;
+        }
+
+        .header-badge {
+            display: inline-block;
+            background: linear-gradient(135deg, var(--gold), #b8943a);
+            color: #000;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            padding: 4px 16px;
+            border-radius: 4px;
+            margin-bottom: 16px;
+        }
+
+        .header h1 {
+            font-size: 40px;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+            margin-bottom: 8px;
+            background: linear-gradient(135deg, var(--gold-light), var(--gold));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .header-sub {
+            color: var(--text-secondary);
+            font-size: 16px;
+            letter-spacing: 1px;
+        }
+
+        .header-date {
+            margin-top: 12px;
+            font-size: 14px;
+            color: var(--text-muted);
+            font-family: "SF Mono", Monaco, monospace;
+        }
+
+        .executive-summary {
+            background: linear-gradient(135deg, rgba(212,168,83,0.08), rgba(39,174,96,0.05));
+            border: 1px solid rgba(212,168,83,0.2);
+            border-radius: 12px;
+            padding: 24px;
+            margin-bottom: 32px;
+        }
+
+        .executive-summary h2 {
+            font-size: 16px;
+            color: var(--gold);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .executive-summary h2::before { content: "◆"; font-size: 10px; }
+
+        .summary-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 16px;
+        }
+
+        .summary-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+        }
+
+        .summary-icon {
+            width: 36px;
+            height: 36px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 16px;
+            flex-shrink: 0;
+        }
+
+        .summary-icon.gold { background: rgba(212,168,83,0.15); }
+        .summary-icon.red { background: rgba(192,57,43,0.15); }
+        .summary-icon.green { background: rgba(39,174,96,0.15); }
+        .summary-icon.blue { background: rgba(52,152,219,0.15); }
+
+        .summary-text {
+            font-size: 15px;
+            color: var(--text-secondary);
+            line-height: 1.6;
+        }
+
+        .summary-text strong {
+            color: var(--text-primary);
+            display: block;
+            margin-bottom: 2px;
+        }
+
+        .section {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 28px;
+            margin-bottom: 24px;
+        }
+
+        .section-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 20px;
+            padding-bottom: 16px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .section-number {
+            width: 32px;
+            height: 32px;
+            border-radius: 8px;
+            background: linear-gradient(135deg, var(--gold), #b8943a);
+            color: #000;
+            font-size: 14px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .section-title { font-size: 22px; font-weight: 600; }
+
+        .section-tag {
+            margin-left: auto;
+            font-size: 12px;
+            padding: 2px 10px;
+            border-radius: 4px;
+            background: rgba(212,168,83,0.1);
+            color: var(--gold);
+            border: 1px solid rgba(212,168,83,0.2);
+        }
+
+        .content p {
+            color: var(--text-secondary);
+            font-size: 16px;
+            margin-bottom: 14px;
+        }
+
+        .content strong { color: var(--text-primary); font-weight: 600; }
+
+        .highlight-box {
+            background: var(--bg-elevated);
+            border-left: 3px solid var(--gold);
+            padding: 16px 20px;
+            border-radius: 0 8px 8px 0;
+            margin: 16px 0;
+        }
+
+        .highlight-box.alert { border-left-color: var(--red); }
+        .highlight-box.success { border-left-color: var(--green); }
+        .highlight-box p { margin: 0; font-size: 15px; }
+
+        .impact-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 16px;
+            margin-top: 16px;
+        }
+
+        .impact-card {
+            background: var(--bg-elevated);
+            border-radius: 8px;
+            padding: 16px;
+            border: 1px solid var(--border);
+        }
+
+        .impact-card h4 {
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .impact-card.positive h4 { color: var(--green); }
+        .impact-card.negative h4 { color: var(--red); }
+        .impact-card.neutral h4 { color: var(--gold); }
+
+        .impact-card ul {
+            list-style: none;
+            font-size: 15px;
+            color: var(--text-secondary);
+        }
+
+        .impact-card ul li {
+            padding: 3px 0;
+            padding-left: 14px;
+            position: relative;
+        }
+
+        .impact-card ul li::before {
+            content: "—";
+            position: absolute;
+            left: 0;
+            color: var(--text-muted);
+        }
+
+        .quote-block {
+            background: var(--bg-elevated);
+            border-radius: 8px;
+            padding: 20px 24px;
+            margin: 20px 0;
+            position: relative;
+        }
+
+        .quote-block::before {
+            content: "\201C";
+            font-size: 48px;
+            color: var(--gold);
+            opacity: 0.3;
+            position: absolute;
+            top: 8px;
+            left: 16px;
+            line-height: 1;
+        }
+
+        .quote-block p {
+            margin: 0;
+            font-style: italic;
+            color: var(--text-primary);
+            padding-left: 24px;
+            font-size: 16px;
+        }
+
+        .quote-author {
+            text-align: right;
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-top: 12px;
+            padding-left: 24px;
+        }
+
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 16px 0;
+            font-size: 15px;
+        }
+
+        .data-table th {
+            text-align: left;
+            padding: 12px 14px;
+            background: var(--bg-elevated);
+            color: var(--text-muted);
+            font-weight: 500;
+            text-transform: uppercase;
+            font-size: 12px;
+            letter-spacing: 0.5px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .data-table td {
+            padding: 14px;
+            border-bottom: 1px solid var(--border);
+            color: var(--text-secondary);
+            vertical-align: top;
+            line-height: 1.6;
+        }
+
+        .data-table.wide { font-size: 14px; }
+        .data-table.wide th { padding: 10px 10px; }
+        .data-table.wide td { padding: 11px 10px; }
+
+        .data-table tr:last-child td { border-bottom: none; }
+
+        .data-table .trend-up { color: var(--green); font-weight: 600; }
+        .data-table .trend-down { color: var(--red); font-weight: 600; }
+        .data-table .highlight { color: var(--gold); font-weight: 600; }
+
+        .footer {
+            text-align: center;
+            padding-top: 32px;
+            border-top: 1px solid var(--border);
+            margin-top: 40px;
+        }
+
+        .footer p {
+            font-size: 14px;
+            color: var(--text-muted);
+            margin-bottom: 6px;
+        }
+
+        .footer .disclaimer {
+            font-size: 13px;
+            color: #484f58;
+            max-width: 600px;
+            margin: 16px auto 0;
+            line-height: 1.6;
+        }
+
+        @media (max-width: 768px) {
+            .container { padding: 24px 20px; }
+            .impact-grid { grid-template-columns: 1fr; }
+            .summary-grid { grid-template-columns: 1fr; }
+            .header h1 { font-size: 28px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <div class="header-badge">VIP Research Brief</div>
+            <h1>投研晨报</h1>
+            <p class="header-sub">12月28日凌晨美军F-35从古巴领空外投下32枚精确制导炸弹，打击哈瓦那港军事设施与海军造船厂，称摧毁古巴进攻性无人机和导弹项目；美方称行动完全成功、暂无进一步计划，警告报复将遭更严厉打击 · 古巴宣布与美国断交、武装力量进入全面战备并否认开发攻击性武器；中方强烈谴责并敦促立即停止军事行动与封锁制裁，伊朗、俄罗斯及联合国亦谴责 · 战略意图：2025年12月《国家安全战略》把重心转回西半球、推出门罗主义新版本，委内瑞拉—伊朗—古巴按序推进，亚太则从安全保护伞转向卖装备 · 古巴约950万人、名义GDP估算约120亿美元，2025年GDP-3.8%、官方通胀14.07%、游客181.1万创2002年以来新低 · 古巴日耗油约10万桶占全球不足0.1%，冲击更多在情绪：12月28日黄金跌破3600美元、WTI 81.61美元、纳指期货跌约1%，沪指微跌0.11%、科创50跌1.83%</p>
+            <p class="header-date">2026年12月29日 · 周二 · 美国打击古巴的战略意图与影响分析 · 音频纪要整理</p>
+        </header>
+
+        <div class="executive-summary">
+            <h2>核心摘要</h2>
+            <div class="summary-grid">
+                <div class="summary-item">
+                    <div class="summary-icon red">🎯</div>
+                    <div class="summary-text">
+                        <strong>一次按剧本走的“有限打击”</strong>
+                        32枚精确制导炸弹、F-35、领空外发射。<strong>目标限定、谈判渠道未关</strong>
+                    </div>
+                </div>
+                <div class="summary-item">
+                    <div class="summary-icon gold">🌎</div>
+                    <div class="summary-text">
+                        <strong>战略意图：先稳住西半球</strong>
+                        委内瑞拉—伊朗—古巴按序推进。<strong>亚太从“保护伞”转向卖装备</strong>
+                    </div>
+                </div>
+                <div class="summary-item">
+                    <div class="summary-icon blue">📉</div>
+                    <div class="summary-text">
+                        <strong>古巴家底：950万人、120亿美元</strong>
+                        2025年GDP-3.8%、官方通胀14.07%。<strong>断油之后，经济接近崩盘</strong>
+                    </div>
+                </div>
+                <div class="summary-item">
+                    <div class="summary-icon green">🧭</div>
+                    <div class="summary-text">
+                        <strong>不是“下一个伊朗”</strong>
+                        日耗油10万桶、占全球不足0.1%。<strong>情绪冲击为主，规则秩序在退潮</strong>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <section class="section">
+            <div class="section-header">
+                <div class="section-number">01</div>
+                <h3 class="section-title">核心结论：为什么打古巴——意图写在一年前的战略文件里，这不是一次意外</h3>
+                <span class="section-tag">定性判断</span>
+            </div>
+            <div class="content">
+                <p>圣诞假期刚过，12月28日凌晨，美军对古巴发动了精确打击。按美方公布的口径：行动由美军南方司令部主导，F-35战斗机从古巴领空外发射，向哈瓦那港投下<strong>32枚精确制导炸弹</strong>，摧毁了哈瓦那港的军事设施和海军造船厂，目标是消除古巴的“进攻性无人机和导弹项目”。美方称行动“完全成功”“所有进攻性武器均已被摧毁”，同时警告古巴若采取任何进攻性行动将遭到更强大、更严厉的打击；但美方同时称不寻求进一步打击，并称正在与古方保持对话。</p>
+
+                <p>古巴的回应同样强硬：宣布<strong>与美国断绝外交关系</strong>，要求美外交人员立即撤离，武装力量进入“全面战备状态”，并否认开发攻击美国领土的进攻性武器、称美方借口“完全是诽谤”；古巴已请求联合国大会和安理会召开紧急会议。中方在12月28日答媒体问时予以强烈谴责，敦促美方立即停止对古巴的军事行动、封锁制裁等任何形式的胁迫施压，并将同国际社会一道坚定支持古巴维护国家主权和安全；目前尚无中国公民伤亡报告。伊朗、俄罗斯、巴西以及联合国方面也相继谴责。</p>
+
+                <table class="data-table wide">
+                    <thead>
+                        <tr><th>维度</th><th>12月28日事实</th><th>说明</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>时间与方式</td><td>美东时间12月28日凌晨2时许，F-35从古巴领空外发射，投下32枚精确制导炸弹</td><td class="highlight">美方称“未进入古巴领空”，打击范围“有限”</td></tr>
+                        <tr><td>目标</td><td>哈瓦那港军事设施与海军造船厂；美方称目标是古巴的进攻性无人机与导弹项目</td><td>另有美方官员称击中哈瓦那4个仓库单元</td></tr>
+                        <tr><td>美方后续</td><td>称行动“完全成功”、不寻求进一步打击、正在与古方对话；同时警告报复将遭更严厉打击</td><td>打与谈同时进行，典型“有限打击”模式</td></tr>
+                        <tr><td>古巴回应</td><td>宣布与美国断交、美外交人员立即撤离、武装力量全面战备、否认开发攻击性武器</td><td>古巴国家元首称袭击规模有限、造成1人受伤</td></tr>
+                        <tr><td>中方表态</td><td>强烈谴责，敦促立即停止军事行动、封锁制裁等任何形式的胁迫施压，坚定支持古巴维护主权和安全</td><td>尚无中国公民伤亡报告</td></tr>
+                        <tr><td>其他反应</td><td>联合国方面谴责；伊朗“最强烈措辞”谴责；俄罗斯称“蓄意挑起的侵略”；巴西称“攻击古巴就是攻击整个拉美的主权”</td><td class="trend-down">拉美与全球南方反应强烈</td></tr>
+                    </tbody>
+                </table>
+
+                <p>市场关心的三个问题：<strong>为什么打、古巴到底什么情况、对全球经济和市场有多大影响</strong>——会不会像今年3月的美伊战争那样掀起大波澜？先把结论摆在前面：<strong>这次打击不是意外，意图清清楚楚写在一年前的美国国家安全战略里；古巴的经济和资源体量都远小于委内瑞拉和伊朗，对全球市场更多是短期情绪冲击，而不是供需冲击。</strong></p>
+
+                <p>把三件事串起来看更清楚：12月28日的炸弹只是“果”，真正的“因”是2025年12月4日白宫发布的新版《国家安全战略》——放弃全球领导角色、把战略焦点转回西半球、首次提出“门罗主义”的新版本；对古巴的施压从今年1月就开始了：1月29日签署行政令宣布就古巴问题进入国家紧急状态、威胁对向古巴供油的国家加征关税，12月19日又把古巴定性为“失败国家”并宣布新一轮制裁。行动之前，美方已经公开提示过很多次。<strong>从战略到执行，这是一条按计划推进的链条。</strong></p>
+
+                <div class="quote-block">
+                    <p>炸弹落在哈瓦那港，但引信埋在一年前那份战略文件里。对市场而言，重要的不是这一次炸了什么，而是世界正在按什么规则运行。</p>
+                    <div class="quote-author">— 投研核心观点</div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section">
+            <div class="section-header">
+                <div class="section-number">02</div>
+                <h3 class="section-title">战略意图：西半球优先与“门罗主义”新版本——亚太从“保护伞”转向卖装备</h3>
+                <span class="section-tag">战略拆解</span>
+            </div>
+            <div class="content">
+                <p>2025年12月4日白宫发布的新版《国家安全战略》报告共33页，核心是三句话：<strong>放弃全球领导角色、战略重心回归西半球、盟友承担更多责任</strong>。报告把西半球描述为美国边境安全、关键供应链和地缘政治竞争的“前沿”，提出“门罗主义”的新时代版本，目标是确立美国在西半球的首要地位。文件里还有一句被广泛引用的话——美国像阿特拉斯那样支撑整个世界秩序的时代已经结束。</p>
+
+                <p>这就能解释美军在全球的“收”与“放”。<strong>收的是其他地区：</strong>报告提出“责任分担”，要求盟友增加军费、承担更多地区责任；美军计划降低中央司令部、欧洲司令部和非洲司令部的级别，并成立陆军西半球司令部，作战司令部数量拟从11个缩减至8个。亚太方向的变化最直观：过去美国在亚太主要提供“安全保护伞”——盟友不必大幅增加军费，美国派军舰、派战机、派潜艇来“站台”；现在这套做法被逐步弱化，改成<strong>“你们多花钱买我的装备，有事自己先顶到前面”</strong>。从2025年开始，美国不断要求日本、韩国等增加军费、采购美制装备，日本被推到前台的姿态也越来越明显。<strong>放的是西半球：</strong>资源、兵力、注意力向本土周边集中。</p>
+
+                <p>在西半球，跟美国不是一条心的政权主要就两个——委内瑞拉和古巴。过去这两个国家常被称作“中国人民的老朋友”，但最近一年这种提法淡了，双方高层互访也基本看不到了。口述据此判断，<strong>中美之间在拉美问题上达成了某种默契</strong>：美方按自己的战略节奏，把委内瑞拉、伊朗、古巴一步步纳入谋划之中；中方则保持原则表态与正常经贸合作，不直接军事介入。这是口述的解读，未必是事实全貌，但可以解释为什么这一轮美方的动作如此“按部就班”、且事先反复预告。</p>
+
+                <table class="data-table wide">
+                    <thead>
+                        <tr><th>对比项</th><th>2026年1月 委内瑞拉</th><th>2026年3月 伊朗</th><th>2026年12月 古巴</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>时间线</td><td>2025/9/2首次袭击船只→2026/1/3抓捕，历时123天；航母进加勒比后48天行动</td><td>2026年3月美以联合打击</td><td>1/29行政令→12/19定性+制裁→12/24军舰近海→12/28打击</td></tr>
+                        <tr><td>资源地位</td><td>产油国、储量丰富</td><td>产油国、扼守霍尔木兹海峡</td><td class="highlight">贫油、石油净进口国，日耗油约10万桶</td></tr>
+                        <tr><td>市场冲击</td><td>标普500一周+1.57%、原油+3.14%</td><td class="trend-down">WTI一周+35.63%、一个月+48.67%；标普一周-2.02%</td><td>黄金跌破3600美元、WTI+0.83%、纳指期货跌约1%</td></tr>
+                        <tr><td>核心差异</td><td>未持续切断主要石油供应，市场很快平静</td><td>牵动全球约1/5石油消费的运输要道</td><td class="trend-up">不具备影响全球能源供应的地位</td></tr>
+                    </tbody>
+                </table>
+
+                <p>那为什么选在现在动手？对古巴的施压其实早就开始了：1月3日委内瑞拉变局后，古巴失去最主要的石油来源；1月29日的行政令事实上形成了对古巴的新一轮石油封锁；6月古巴推出176项经济措施，被联合国方面称为几十年来范围最广的改革；12月15日美方放话“未来两年古巴会发生一些事情，也可能更快”；12月19日宣布新一轮制裁，制裁名单里甚至包括一家在古巴销售中国光伏产品的合资企业——光伏恰恰是缓解古巴能源困局最对症的产业；12月24日美舰出现在距古巴海岸约12公里处。口述判断，<strong>推动动武的因素主要在美国国内</strong>：需要对外成果、国会即将易手、时间窗口有限；而制约因素集中在战后安排——稳定古巴估计需要5万至10万外部兵力，且国会授权争议不小。于是最“划算”的选项就是这种<strong>打完就收、边打边谈的有限打击</strong>。</p>
+
+                <p>还有一层不能忽视：12月18日的制裁名单里，连帮古巴发电的光伏合资企业都被列入。这说明美方真正忌惮的不只是古巴政权本身，而是<strong>任何外部力量填补古巴能源与基建缺口的能力</strong>。能源、基建、供应链的每一个空位，它都不希望别人坐进去。这也是为什么中方在12月28日的回应里，除了谴责军事行动，还专门点到了“反对滥施长臂管辖干扰正常合作”。</p>
+            </div>
+        </section>
+
+        <section class="section">
+            <div class="section-header">
+                <div class="section-number">03</div>
+                <h3 class="section-title">古巴家底：950万人、120亿美元与一个正在崩盘的经济</h3>
+                <span class="section-tag">基本面扫描</span>
+            </div>
+            <div class="content">
+                <p>先把体量说清楚：古巴人口约950万（2024年官方口径约975万），国土面积约11万平方公里，比很多人的直观印象小得多。由于本币持续贬值、通胀高企，按美元折算的经济总量少得可怜——口述引用拉美机构的估算，<strong>2025年古巴名义GDP约120亿美元，人均约1000美元</strong>；而按2018年不变价计算，2024年古巴GDP约889亿美元，两个口径不可直接比较，但都指向同一个事实：<strong>这个国家很穷，而且越来越穷</strong>。</p>
+
+                <p>历史上古巴并不是一直这么窘迫。1952年军人政变中断了共和制下的正常选举，美国最初承认了新政权的合法性，后来因腐败专制而渐行渐远；1959年革命力量推翻旧政权，古巴走上独立道路。1961年美国支持流亡者发动猪湾入侵，72小时即在滩头失败；1962年古巴导弹危机爆发，苏联在古巴驻军4万余人并击落美方侦察机，最终以苏联撤走导弹、美国撤走部署在土耳其的导弹收场。1965年古巴共产党成立，1976年宪法确立社会主义制度。<strong>地理上它离佛罗里达只有约90英里，注定是冷战最前线，也注定在美国的“卧榻之侧”。</strong></p>
+
+                <p>经济上，古巴长期依赖外部输血：苏联解体前，靠苏联的优惠石油和经济援助；苏联解体后，1991年GDP一度下降35%，经历了近十年的困难期；2000年以后靠委内瑞拉的石油与合作撑住；2026年委内瑞拉变局后，这条能源动脉被切断，<strong>雪上加霜</strong>。古巴真正的出口拳头是蔗糖，此外是镍矿、雪茄、旅游和医疗服务输出——都是规模有限、替代性较强的产业。</p>
+
+                <table class="data-table wide">
+                    <thead>
+                        <tr><th>指标</th><th>数据</th><th>说明</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>GDP增速</td><td>2019 -0.2%｜2020 -10.9%｜2021 +1.3%｜2022 +1.8%｜2023 -1.9%｜2024 -1.1%｜2025 -3.8%</td><td>疫情前已接近停滞；2026年联合国拉美经委会预计再降10.3%（口述引用约-1%，口径差异大）</td></tr>
+                        <tr><td>通胀</td><td>2021约70%｜2022 39%｜2023 31%｜2024 25%｜2025官方14.07%｜2026约40%</td><td class="trend-down">官方口径主要覆盖正式渠道；非官方估算更高，2026年10月食品同比涨超50%</td></tr>
+                        <tr><td>国际游客</td><td>2019 420万｜2020 108.6万｜2022 161万｜2023 245万｜2024 220万｜2025 181.1万</td><td>2025年同比-18%，创2002年以来（除疫情年份）新低，仅为2018年460万的四成</td></tr>
+                        <tr><td>货币与民生</td><td>比索平行汇率约980:1（2026年10月）；最低月薪折合不到5美元</td><td>一年8次全国大停电、供电缺口2039兆瓦；约25%人口自2020年以来外流</td></tr>
+                        <tr><td>资源与产业</td><td>钴储量约50万吨（占全球4.2%）、2025年产量约2000吨（占0.65%）；2025/26年度糖产量约10万吨（占全球0.05%）</td><td>储量不等于产量：缺电、缺油、缺设备，实际供应能力持续下滑</td></tr>
+                    </tbody>
+                </table>
+
+                <p>把数据摊开看，古巴当前的状态可以概括为“三缺一多”：<strong>缺油、缺电、缺外汇，外流人口多。</strong>缺油是因为委内瑞拉断供加上石油封锁；缺电导致工业生产中断、医院停摆、供水不足；缺外汇让粮食、药品、零配件都进不来，基本药物只有约三成能正常供应；人口外流又进一步掏空了劳动力和税基。今年4月古巴甚至出现过牛车拖曳防空武器的演练画面，军方公开讨论用牛群运输武器和补给——这不是段子，而是燃料极度短缺下的末端配送方案：把柴油省给雷达、医院和指挥中心。</p>
+
+                <div class="quote-block">
+                    <p>一个国家的崩溃很少是一夜之间发生的，它先是缺油，再是缺电，然后缺人。等牛车被推上台面时，账本早已烂透。</p>
+                    <div class="quote-author">— 投研核心观点</div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section">
+            <div class="section-header">
+                <div class="section-number">04</div>
+                <h3 class="section-title">影响评估：为什么古巴不是“下一个伊朗”——情绪冲击大于供需冲击</h3>
+                <span class="section-tag">市场映射</span>
+            </div>
+            <div class="content">
+                <p>12月28日的盘面给出了很直接的答案：<strong>避险资产并没有按传统剧本上涨。</strong>美股期货跳水，纳指100期货一度跌约1.1%、标普500期货跌约0.5%、道指期货跌约0.21%；比特币跌破4.8万美元；现货黄金不涨反跌，跌破3600美元/盎司、日内跌逾1%；WTI原油报81.61美元/桶、仅涨0.83%；10年期美债收益率仍在5.03%附近高位。A股当天沪指收3553.67点、微跌0.11%，深成指跌0.34%，创业板指涨0.23%，科创50跌1.83%收1212.07点，两市成交1.14万亿元、缩量939亿元，贵金属、教育、影视院线、房地产、游戏跌幅居前。</p>
+
+                <table class="data-table wide">
+                    <thead>
+                        <tr><th>资产/市场</th><th>12月28日表现</th><th>解读</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>美股期货</td><td>纳指100期货一度跌约1.1%，标普500期货跌约0.5%，道指期货跌约0.21%</td><td>风险偏好短线收缩；年末流动性薄，波动被放大</td></tr>
+                        <tr><td>黄金</td><td>现货跌破3600美元/盎司、日内跌逾1%</td><td class="highlight">美元走强与实际利率主导，避险买盘未接棒</td></tr>
+                        <tr><td>原油</td><td>WTI 81.61美元/桶、涨0.83%</td><td>古巴非产油国，供应溢价有限</td></tr>
+                        <tr><td>美债与美元</td><td>10年期美债收益率5.03%附近；美元走强</td><td class="trend-down">利率与流动性仍是定价主线</td></tr>
+                        <tr><td>A股</td><td>沪指-0.11%、深成指-0.34%、创业板指+0.23%、科创50 -1.83%；成交1.14万亿、缩量939亿</td><td>自身缩量调整为主，贵金属等避险板块领跌</td></tr>
+                    </tbody>
+                </table>
+
+                <p>为什么不是“下一个伊朗”？核心在<strong>供应地位</strong>。伊朗牵动的是霍尔木兹海峡——全球约五分之一的石油消费经此运输，所以3月美以打击伊朗后，WTI一周暴涨35.63%、一个月涨48.67%，标普500一周跌2.02%、一个月跌7.41%，战争直接进入了估值模型。而古巴是石油净进口国，<strong>每日燃料需求约10万桶，占全球消费不足0.1%</strong>；即便古巴能源供应进一步中断，对全球原油供需平衡的直接冲击也很小。真正需要观察的是加勒比海的商业航运——油轮是否改道、保险费用是否上涨、港口交付是否延误；只要这些没有持续恶化，风险溢价就会逐步消退。</p>
+
+                <p>黄金的表现更值得玩味。3月伊朗冲突期间，COMEX黄金一周下跌1.70%、一个月下跌14.39%——战事没有停，实际利率、美元和流动性却接管了定价。这次也一样：美方宣布打击后，资金第一反应是买美元而不是买黄金。往后看，如果美元持续走强、黄金拿不到避险买盘，说明市场更重视利率；只有当黄金在美元走强的背景下仍能保持韧性，才说明避险需求真正升温。</p>
+
+                <p>板块层面，影响可以排个序。<strong>最直接的是航空与古巴相关旅游资产</strong>：航线调整、预订不确定性、战争险保费上升都会先打到利润表；反过来，非古巴旅游目的地会承接部分替代需求。<strong>其次是雪茄</strong>：古巴高端手工雪茄供给弹性极低，2024年古巴雪茄公司销售收入8.27亿美元、同比增长16%创历史纪录，中国是最大市场、欧洲贡献54%；运输一旦受阻，有库存的经销商可能受益，尼加拉瓜、多米尼加、洪都拉斯的高端雪茄生产商也有承接机会，但整个盘子只有数亿美元。<strong>再次是镍钴、糖、油气和军工</strong>：古巴钴储量占全球约4.2%，但2025年产量仅约2000吨、占全球0.65%（较2024年的3450吨下降约42%）；糖产量占全球0.05%；全球镍市场自2022年以来持续过剩。储量要变成产量需要矿山、电力、燃料和港口一起转，这些正是古巴最缺的。所以镍钴、糖、油气、军工更多是<strong>情绪性脉冲</strong>，缺乏供需缺口的支撑。</p>
+
+                <div class="quote-block">
+                    <p>古巴不是油阀，只是一个缺油的岛。把它当新一轮石油危机来交易，依据并不充分；但它提醒我们，世界的风险定价方式正在改变。</p>
+                    <div class="quote-author">— 投研核心观点</div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section">
+            <div class="section-header">
+                <div class="section-number">05</div>
+                <h3 class="section-title">后市与纪律：规则退潮之后，风险溢价怎么定</h3>
+                <span class="section-tag">操作纪律</span>
+            </div>
+            <div class="content">
+                <p>比这次打击本身更值得记住的，是口述最后那段话：<strong>国际政治环境在恶化——世界正在从“遵从规则”的时代，回到“弱肉强食”的丛林法则。</strong>大国对小国动武，不再经过联合国安理会的程序，上来就打。这对投资的含义是长期的：地缘风险溢价会常态化，全球供应链、能源通道、海外资产的安全性都要重新定价，风险资产的估值中枢会因此承受压力，尤其是高估值成长股。对A股而言，这类事件的传导主要走<strong>风险偏好</strong>和<strong>油价→通胀→利率</strong>两条路径，而不是直接的基本面冲击。</p>
+
+                <p>往后看，有几条线需要盯紧：一是古巴是否报复——古巴已进入全面战备、宣布断交并请求联合国紧急会议，若发生报复，美方已明确会“更严厉打击”；二是美古谈判能否延续——美方称正在与古方对话，但古巴尚未公开确认谈判状态，边打边谈的模糊地带是最容易误判的地方；三是加勒比海航运与保险——这是判断冲突是否从“政治新闻”变成“经济变量”的关键；四是油价、美元、美债收益率与黄金的联动；五是美联储政策路径——目前市场定价1月加息25个基点的概率约88%，高利率仍是压制高估值资产的主因。</p>
+
+                <table class="data-table">
+                    <thead>
+                        <tr><th>跟踪项</th><th>观察点</th><th>对市场的影响</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>古巴是否报复</td><td>全面战备状态、断交后续动作、联合国紧急会议结果</td><td class="trend-down">若报复，风险偏好二次收缩</td></tr>
+                        <tr><td>美古谈判</td><td>美方称正在对话，古巴尚未确认；谈判与打击并行</td><td>谈判推进则溢价回落</td></tr>
+                        <tr><td>加勒比航运与保险</td><td>油轮是否改道、战争险保费、港口交付是否延误</td><td class="highlight">从情绪影响转向供应影响的开关</td></tr>
+                        <tr><td>油价与利率</td><td>WTI能否守住80美元；10年期美债收益率5%关口；美元与黄金强弱</td><td class="trend-down">油价与利率共振才是真正的风险</td></tr>
+                        <tr><td>美联储与A股流动性</td><td>1月加息25bp概率约88%；年末成交缩量、科创50连续调整</td><td>高估值成长股承压，年末不宜极端仓位</td></tr>
+                    </tbody>
+                </table>
+
+                <p>操作上给三条纪律。<strong>第一，不把地缘事件当趋势。</strong>情绪冲击往往来得快、退得也快，除非油价和利率同步上行，否则最初的恐慌很难演变成长期熊市。<strong>第二，不追高“避险”与“军工”主题。</strong>黄金这次没涨、原油只涨0.83%，已经说明资金并不相信供应会断；A股的贵金属板块当天反而领跌。军工、油气、镍钴的上涨需要合同、交付和价格持续上行的验证，否则只是脉冲。<strong>第三，短期回避航空与古巴相关旅游资产，关注替代性受益方向</strong>（非古巴旅游目的地、高端雪茄替代产区），但都要以事件持续为前提，不宜重仓押注。</p>
+
+                <p>2026年只剩下最后三个交易日，年末流动性偏薄，突发消息更容易造成价格剧烈波动。这种时候，仓位纪律比判断方向更重要：留足现金、分散风险、不追热点，把注意力放回盈利与利率这些真正决定中长期走势的变量上。也祝大家账户长红、天天开心。</p>
+
+                <div class="quote-block">
+                    <p>世界从规则回到丛林，不会是一天的事；但每一次炸弹落下，都在提醒我们给风险留出溢价。看清大趋势，守住小纪律。</p>
+                    <div class="quote-author">— 投研核心观点</div>
+                </div>
+            </div>
+        </section>
+
+        <footer class="footer">
+            <p>投研晨报 · 2026年12月29日</p>
+            <p>本报告基于公开信息与音频纪要整理，所有数据均经公开来源交叉核对</p>
+            <p class="disclaimer">本报告仅供内部研究参考，不构成任何投资建议。市场有风险，决策需独立判断。文中观点随市场变化可能调整，不另行通知。</p>
+        </footer>
+    </div>
+</body>
+</html>
