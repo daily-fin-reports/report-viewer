@@ -1,0 +1,579 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>投研晨报 · 2026年12月31日</title>
+    <style>
+        :root {
+            --bg-dark: #0d1117;
+            --bg-card: #161b22;
+            --bg-elevated: #1c2128;
+            --border: #30363d;
+            --gold: #d4a853;
+            --gold-light: #e8c87a;
+            --red: #c0392b;
+            --green: #27ae60;
+            --blue: #58a6ff;
+            --text-primary: #e6edf3;
+            --text-secondary: #8b949e;
+            --text-muted: #6e7681;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+            background: var(--bg-dark);
+            color: var(--text-primary);
+            line-height: 1.7;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 48px 40px;
+        }
+
+        .header {
+            text-align: center;
+            padding-bottom: 32px;
+            border-bottom: 1px solid var(--border);
+            margin-bottom: 32px;
+        }
+
+        .header-badge {
+            display: inline-block;
+            background: linear-gradient(135deg, var(--gold), #b8943a);
+            color: #000;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            padding: 4px 16px;
+            border-radius: 4px;
+            margin-bottom: 16px;
+        }
+
+        .header h1 {
+            font-size: 40px;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+            margin-bottom: 8px;
+            background: linear-gradient(135deg, var(--gold-light), var(--gold));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .header-sub {
+            color: var(--text-secondary);
+            font-size: 16px;
+            letter-spacing: 1px;
+        }
+
+        .header-date {
+            margin-top: 12px;
+            font-size: 14px;
+            color: var(--text-muted);
+            font-family: "SF Mono", Monaco, monospace;
+        }
+
+        .executive-summary {
+            background: linear-gradient(135deg, rgba(212,168,83,0.08), rgba(39,174,96,0.05));
+            border: 1px solid rgba(212,168,83,0.2);
+            border-radius: 12px;
+            padding: 24px;
+            margin-bottom: 32px;
+        }
+
+        .executive-summary h2 {
+            font-size: 16px;
+            color: var(--gold);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .executive-summary h2::before { content: "◆"; font-size: 10px; }
+
+        .summary-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 16px;
+        }
+
+        .summary-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+        }
+
+        .summary-icon {
+            width: 36px;
+            height: 36px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 16px;
+            flex-shrink: 0;
+        }
+
+        .summary-icon.gold { background: rgba(212,168,83,0.15); }
+        .summary-icon.red { background: rgba(192,57,43,0.15); }
+        .summary-icon.green { background: rgba(39,174,96,0.15); }
+        .summary-icon.blue { background: rgba(52,152,219,0.15); }
+
+        .summary-text {
+            font-size: 15px;
+            color: var(--text-secondary);
+            line-height: 1.6;
+        }
+
+        .summary-text strong {
+            color: var(--text-primary);
+            display: block;
+            margin-bottom: 2px;
+        }
+
+        .section {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 28px;
+            margin-bottom: 24px;
+        }
+
+        .section-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 20px;
+            padding-bottom: 16px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .section-number {
+            width: 32px;
+            height: 32px;
+            border-radius: 8px;
+            background: linear-gradient(135deg, var(--gold), #b8943a);
+            color: #000;
+            font-size: 14px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .section-title { font-size: 22px; font-weight: 600; }
+
+        .section-tag {
+            margin-left: auto;
+            font-size: 12px;
+            padding: 2px 10px;
+            border-radius: 4px;
+            background: rgba(212,168,83,0.1);
+            color: var(--gold);
+            border: 1px solid rgba(212,168,83,0.2);
+        }
+
+        .content p {
+            color: var(--text-secondary);
+            font-size: 16px;
+            margin-bottom: 14px;
+        }
+
+        .content strong { color: var(--text-primary); font-weight: 600; }
+
+        .highlight-box {
+            background: var(--bg-elevated);
+            border-left: 3px solid var(--gold);
+            padding: 16px 20px;
+            border-radius: 0 8px 8px 0;
+            margin: 16px 0;
+        }
+
+        .highlight-box.alert { border-left-color: var(--red); }
+        .highlight-box.success { border-left-color: var(--green); }
+        .highlight-box p { margin: 0; font-size: 15px; }
+
+        .impact-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 16px;
+            margin-top: 16px;
+        }
+
+        .impact-card {
+            background: var(--bg-elevated);
+            border-radius: 8px;
+            padding: 16px;
+            border: 1px solid var(--border);
+        }
+
+        .impact-card h4 {
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .impact-card.positive h4 { color: var(--green); }
+        .impact-card.negative h4 { color: var(--red); }
+        .impact-card.neutral h4 { color: var(--gold); }
+
+        .impact-card ul {
+            list-style: none;
+            font-size: 15px;
+            color: var(--text-secondary);
+        }
+
+        .impact-card ul li {
+            padding: 3px 0;
+            padding-left: 14px;
+            position: relative;
+        }
+
+        .impact-card ul li::before {
+            content: "—";
+            position: absolute;
+            left: 0;
+            color: var(--text-muted);
+        }
+
+        .quote-block {
+            background: var(--bg-elevated);
+            border-radius: 8px;
+            padding: 20px 24px;
+            margin: 20px 0;
+            position: relative;
+        }
+
+        .quote-block::before {
+            content: "\201C";
+            font-size: 48px;
+            color: var(--gold);
+            opacity: 0.3;
+            position: absolute;
+            top: 8px;
+            left: 16px;
+            line-height: 1;
+        }
+
+        .quote-block p {
+            margin: 0;
+            font-style: italic;
+            color: var(--text-primary);
+            padding-left: 24px;
+            font-size: 16px;
+        }
+
+        .quote-author {
+            text-align: right;
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-top: 12px;
+            padding-left: 24px;
+        }
+
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 16px 0;
+            font-size: 15px;
+        }
+
+        .data-table th {
+            text-align: left;
+            padding: 12px 14px;
+            background: var(--bg-elevated);
+            color: var(--text-muted);
+            font-weight: 500;
+            text-transform: uppercase;
+            font-size: 12px;
+            letter-spacing: 0.5px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .data-table td {
+            padding: 14px;
+            border-bottom: 1px solid var(--border);
+            color: var(--text-secondary);
+            vertical-align: top;
+            line-height: 1.6;
+        }
+
+        .data-table.wide { font-size: 14px; }
+        .data-table.wide th { padding: 10px 10px; }
+        .data-table.wide td { padding: 11px 10px; }
+
+        .data-table tr:last-child td { border-bottom: none; }
+
+        .data-table .trend-up { color: var(--green); font-weight: 600; }
+        .data-table .trend-down { color: var(--red); font-weight: 600; }
+        .data-table .highlight { color: var(--gold); font-weight: 600; }
+
+        .footer {
+            text-align: center;
+            padding-top: 32px;
+            border-top: 1px solid var(--border);
+            margin-top: 40px;
+        }
+
+        .footer p {
+            font-size: 14px;
+            color: var(--text-muted);
+            margin-bottom: 6px;
+        }
+
+        .footer .disclaimer {
+            font-size: 13px;
+            color: #484f58;
+            max-width: 600px;
+            margin: 16px auto 0;
+            line-height: 1.6;
+        }
+
+        @media (max-width: 768px) {
+            .container { padding: 24px 20px; }
+            .impact-grid { grid-template-columns: 1fr; }
+            .summary-grid { grid-template-columns: 1fr; }
+            .header h1 { font-size: 28px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <div class="header-badge">VIP Research Brief</div>
+            <h1>投研晨报</h1>
+            <p class="header-sub">12月31日凌晨美联储公布12月8—9日会议纪要：一致加息25bp至4.00%—4.25%，几乎所有与会者判断进一步加息可能是适当的，少数判断本次加50bp也有合理性，两人称若通胀无令人信服进展可能需超25bp · 多数判断通胀向2%回落已停滞，11月PCE同比3.8%、核心PCE 3.4%为2023年末以来最高；多数上调中性利率；无人判断当前金融环境具限制性 · 点阵图：18名提交预测者中17人预计2027年加息，中位数+50bp、8人+75bp，年末利率中值4.6%；市场押注1月加息概率约90%，2027全年约55bp · 隔夜道指-0.98%、纳指-0.83%、费半-1.49%，圣诞行情落空 · 12月30日诚通、国新披露累计增持超600亿与近700亿、合计约1300亿，国资委将稳市纳入央企考核，重点支持科技类央企</p>
+            <p class="header-date">2026年12月31日 · 周四 · 美联储12月会议纪要解读 · 音频纪要整理</p>
+        </header>
+
+        <div class="executive-summary">
+            <h2>核心摘要</h2>
+            <div class="summary-grid">
+                <div class="summary-item">
+                    <div class="summary-icon red">🦅</div>
+                    <div class="summary-text">
+                        <strong>纪要比结果更鹰</strong>
+                        一致加息25bp，几乎全员支持继续加。<strong>有人觉得本次加50bp也有道理</strong>
+                    </div>
+                </div>
+                <div class="summary-item">
+                    <div class="summary-icon gold">📈</div>
+                    <div class="summary-text">
+                        <strong>通胀回落停滞，且范围在扩大</strong>
+                        数据中心、能源、关税三股力量。<strong>核心PCE 3.4%为2023年末以来最高</strong>
+                    </div>
+                </div>
+                <div class="summary-item">
+                    <div class="summary-icon blue">🔒</div>
+                    <div class="summary-text">
+                        <strong>金融环境“收紧但不紧”</strong>
+                        股跌、债升、美元强，仍不具限制性。<strong>市场收紧替代不了加息</strong>
+                    </div>
+                </div>
+                <div class="summary-item">
+                    <div class="summary-icon green">🗓️</div>
+                    <div class="summary-text">
+                        <strong>2027年：上半年加、下半年看降</strong>
+                        1月加息概率约90%。<strong>若上半年加完两次，周期接近尾声</strong>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <section class="section">
+            <div class="section-header">
+                <div class="section-number">01</div>
+                <h3 class="section-title">核心结论：加息还没到终点——一份“没有鸽派空间”的纪要</h3>
+                <span class="section-tag">定性判断</span>
+            </div>
+            <div class="content">
+                <p>北京时间12月31日凌晨3点，美联储公布12月8日至9日货币政策会议纪要。这次会议的结果已经公布过：美联储一致投票加息25个基点，将联邦基金利率目标区间上调至<strong>4.00%—4.25%</strong>，是2026年年内第二次加息。纪要的价值在于揭示官员们对经济、通胀与利率路径的判断——结论很清楚：<strong>12月的加息是必然选择，而且几乎所有人都判断还要继续加。</strong></p>
+
+                <p>纪要显示，几乎所有与会者都判断，根据基准经济展望，进一步上调联邦基金利率目标区间可能是适当的。关于行动力度，纪要收录了两种更鹰的表述：有少数与会者判断，本次会议将目标利率区间上调<strong>50个基点</strong>也有一定合理性，但最终决定加息25个基点是适当的；另有两位与会者判断，如果通胀未能显示出令人信服地向2%目标迈进的进展，<strong>加息幅度超过25个基点可能是适宜的</strong>。换句话说，25bp不是上限，只是当下的折中。</p>
+
+                <table class="data-table wide">
+                    <thead>
+                        <tr><th>维度</th><th>纪要表述</th><th>含义</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>利率决议</td><td>一致支持12月加息25bp至4.00%—4.25%；几乎所有与会者判断进一步加息可能是适当的</td><td class="highlight">鹰派立场确认，加息周期未结束</td></tr>
+                        <tr><td>力度分歧</td><td>少数与会者称本次加50bp也有合理性；两位称若通胀无令人信服进展，可能需超25bp</td><td>25bp是折中，不是终点</td></tr>
+                        <tr><td>通胀</td><td>近三个月持续超预期、涨价范围扩大；多数判断回落至2%的进展已停滞；通胀风险偏上行</td><td class="trend-down">核心PCE 3.4%，为2023年末以来最高</td></tr>
+                        <tr><td>经济与就业</td><td>消费与企业资本开支支撑增长，劳动力市场接近充分就业</td><td class="trend-up">内需强、就业稳，加息没有后顾之忧</td></tr>
+                        <tr><td>金融环境</td><td>近几个月收紧但尚未压制总需求；“没有人判断整体金融环境具有限制性”</td><td class="highlight">市场收紧不能替代进一步加息</td></tr>
+                        <tr><td>政策路径</td><td>18名提交预测者中17人预计2027年加息，中位数+50bp、8人+75bp；2027年末利率中值上调50bp至4.6%</td><td>点阵图明显转鹰</td></tr>
+                        <tr><td>流动性工具</td><td>倾向更多依托自动流动性工具化解短期货币市场压力；重启储备管理国债购买，规模或保持温和</td><td>年末流动性以“工具化”应对，而非放水</td></tr>
+                        <tr><td>下行风险</td><td>市场重估AI投资前景→AI投资放缓、股价下跌→家庭支出减少；多次提及网络安全威胁</td><td>被点名的两条尾部风险</td></tr>
+                    </tbody>
+                </table>
+
+                <p>用一句话概括口述的逻辑：<strong>经济增长非常强劲、通胀又压不下去，加息就没有后顾之忧。</strong>当前具备的基础条件，就是通胀还没被控制住、经济增长又非常强劲——在这样的环境里，加息是必然选择；而所有与会者都判断通胀风险仍处高位、多数判断回落进程已停滞、多数还上调了中性利率判断，需要更高的利率才能形成限制性政策。所谓“限制性”，就是对总需求形成约束；约束不够，抗通胀的效果就有限。</p>
+
+                <div class="quote-block">
+                    <p>纪要里没有一个字是鸽派的。市场原本期待“加息结束”的信号，拿到手的却是“还可以加更多”的授权。</p>
+                    <div class="quote-author">— 投研核心观点</div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section">
+            <div class="section-header">
+                <div class="section-number">02</div>
+                <h3 class="section-title">为什么鹰：通胀回落停滞、内需强劲、金融环境仍不“限制”</h3>
+                <span class="section-tag">逻辑拆解</span>
+            </div>
+            <div class="content">
+                <p>纪要的鹰派不是态度问题，是数据问题。通胀端：美国11月个人消费支出（PCE）价格指数同比上涨<strong>3.8%</strong>，剔除食品和能源的核心PCE同比上涨<strong>3.4%</strong>，为2023年末以来最高，明显高于2%的目标。11月CPI出现自6月以来首次回落，但主要受汽油价格大幅下跌推动，其他商品和服务价格压力的持续性并未改变。纪要称，大多数与会者都提到“通胀压力具有广泛性”，多数评估通胀向2%目标回落的进展已经停滞。</p>
+
+                <p>通胀的三股力量，口述拆得很直白。<strong>第一是数据中心投资：</strong>AI算力建设带动设备、金属、原材料需求，往上游传导到PPI，再往下传导到电力电网——对老百姓来说，金属涨价可能没有直接感受，但电价上涨的感受非常直接。<strong>第二是能源：</strong>油价居高不下，成本层层传导。<strong>第三是关税：</strong>对别人加关税，对方会把成本转嫁给消费者。纪要也把数据中心建设投入品需求旺盛、能源价格高企、关税成本向消费者转嫁列为推高物价的因素；几名官员还提到，价格压力已扩散到更多行业，此前加息带来的金融环境收紧尚未充分抑制经济需求。</p>
+
+                <table class="data-table">
+                    <thead>
+                        <tr><th>通胀来源</th><th>传导链条</th><th>为什么难压</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>数据中心投资</td><td>AI算力建设→设备与金属原材料→PPI→电力电网→电价</td><td class="trend-down">资本开支由AI军备竞赛驱动，对利率不敏感；电价直接触达居民</td></tr>
+                        <tr><td>能源</td><td>油价高企→运输与生产成本→终端价格</td><td>地缘冲突频发，供给端溢价常态化</td></tr>
+                        <tr><td>关税</td><td>加征关税→进口成本上升→向消费者转嫁</td><td>贸易政策反复，企业有转嫁能力</td></tr>
+                        <tr><td>服务与工资</td><td>劳动力市场接近充分就业→工资粘性→服务价格</td><td>就业韧性使服务通胀回落缓慢</td></tr>
+                    </tbody>
+                </table>
+
+                <p>经济端：消费和企业资本开支支撑增长，而这两项加在一起就是“内需”。口述的对比很鲜明：美国是消费和资本开支都特别强劲，我们则是这两项都偏弱、需要启动内需；如果中美两个经济体合在一起算总账，这个世界其实特别和谐又平衡。就业端，劳动力市场接近充分就业。经济强、就业稳、通胀高，加息自然没有后顾之忧。</p>
+
+                <p>最值得琢磨的是金融环境这一句。纪要称，自10月会议以来金融条件已经收紧，主要反映私人部门借贷利率上升、金融市场波动加剧和美元走强；但“在就金融条件发表评论的与会者中，<strong>没有人判断整体金融条件具有限制性</strong>”，美联储工作人员也判断金融条件总体上仍在为经济活动提供支持。高盛此前估算，金融状况收紧已起到相当于加息100个基点、约四次常规加息的作用。但美联储的看法是：<strong>市场自己收紧的力度，还不足以让美联储放下加息的脚步</strong>——股跌、债升、美元强，都替代不了进一步加息。此外，多数官员上调了对中性利率的判断，需要更高的利率才能形成限制性政策，这意味着“终点利率”本身也被抬高了。</p>
+
+                <p>还有一个容易被忽略的信号：纪要提到，官员倾向于更多依托自动流动性工具、而非直接投放流动性来化解短期货币市场压力，并提出重启储备管理国债购买计划、规模或保持温和。翻译过来：<strong>年末的钱可以给，但要按规则给、按工具给，不是转向宽松。</strong></p>
+            </div>
+        </section>
+
+        <section class="section">
+            <div class="section-header">
+                <div class="section-number">03</div>
+                <h3 class="section-title">路径与分歧：2027年再加50—75bp，1月加息概率约90%</h3>
+                <span class="section-tag">政策路径</span>
+            </div>
+            <div class="content">
+                <p>12月会议的经济预测已经把2027年的路径画了出来。19名参与政策讨论的官员中，几乎所有人都预计2027年还需要加息50个或75个基点，仅一名预计降息；美联储负责人没有提交利率预测。18名提交预测的官员中，中位数预测为2027年再加息<strong>50个基点</strong>，8人预计加息75个基点，2027年末政策利率预测中值因此上调50个基点至<strong>4.6%</strong>。点阵图明显转鹰：17人预计2027年还将加息，其中9人预计加两次、8人预计加三次。</p>
+
+                <p>市场的定价走得更快。纪要公布前，芝商所“美联储观察”工具显示1月加息25个基点的概率约85%、到3月累计加息50个基点的概率约62.5%；纪要公布后，市场对1月再加息25个基点的押注概率接近<strong>90%</strong>，全年累计加息预期约<strong>55个基点</strong>，略高于点阵图暗示的50个基点，并押注1月和3月各加25个基点。自2026年5月以来，美国两年期国债收益率已上涨约1个百分点。机构观点也高度一致：瑞银预计1月和3月接连加息，摩根大通、美国银行、德意志银行、巴克莱、野村、富国银行也持同样判断。</p>
+
+                <table class="data-table wide">
+                    <thead>
+                        <tr><th>情景</th><th>触发条件</th><th>2027年路径</th><th>市场含义</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>基准（概率最高）</td><td>通胀缓慢回落但仍高于2%，经济温和放缓</td><td class="highlight">1月、3月各加25bp，上半年完成50bp后暂停观察</td><td>利率高位停留，成长股估值受压，美元偏强</td></tr>
+                        <tr><td>更鹰</td><td>通胀连续超预期、通胀预期脱锚、金融环境仍不紧</td><td class="trend-down">全年加75bp，单次50bp重回选项</td><td>美债收益率上行、黄金承压、新兴市场资金流出</td></tr>
+                        <tr><td>转鸽</td><td>AI投资明显放缓、就业走弱、通胀快速回落</td><td class="trend-up">上半年加完即停，下半年讨论降息</td><td>风险资产与大宗商品表现更好</td></tr>
+                    </tbody>
+                </table>
+
+                <p>口述的个人判断是：如果2027年上半年完成两次加息，这一轮加息周期基本就接近尾声了——介于“基本结束”和“还有一次半次”之间。到明年，大家关心的焦点会从上半年的加息，变成下半年是否降息。这里有一个很重要的历史对照：<strong>2026年很多黑天鹅的产生，其实源于上半年美联储货币政策的转向</strong>；如果明年整体上美联储转向降息通道，金融市场会表现得更好，包括大宗商品等各个方面。</p>
+
+                <p>沟通方式的变化也值得记录：新任美联储负责人倾向于减少对经济和利率路径的提前表态，避免被市场预期和自身预测束缚；而相当数量的政策制定者判断，点阵图中几乎所有官员都预计2027年需要进一步加息，这种沟通方式有助于委员会逐步实施紧缩。有机构经济学家评价：如果没有经济预测摘要释放可能进一步加息的信号，美联储可能不得不采取幅度更大的加息行动。<strong>换句话说，点阵图本身已经成为一种“温和的紧缩工具”。</strong></p>
+
+                <div class="quote-block">
+                    <p>点阵图是最便宜的口头紧缩：不必真的多加息，只要把终点画高一点，市场就会自己往后退。</p>
+                    <div class="quote-author">— 投研核心观点</div>
+                </div>
+
+                <p>纪要还列出一条潜在下行传导路径：市场重新评估人工智能投资前景，导致AI投资放缓、股价下跌，进而引发家庭支出减少。两位与会者提到，融资成本上升以及投资者审查趋严，已促使企业重新考虑部分经济效益较低或具有投机性质的AI项目。这条线索对2027年的科技股定价很关键——<strong>高利率不仅是估值分母的问题，还可能从分子端（AI资本开支）反噬盈利。</strong>纪要同时多次提及网络安全威胁，称官员们需要日益提高警惕，部分与会者提到网络安全事件可能加剧其他下行风险。</p>
+            </div>
+        </section>
+
+        <section class="section">
+            <div class="section-header">
+                <div class="section-number">04</div>
+                <h3 class="section-title">市场反应与传导：圣诞行情落空，A股“以我为主”靠稳市资金</h3>
+                <span class="section-tag">市场映射</span>
+            </div>
+            <div class="content">
+                <p>鹰派纪要叠加AI安全事件持续发酵、高利率压制科技股估值、技术面破位，华尔街寄予厚望的“圣诞老人行情”基本落空。北京时间12月31日凌晨收盘，美股三大指数集体收跌：<strong>道指跌0.98%、纳指跌0.83%、标普500跌0.84%</strong>；芯片股集体走低，费城半导体指数跌1.49%，英伟达、Arm、应用材料跌超2%，美光科技跌近2%，英特尔、高通、闪迪、SK海力士跌超1%；大型科技股多数下跌，Meta跌超2%，谷歌、苹果跌超1%，亚马逊跌0.78%。</p>
+
+                <p>A股这边相对独立。12月30日，沪指收<strong>3583.57点、涨0.59%</strong>，深成指与创业板指小幅分化，创业板指跌0.19%，科创50涨0.11%收1217.91点，科创50ETF收1.290元、涨0.08%。一边是美股因紧缩预期回落，一边是A股在稳市资金与政策预期支撑下小幅收涨——这种分化，正是12月30日两条“稳市”消息的直接效果。</p>
+
+                <p>12月29日，国务院国资委就健全中央企业常态化稳市机制答问，明确支持中央企业股票回购增持，将指导中国诚通、中国国新和具备条件的中央企业用好用足股票回购增持贷款；对稳市工作取得积极成效的，在中央企业负责人经营业绩考核中给予加分奖励，因稳市工作对经济效益、资产负债率等考核指标产生负面影响的，在考核评价中予以剔除。12月30日，中国诚通、中国国新同日公告：中国诚通已累计使用股票回购增持再贷款资金增持上市公司股票<strong>超600亿元</strong>；中国国新旗下相关主体自2025年4月以来已累计运用专项再贷款及自有资金增持<strong>近700亿元</strong>，重点投向战略性新兴产业和战略安全领域关键环节的央企上市公司，合计约<strong>1300亿元</strong>。</p>
+
+                <table class="data-table wide">
+                    <thead>
+                        <tr><th>资产/市场</th><th>近期表现</th><th>传导逻辑</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>美股</td><td>道指-0.98%、纳指-0.83%、标普500-0.84%；费半-1.49%</td><td class="trend-down">鹰派纪要→折现率上行→高估值科技与芯片承压</td></tr>
+                        <tr><td>美债与美元</td><td>10年期美债收益率5.03%附近；2年期自5月以来上行约1个百分点；美元走强</td><td class="trend-down">加息预期强化，实际利率抬升</td></tr>
+                        <tr><td>黄金与白银</td><td>现货黄金12月28日一度触及3616美元/盎司；白银42.28美元附近</td><td>实际利率与美元主导，避险买盘被压制</td></tr>
+                        <tr><td>A股</td><td>12月30日沪指+0.59%收3583.57，创业板指-0.19%，科创50+0.11%</td><td class="highlight">“以我为主”：稳市资金托底+政策预期，但成长股仍受外部利率约束</td></tr>
+                        <tr><td>稳市资金</td><td>诚通超600亿+国新近700亿，合计约1300亿；国资委将稳市纳入央企考核</td><td class="trend-up">长期资本、耐心资本、战略资本，重点支持科技类央企</td></tr>
+                    </tbody>
+                </table>
+
+                <p>对A股的含义可以拆成三层。<strong>第一层是分母端：</strong>美联储维持高利率、点阵图上调终点利率，全球无风险利率抬升，对高估值成长股（科创50、创业板、AI算力链）形成持续压制；12月30日科创50仅微涨0.11%、创业板指收跌，已经反映了这种约束。<strong>第二层是分子端：</strong>如果高利率真的让美国企业重新考虑低回报的AI项目，全球AI资本开支叙事会受冲击，这对A股AI硬件链（光模块、服务器、存储）是比估值更实质的风险，需要跟踪海外云厂商的资本开支指引。<strong>第三层是流动性：</strong>美元强、中美利差倒挂加深，会约束人民币汇率与国内货币宽松的空间；但国内“适度宽松”与稳市资金托底是对冲力量，A股的调整更多是结构性的、而非系统性的。</p>
+
+                <p>稳市这条线也要客观看。诚通、国新合计约1300亿元增持、国资委把稳市纳入央企考核，说明“领导比我们急”，什么手段都用上了——真金白银打气、增强信心。但要清楚：<strong>稳市资金买的是“底”，不是“顶”；它们重点投向战略性新兴产业和战略安全领域关键环节的央企上市公司，是结构性买盘，不是全面普涨的发动机。</strong>效果值得期待，但不宜把稳市资金当作追高主题股的理由。</p>
+
+                <div class="quote-block">
+                    <p>美联储在压估值，稳市资金在托底部。一个管分母，一个管情绪；分子（盈利）还得靠公司自己。</p>
+                    <div class="quote-author">— 投研核心观点</div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section">
+            <div class="section-header">
+                <div class="section-number">05</div>
+                <h3 class="section-title">后市与纪律：2027年盯住“加息终点”与“降息起点”</h3>
+                <span class="section-tag">操作纪律</span>
+            </div>
+            <div class="content">
+                <p>2026年收官在即，明年的宏观主线其实已经比较清楚：<strong>上半年看加息终点，下半年看降息起点。</strong>1月26—27日议息会议是第一个验证窗口，目前市场定价加息25个基点的概率接近90%；3月会议是第二个窗口，累计加息50个基点的概率约65%。如果1月和3月各加25bp，政策利率将升至4.50%—4.75%，与点阵图年末中值4.6%基本吻合，届时“是否再加”将取决于通胀与就业数据。上行风险是通胀连续超预期、金融环境仍不紧，全年加75bp甚至单次50bp重回选项；下行风险是AI投资明显放缓、就业走弱，上半年加完即停、下半年开始讨论降息。</p>
+
+                <table class="data-table">
+                    <thead>
+                        <tr><th>跟踪项</th><th>观察点</th><th>对市场的影响</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>1月议息会议（26—27日）</td><td>加息25bp概率约90%；是否释放3月继续加息信号</td><td class="trend-down">兑现则“利空落地”，超预期则再杀估值</td></tr>
+                        <tr><td>3月议息会议</td><td>累计加息50bp概率约65%；点阵图是否再上调</td><td>决定上半年加息是否完成</td></tr>
+                        <tr><td>通胀数据</td><td>PCE 3.8%、核心PCE 3.4%能否回落；能源、关税、数据中心投入品价格</td><td class="highlight">决定加息终点与降息起点的核心变量</td></tr>
+                        <tr><td>金融环境</td><td>美股波动、私人借贷利率、美元；是否出现“实质限制性”</td><td>若金融环境自行收紧，可替代部分加息</td></tr>
+                        <tr><td>AI资本开支</td><td>海外云厂商资本开支指引；融资成本与项目回报率</td><td class="trend-down">高利率从分母端传导至分子端的风险</td></tr>
+                        <tr><td>美联储沟通框架</td><td>减少前瞻指引、点阵图作用变化；储备管理国债购买节奏</td><td>波动率上升，预期管理难度加大</td></tr>
+                        <tr><td>国内稳市与政策</td><td>诚通、国新增持节奏；央企考核加分落地；货币政策“适度宽松”</td><td class="trend-up">托底A股，结构性利好科技央企</td></tr>
+                    </tbody>
+                </table>
+
+                <p>操作上给四条纪律。<strong>第一，不逆势赌降息。</strong>纪要已经明确“几乎所有人判断还要加”，在数据转向之前，押注降息是逆风交易；下半年是否降息，要等上半年两次加息落地、通胀数据确认后再判断。<strong>第二，成长股看盈利兑现，不看故事。</strong>高利率环境下，估值扩张空间有限；AI链的机会在订单与业绩，而不是估值。<strong>第三，红利与现金流资产相对占优。</strong>利率高位停留阶段，高股息、低负债、现金流稳定的资产更抗压；但要注意拥挤度，红利不是无风险。<strong>第四，稳市资金是底不是顶。</strong>诚通、国新合计约1300亿元增持、国资委考核加分，托的是市场底线；科技央企是结构性方向，但不宜把“稳市”当成全面牛市的发令枪。</p>
+
+                <p>最后，今天是2026年的最后一天。每次挥别一个年份，都会有一丝不舍——2026年是跌宕起伏、一言难尽的一年，但行将结束时，仍然值得怀念；也期待一个更好的2027年。祝大家2027年账户长红、天天开心。</p>
+
+                <div class="quote-block">
+                    <p>2026年教会我们：黑天鹅常常从政策转向里飞出来。2027年，先看清美联储的“终点”，再谈自己的“起点”。</p>
+                    <div class="quote-author">— 投研核心观点</div>
+                </div>
+            </div>
+        </section>
+
+        <footer class="footer">
+            <p>投研晨报 · 2026年12月31日</p>
+            <p>本报告基于公开信息与音频纪要整理，所有数据均经公开来源交叉核对</p>
+            <p class="disclaimer">本报告仅供内部研究参考，不构成任何投资建议。市场有风险，决策需独立判断。文中观点随市场变化可能调整，不另行通知。</p>
+        </footer>
+    </div>
+</body>
+</html>
